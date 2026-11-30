@@ -1,8 +1,15 @@
 {
- "date": "2026-11-23",
- "low": 54000,
- "high": 63000,
+ "date": "2026-11-29",
+ "low": 54500,
+ "high": 63500,
  "lean": "down",
- "summary": "7 red weeks ($78.2K→$74.8K→$65.3K→$60.1K). Fed Dec 9 hike ~92% priced. ETF outflows ~$3.6B in Nov. $60K = resistance. BTC ignored Nvidia beat. Binance fully reimbursed; stolen BTC = possible sell overhang. Thanksgiving week (thin trading).",
- "sources": []
+ "summary": "8th straight red week: ~$59.3K vs $61.2K open (~-3%), low $57.2K Wed. BTC ignored a +6.7% Nasdaq rally. ETF outflows ~$1.6B this week, ~$5.8B in Nov. Fed hike Dec 9 ~91% priced; jobs report Fri Dec 4. Fear & Greed ~10 (oversold) could spark a bounce toward $61-63K, but trend is down.",
+ "sources": [
+  "https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/",
+  "https://www.tftc.io/bitcoin-etf-flows/november-2026",
+  "https://marketsunrise.com/editions/2026-11-29/",
+  "https://que.com/the-week-ahead-for-investors-a-thanksgiving-rebound-meets-the-jobs-report-the-fed-and-jensen-huang/",
+  "https://www.kucoin.com/news/insight/BTC/6b0c0a9cfe5fdf0007d5e591",
+  "https://bitcoinworld.co.in/bitcoin-volume-fourth-week-59450-weekly-close/"
+ ]
 }
