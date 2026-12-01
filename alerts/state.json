@@ -38,16 +38,42 @@
     },
     "ma365Then": 75244.4558082192,
     "note": "Nov 22 2026 research: BTC hit ~$55.1K on Nov 21 (lowest since Sep 2024), bounced to ~$59-60K. Drivers: AI-stock sell-off (Nasdaq erased 2026 gains; heavy Hacker News coverage), record spot-ETF outflows (IBIT record single-day redemption), Fed rate-hike fears before the December meeting, ~$2.5B leveraged liquidations. Binance $6.3B hack (~Oct 30, compromised DevOps laptop; covered on Security Now #1103) - custody risk, no clear price effect; BTC was already falling before it. Security Now #1104/#1105: nothing about Bitcoin itself. Watch: Nasdaq/AI stocks, ETF flows, December FOMC, realized price ~$56K.",
-    "graded": false,
+    "graded": true,
     "rLow": 54000,
-    "rHigh": 63000
+    "rHigh": 63000,
+    "actual": 60287.65,
+    "hit": true,
+    "rHit": true,
+    "dirOk": true,
+    "moved": -0.014155973668484312,
+    "why": "Stayed inside the expected ±6.8% range (moved -1.4%). Largest one-day move: 1.1% on 11/25/2026. Trend score 15 → 14; value score 82 → 83. Research range 54,000-63,000: HIT."
+   },
+   {
+    "madeAt": 1796091680312,
+    "dueAt": 1796696480312,
+    "start": 60287.65,
+    "low": 56560.43222638942,
+    "high": 64260.48386572802,
+    "weekVol": 0.0638176100015472,
+    "k": 1,
+    "direction": "down",
+    "scoresThen": {
+     "value": 83,
+     "trend": 14
+    },
+    "ma365Then": 74725.28123287673,
+    "note": "8th straight red week: ~$59.3K vs $61.2K open (~-3%), low $57.2K Wed. BTC ignored a +6.7% Nasdaq rally. ETF outflows ~$1.6B this week, ~$5.8B in Nov. Fed hike Dec 9 ~91% priced; jobs report Fri Dec 4. Fear & Greed ~10 (oversold) could spark a bounce toward $61-63K, but trend is down.",
+    "graded": false,
+    "rLow": 54500,
+    "rHigh": 63500
    }
   ]
  },
- "lastRun": "2026-11-29T02:10:37.227Z",
- "lastPrice": 59316.195,
+ "lastRun": "2026-12-01T02:21:19.074Z",
+ "lastPrice": 60287.65,
  "lastWeekReported": "2026-11-23",
  "nearSent": {},
- "etfSeen": "2026-11-27",
- "fundNeg": false
+ "etfSeen": "2026-11-30",
+ "fundNeg": false,
+ "buyDaySent": "Mon Nov 30 2026"
 }
