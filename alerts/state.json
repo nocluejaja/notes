@@ -6,8 +6,8 @@
   "halvingPrice": 64000,
   "peakDate": "2025-10-06",
   "peak": 126200,
-  "lowDate": "2026-12-03",
-  "low": 51227.065
+  "lowDate": "2026-12-04",
+  "low": 50473.82
  },
  "lastSignal": "scale",
  "trendUp": false,
@@ -71,10 +71,12 @@
    }
   ]
  },
- "lastRun": "2026-12-03T19:33:45.623Z",
- "lastPrice": 51227.065,
+ "lastRun": "2026-12-04T10:17:24.248Z",
+ "lastPrice": 50473.82,
  "lastWeekReported": "2026-11-23",
- "nearSent": {},
+ "nearSent": {
+  "50000": true
+ },
  "etfSeen": "2026-12-03",
  "fundNeg": false,
  "buyDaySent": "Mon Nov 30 2026"
