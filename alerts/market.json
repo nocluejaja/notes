@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-05",
- "ma200w": 68342.76518571435,
+ "ma200w": 68342.78283571434,
  "fng": {
   "value": 9,
   "label": "Extreme Fear",
@@ -94,9 +94,9 @@
  },
  "funding": {
   "src": "OKX",
-  "last": -0.0000256181124781,
-  "avg1d": 0.00001240761777506667,
-  "avg7d": 0.000038030360846666655
+  "last": 0.0000291336015472,
+  "avg1d": -0.0000027713539331,
+  "avg7d": 0.00003739302025625237
  },
  "buyDay": {
   "weekday": "Monday",
@@ -108,11 +108,6 @@
   47000
  ],
  "events": [
-  {
-   "date": "2026-12-04T13:30:00Z",
-   "name": "US jobs report (Nov)",
-   "kind": "macro"
-  },
   {
    "date": "2026-12-09T19:00:00Z",
    "name": "Fed rate decision",
@@ -137,6 +132,11 @@
    "date": "2027-01-27T19:00:00Z",
    "name": "Fed rate decision",
    "kind": "fed"
+  },
+  {
+   "date": "2027-02-11T13:30:00Z",
+   "name": "CPI inflation (Jan)",
+   "kind": "macro"
   }
  ]
 }
