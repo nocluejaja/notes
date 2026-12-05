@@ -7,7 +7,7 @@
   "peakDate": "2025-10-06",
   "peak": 126200,
   "lowDate": "2026-12-05",
-  "low": 44163.405
+  "low": 43129.125
  },
  "lastSignal": "scale",
  "trendUp": false,
@@ -71,8 +71,8 @@
    }
   ]
  },
- "lastRun": "2026-12-05T02:28:53.180Z",
- "lastPrice": 44163.405,
+ "lastRun": "2026-12-05T12:06:06.822Z",
+ "lastPrice": 43129.125,
  "lastWeekReported": "2026-11-23",
  "nearSent": {
   "50000": true
