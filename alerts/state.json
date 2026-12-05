@@ -6,13 +6,13 @@
   "halvingPrice": 64000,
   "peakDate": "2025-10-06",
   "peak": 126200,
-  "lowDate": "2026-12-04",
-  "low": 49068.515
+  "lowDate": "2026-12-05",
+  "low": 44163.405
  },
  "lastSignal": "scale",
  "trendUp": false,
  "levels": {
-  "47000": true,
+  "47000": false,
   "50000": false,
   "55000": false,
   "72000": false,
@@ -71,8 +71,8 @@
    }
   ]
  },
- "lastRun": "2026-12-04T19:44:34.999Z",
- "lastPrice": 49068.515,
+ "lastRun": "2026-12-05T02:28:53.180Z",
+ "lastPrice": 44163.405,
  "lastWeekReported": "2026-11-23",
  "nearSent": {
   "50000": true
