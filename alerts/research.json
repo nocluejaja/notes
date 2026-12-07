@@ -1,15 +1,15 @@
 {
- "date": "2026-11-29",
- "low": 54500,
- "high": 63500,
+ "date": "2026-12-06",
+ "low": 41000,
+ "high": 50500,
  "lean": "down",
- "summary": "8th straight red week: ~$59.3K vs $61.2K open (~-3%), low $57.2K Wed. BTC ignored a +6.7% Nasdaq rally. ETF outflows ~$1.6B this week, ~$5.8B in Nov. Fed hike Dec 9 ~91% priced; jobs report Fri Dec 4. Fear & Greed ~10 (oversold) could spark a bounce toward $61-63K, but trend is down.",
+ "summary": "Crash week: ~$46.7K Sun vs $60.0K prior close (~-22%), low $40.8K Sat. NSA post-quantum advisory sparked a 14% drop Dec 4; close below ~$52K realized price. ETF outflows >$1B; Nasdaq -2.4% Fri on AI selling, payrolls -6K. Fed hike Wed Dec 9 (~95% priced), CPI Thu. Oversold bounce possible, but $50K is resistance.",
  "sources": [
-  "https://cryptoticker.io/en/bitcoin-price-59500-eighth-losing-week-weekly-close/",
-  "https://www.tftc.io/bitcoin-etf-flows/november-2026",
-  "https://marketsunrise.com/editions/2026-11-29/",
-  "https://que.com/the-week-ahead-for-investors-a-thanksgiving-rebound-meets-the-jobs-report-the-fed-and-jensen-huang/",
-  "https://www.kucoin.com/news/insight/BTC/6b0c0a9cfe5fdf0007d5e591",
-  "https://bitcoinworld.co.in/bitcoin-volume-fourth-week-59450-weekly-close/"
+  "https://financefeeds.com/bitcoin-price-43728-sunday-down-26-percent-week-quantum-fears-bull-50000-bear-40833/",
+  "https://coinspectator.com/bitcoin-com/2026/12/06/bitcoin-price-roars-back-14-7-but-bears-refuse-to-surrender/",
+  "https://bitcoinworld.co.in/bitcoin-realized-price-breach-2026/",
+  "https://www.gncrypto.news/news/nsa-quantum-resistant-encryption-bitcoin-quantum-attack-fixes/",
+  "https://www.ajc.com/news/2026/12/sharp-drops-for-nvidia-and-other-ai-stocks-wipe-out-wall-streets-gain-for-the-week/",
+  "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings"
  ]
 }
