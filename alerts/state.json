@@ -71,13 +71,13 @@
    }
   ]
  },
- "lastRun": "2026-12-06T20:37:54.152Z",
- "lastPrice": 46792.985,
+ "lastRun": "2026-12-07T13:39:15.514Z",
+ "lastPrice": 46597.955,
  "lastWeekReported": "2026-11-30",
  "nearSent": {
   "50000": true
  },
- "etfSeen": "2026-12-04",
+ "etfSeen": "2026-12-07",
  "fundNeg": true,
  "buyDaySent": "Mon Nov 30 2026"
 }
