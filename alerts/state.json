@@ -65,19 +65,44 @@
     },
     "ma365Then": 74725.28123287673,
     "note": "8th straight red week: ~$59.3K vs $61.2K open (~-3%), low $57.2K Wed. BTC ignored a +6.7% Nasdaq rally. ETF outflows ~$1.6B this week, ~$5.8B in Nov. Fed hike Dec 9 ~91% priced; jobs report Fri Dec 4. Fear & Greed ~10 (oversold) could spark a bounce toward $61-63K, but trend is down.",
-    "graded": false,
+    "graded": true,
     "rLow": 54500,
-    "rHigh": 63500
+    "rHigh": 63500,
+    "actual": 46955.305,
+    "hit": false,
+    "rHit": false,
+    "dirOk": true,
+    "moved": -0.22114554141685738,
+    "why": "Moved -22.1% vs expected ±6.6% - broke below the range. Largest one-day move: -13.9% on 12/4/2026. Trend score 14 → 0; value score 83 → 92. Research range 54,500-63,500: MISS."
+   },
+   {
+    "madeAt": 1796700895971,
+    "dueAt": 1797305695971,
+    "start": 46955.305,
+    "low": 41816.090768005415,
+    "high": 52726.13071066833,
+    "weekVol": 0.1159149797555798,
+    "k": 1,
+    "direction": "down",
+    "scoresThen": {
+     "value": 92,
+     "trend": 0
+    },
+    "ma365Then": 73904.0049863014,
+    "note": "Crash week: ~$46.7K Sun vs $60.0K prior close (~-22%), low $40.8K Sat. NSA post-quantum advisory sparked a 14% drop Dec 4; close below ~$52K realized price. ETF outflows >$1B; Nasdaq -2.4% Fri on AI selling, payrolls -6K. Fed hike Wed Dec 9 (~95% priced), CPI Thu. Oversold bounce possible, but $50K is resistance.",
+    "graded": false,
+    "rLow": 41000,
+    "rHigh": 50500
    }
   ]
  },
- "lastRun": "2026-12-07T13:39:15.514Z",
- "lastPrice": 46597.955,
+ "lastRun": "2026-12-08T03:34:54.744Z",
+ "lastPrice": 46955.305,
  "lastWeekReported": "2026-11-30",
  "nearSent": {
   "50000": true
  },
  "etfSeen": "2026-12-07",
  "fundNeg": true,
- "buyDaySent": "Mon Nov 30 2026"
+ "buyDaySent": "Mon Dec 07 2026"
 }
