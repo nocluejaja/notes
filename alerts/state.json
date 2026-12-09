@@ -12,7 +12,7 @@
  "lastSignal": "scale",
  "trendUp": false,
  "levels": {
-  "47000": false,
+  "47000": true,
   "50000": false,
   "55000": false,
   "72000": false,
@@ -20,7 +20,8 @@
  },
  "fngZone": "fear",
  "eventsSent": [
-  "2026-12-04T13:30:00ZUS jobs report (Nov)"
+  "2026-12-04T13:30:00ZUS jobs report (Nov)",
+  "2026-12-09T19:00:00ZFed rate decision"
  ],
  "journal": {
   "k": 1,
@@ -96,10 +97,11 @@
    }
   ]
  },
- "lastRun": "2026-12-08T15:34:42.924Z",
- "lastPrice": 46660.2,
+ "lastRun": "2026-12-09T01:53:23.842Z",
+ "lastPrice": 47716.365,
  "lastWeekReported": "2026-11-30",
  "nearSent": {
+  "47000": true,
   "50000": true
  },
  "etfSeen": "2026-12-08",
