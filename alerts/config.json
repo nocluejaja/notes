@@ -13,14 +13,10 @@
  ],
  "events": [
   {
-   "date": "2026-12-04T13:30:00Z",
-   "name": "US jobs report (Nov)",
-   "kind": "macro"
-  },
-  {
    "date": "2026-12-09T19:00:00Z",
    "name": "Fed rate decision",
-   "kind": "fed"
+   "kind": "fed",
+   "watch": "fedStatement"
   },
   {
    "date": "2026-12-10T13:30:00Z",
@@ -33,6 +29,12 @@
    "kind": "macro"
   },
   {
+   "date": "2026-12-30T19:00:00Z",
+   "name": "Fed minutes (Dec meeting, expected date)",
+   "kind": "fed",
+   "watch": "fedMinutes"
+  },
+  {
    "date": "2027-01-13T13:30:00Z",
    "name": "CPI inflation (Dec)",
    "kind": "macro"
@@ -40,7 +42,8 @@
   {
    "date": "2027-01-27T19:00:00Z",
    "name": "Fed rate decision",
-   "kind": "fed"
+   "kind": "fed",
+   "watch": "fedStatement"
   },
   {
    "date": "2027-02-11T13:30:00Z",
@@ -55,7 +58,38 @@
   {
    "date": "2027-03-17T18:00:00Z",
    "name": "Fed rate decision",
-   "kind": "fed"
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-04-28T18:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-06-09T18:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-07-28T18:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-09-15T18:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-11-17T19:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
   }
  ],
  "fearGreedAlerts": [
@@ -72,5 +106,7 @@
   47000
  ],
  "orderNearPct": 2,
- "etfAlertUsdM": 500
+ "etfAlertUsdM": 500,
+ "warnMinutes": 5,
+ "vapidPublic": "BAsCDleygp5gr1UpTYrC9mAy2FgxzCRNb5q1CwSmBo777ANXFPy0XGP2l-UbBzgrk7FWqkms7mboxAEuqlPZel8"
 }

@@ -10,6 +10,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: btc-alerts
   cancel-in-progress: false
@@ -39,3 +40,15 @@ jobs:
             git commit -m "Update state [skip ci]"
             git push
           fi
+      - name: Start the release watcher if something is coming up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SOON=$(node -e '
+            const c=require("./alerts/config.json"), fs=require("fs");
+            const done=fs.existsSync("alerts/watch-state.json")?require("./alerts/watch-state.json").done:[];
+            const w=(c.warnMinutes||5)*60e3, now=Date.now();
+            console.log((c.events||[]).some(e=>!done.includes(e.date+" "+e.name)&&Date.parse(e.date)-w>now-6e5&&Date.parse(e.date)-w-now<32*3600e3)?"yes":"no")')
+          ACTIVE=$(gh run list --repo ${{ github.repository }} --workflow event-watch.yml --limit 5 --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")]|length')
+          echo "soon=$SOON active=$ACTIVE"
+          if [ "$SOON" = "yes" ] && [ "$ACTIVE" = "0" ]; then gh workflow run event-watch.yml --repo ${{ github.repository }}; fi
