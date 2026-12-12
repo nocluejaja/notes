@@ -12,7 +12,7 @@
  "lastSignal": "scale",
  "trendUp": false,
  "levels": {
-  "47000": false,
+  "47000": true,
   "50000": false,
   "55000": false,
   "72000": false,
@@ -98,14 +98,14 @@
    }
   ]
  },
- "lastRun": "2026-12-11T12:04:33.486Z",
- "lastPrice": 46806.555,
+ "lastRun": "2026-12-12T05:54:54.481Z",
+ "lastPrice": 47483.625,
  "lastWeekReported": "2026-11-30",
  "nearSent": {
-  "47000": false,
+  "47000": true,
   "50000": true
  },
  "etfSeen": "2026-12-11",
- "fundNeg": false,
+ "fundNeg": true,
  "buyDaySent": "Mon Dec 07 2026"
 }
