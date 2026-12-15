@@ -93,20 +93,43 @@
     },
     "ma365Then": 73904.0049863014,
     "note": "Crash week: ~$46.7K Sun vs $60.0K prior close (~-22%), low $40.8K Sat. NSA post-quantum advisory sparked a 14% drop Dec 4; close below ~$52K realized price. ETF outflows >$1B; Nasdaq -2.4% Fri on AI selling, payrolls -6K. Fed hike Wed Dec 9 (~95% priced), CPI Thu. Oversold bounce possible, but $50K is resistance.",
-    "graded": false,
+    "graded": true,
     "rLow": 41000,
-    "rHigh": 50500
+    "rHigh": 50500,
+    "actual": 45739.385,
+    "hit": true,
+    "rHit": true,
+    "dirOk": true,
+    "moved": -0.025895263591621864,
+    "why": "Stayed inside the expected ±12.3% range (moved -2.6%). Largest one-day move: -7.0% on 12/10/2026. Trend score 0 → 0; value score 92 → 93. Research range 41,000-50,500: HIT."
+   },
+   {
+    "madeAt": 1797343322947,
+    "dueAt": 1797948122947,
+    "start": 45739.385,
+    "low": 40703.62146858334,
+    "high": 51398.16224443282,
+    "weekVol": 0.1166426748801971,
+    "k": 1,
+    "direction": "down",
+    "scoresThen": {
+     "value": 93,
+     "trend": 0
+    },
+    "ma365Then": 73077.42723287674,
+    "note": "",
+    "graded": false
    }
   ]
  },
- "lastRun": "2026-12-14T17:33:17.751Z",
- "lastPrice": 46763.925,
+ "lastRun": "2026-12-15T14:00:48.381Z",
+ "lastPrice": 45739.385,
  "lastWeekReported": "2026-12-07",
  "nearSent": {
   "47000": true,
   "50000": true
  },
- "etfSeen": "2026-12-14",
- "fundNeg": true,
+ "etfSeen": "2026-12-15",
+ "fundNeg": false,
  "buyDaySent": "Mon Dec 14 2026"
 }
