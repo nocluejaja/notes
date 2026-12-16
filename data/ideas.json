@@ -452,7 +452,41 @@
    "next": "Add a combo unit \u2014 they earn more per rental.",
    "src": "Quipli; ZenBusiness; Reservety",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Inflatables, blower, stakes/sandbags, cleaning supplies, vehicle mileage for delivery, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Safety rules",
+     "Some states require inflatable inspections or permits; always anchor per the manufacturer's manual."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b5",
@@ -561,7 +595,41 @@
    "next": "Add a dump trailer \u2014 higher daily rates.",
    "src": "Reservety trailer guide; BigRentals",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Trailer, registration, tires, straps, hitch locks, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Registration",
+     "Trailers need registration/plates in most states; renters need a proper hitch \u2014 check it every time."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b5",
@@ -670,7 +738,37 @@
    "next": "Hosts with 3 cars averaged ~$32K/year (before costs).",
    "src": "Turo (Sept 2026); Money Crashers",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Turo's cut (earnings plans)",
+     "You choose a plan: keep 70% with $250 damage responsibility (deductible), 80% with $1,500, or 90% with $2,750 per incident. You get 90% of delivery and Extras. Some cities have variable rates."
+    ],
+    [
+     "Insurance",
+     "Every plan includes up to $750,000 third-party liability. Your personal auto policy likely excludes coverage while the car is on a trip \u2014 keep your own policy for when you drive it, and tell your insurer."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Turo fees, cleaning, car washes, repairs, tires, insurance, depreciation or IRS mileage rate, loan interest (business share), phone and parking. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Other costs",
+     "Cleaning supplies, extra tire/brake wear, toll and ticket follow-ups (Turo gives 90 days to submit reimbursement), and a higher personal insurance rate in some cases."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -707,7 +805,37 @@
    "next": "Second booth lets you book two events in one day.",
    "src": "Reservety 2026; Check Cherry; ZenBusiness",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Booth, camera/iPad, props, printer supplies, software subscriptions, mileage, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -812,7 +940,41 @@
    "next": "Hire delivery help as you add units.",
    "src": "Reservety 2026; Fash",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Inflatables, blower, stakes/sandbags, cleaning supplies, vehicle mileage for delivery, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Safety rules",
+     "Some states require inflatable inspections or permits; always anchor per the manufacturer's manual."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b1",
@@ -1245,7 +1407,37 @@
    "next": "Tents, linens and a full party-rental business.",
    "src": "TapGoods; Booqable; Fash",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Tables, chairs, cart/dolly, trailer or vehicle mileage, cleaning, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b5",
@@ -1354,7 +1546,41 @@
    "next": "Guided tours or a second location.",
    "src": "Reservety (2026); Entrepreneur",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Boats, paddles, life jackets, racks/trailer, storage, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Permits",
+     "Many parks and lakes require a commercial vendor permit to rent on their shoreline."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1427,7 +1653,41 @@
    "next": "A fleet of trailers or a junk removal business.",
    "src": "Reservety trailer guide; MoneyPantry",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Fees",
+     "Booking directly has no platform cut, but card processors take a few percent per payment; listing sites take more."
+    ],
+    [
+     "Insurance",
+     "You'll want general liability insurance (and inland marine/equipment coverage for the gear). Many venues and HOAs ask for a certificate of insurance."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Trailer, hydraulic service, registration, dump/landfill fees you pay, fuel, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Registration",
+     "Heavier trailers may need commercial registration and brakes; check weight rules."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b2",
@@ -1464,44 +1724,116 @@
    "next": "A fleet of managed cars without buying them.",
    "src": "Turo (2026)",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Your cut",
+     "You and the owner agree on a split. In Turo's own matching program the owner keeps 70% of the car's earnings, leaving 30% for the co-host before costs."
+    ],
+    [
+     "Insurance",
+     "The owner's Turo earnings plan covers trips; your written agreement should say who pays the damage responsibility ($250\u2013$2,750 per incident)."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Cleaning supplies, mileage driving to handoffs, phone, lockboxes, and any software. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Paperwork",
+     "Owners may send you a 1099-NEC if they pay you $2,000+ in 2026. Keep your own records either way."
+    ]
+   ]
   },
   {
    "b": "b1",
    "id": "neighbor",
-   "name": "Rent out your garage, driveway or parking (Neighbor)",
+   "name": "Rent out storage space (garage, driveway, shed, yard)",
    "cost": "$0 if you have the space",
    "term": "long",
    "effort": 1,
    "pays": "List unused garage, driveway, carport or land for people to store cars, boats, RVs or belongings.",
-   "money": "Parking spots commonly earn $50\u2013300/month; garages around $330/month in Seattle vs about $100 in Des Moines (Nov 2026).",
+   "money": "Parking spots commonly earn $50\u2013300/month and sheds $50\u2013200/month; garages around $330/month in Seattle vs about $100 in Des Moines (Nov 2026). Several spaces = several monthly incomes.",
    "risk": "Check your lease/HOA rules; you'll have renters accessing your property.",
    "steps": [
     [
-     "Check lease/HOA/city rules",
-     "Some HOAs and leases restrict storage rentals."
+     "Check your rules first",
+     "If you rent your home, read your lease for subletting limits. If you own, check HOA rules and whether your city requires a business license. Call your home/renters insurer and ask how renters storing items affects your policy."
     ],
     [
-     "Measure and photograph the space",
-     "Exact dimensions and clear photos get booked faster."
+     "Measure and prep each space",
+     "Write down exact dimensions (e.g., 10\u00d720 ft garage bay, 12\u00d740 ft driveway strip for an RV). Clear it, sweep, add a light and a lock. Clean, lit spaces book faster and justify higher prices."
     ],
     [
-     "Use the earnings calculator",
-     "Price against nearby listings; start slightly lower for first reviews."
+     "Price it with Neighbor's calculator",
+     "Enter your zip and space type to see nearby rates. Start slightly under the going rate to get your first 2\u20133 reviews, then raise it. Neighbor's fee (4.9% + $0.30) comes out of each monthly payout."
     ],
     [
-     "Set access rules",
-     "Hours, who can enter, what can be stored."
+     "List each space separately",
+     "A driveway spot, a garage bay and a side yard are three listings and three incomes. Take clear daytime photos from several angles and state what fits (car, boat, RV, boxes)."
     ],
     [
-     "List every type of space",
-     "A driveway spot + garage + side yard are separate listings and incomes."
+     "Set access and storage rules",
+     "Decide access hours (e.g., 8 AM\u20138 PM, 24-hour notice), who can enter, and what's banned (flammables, food, anything illegal). Renters must disclose what they store, and you may inspect it. Nobody can live or work in the space."
+    ],
+    [
+     "Approve renters carefully",
+     "Read each request, message before approving, and keep every payment inside the app \u2014 cash deals break the rules and lose Neighbor's protection."
+    ],
+    [
+     "Track income for taxes",
+     "Save every monthly payout statement and receipts for locks, lights or cleaning. See 'Fees, insurance & taxes' below for how it's reported."
     ]
    ],
-   "next": "Lease extra land or a lot for RV/boat storage.",
-   "src": "Money Crashers (Nov 2026); FinanceBuzz; Neighbor",
+   "next": "Add a storage shed or gravel pad for more spaces, or lease extra land for RV/boat storage.",
+   "src": "Neighbor Help Center (fees, rules); Money Crashers (Nov 2026); FinanceBuzz; IRS (1099-K, self-employment tax)",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Neighbor's fee",
+     "Free to list. Neighbor takes 4.9% + $0.30 from each monthly payout. Example: $150/month rent \u2192 about $142.35 to you."
+    ],
+    [
+     "Protection",
+     "Neighbor includes a $1 million Host Guarantee (liability). Still ask your home or renters insurer whether renters on your property affect your policy."
+    ],
+    [
+     "Payouts",
+     "Renter is charged at the start of each month; you're paid at the end of the rental period, landing in 2\u20133 business days."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "How it's reported",
+     "Renting space is usually rental income. Whether it goes on Schedule E or C (with self-employment tax) depends on how much service you provide \u2014 ask a tax pro the first year."
+    ],
+    [
+     "Deductions that lower your tax",
+     "The rented share of costs like a lock, lighting, cleaning, and Neighbor's fee. Renting part of your home can also allow a share of utilities/insurance. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Rules to check",
+     "Lease or HOA may ban subletting; some cities require a business license; never accept cash outside the app (breaks Neighbor's rules and voids protection)."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1538,7 +1870,41 @@
    "next": "A small premium fleet, or event/wedding packages.",
    "src": "Turo (2026); Money Crashers",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Turo's cut (earnings plans)",
+     "You choose a plan: keep 70% with $250 damage responsibility (deductible), 80% with $1,500, or 90% with $2,750 per incident. You get 90% of delivery and Extras. Some cities have variable rates."
+    ],
+    [
+     "Insurance",
+     "Every plan includes up to $750,000 third-party liability. Your personal auto policy likely excludes coverage while the car is on a trip \u2014 keep your own policy for when you drive it, and tell your insurer."
+    ],
+    [
+     "Car limit",
+     "Turo only accepts cars worth up to $200,000."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Turo fees, cleaning, car washes, repairs, tires, insurance, depreciation or IRS mileage rate, loan interest (business share), phone and parking. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Luxury-specific costs",
+     "Repairs on premium cars can easily pass the $2,750 damage responsibility; tires and brakes cost more; depreciation is steeper. Many hosts pick the 80% plan for luxury cars to cap risk."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1575,7 +1941,37 @@
    "next": "A second trailer or a delivery-only rental business.",
    "src": "Outdoorsy (May 2026); RVshare; RecNation",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Platform fees",
+     "Outdoorsy takes about 20\u201325% of each booking; RVshare about 25\u201335% (they also charge renters a separate fee)."
+    ],
+    [
+     "Insurance",
+     "Platform protection covers trips (RVshare up to $1M liability). If you insure it yourself, a rental-use RV policy runs about $1,200\u20133,000/year \u2014 personal RV policies don't cover rentals."
+    ],
+    [
+     "Running costs",
+     "Cleaning $75\u2013200 per turnover (or your time), maintenance $500\u20131,500/year, registration $200\u2013500/year, storage if you can't park it at home."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Platform fees, cleaning, maintenance, insurance, storage, depreciation of the RV, loan interest. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1612,7 +2008,37 @@
    "next": "A second watercraft or captain services.",
    "src": "Boatsetter; GetMyBoat; Soundings",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Platform fees",
+     "GetMyBoat about 8.5% (some reports say ~7% each from owner and renter). Boatsetter about 10% if you have your own commercial insurance, or about 35% total when you use its built-in insurance."
+    ],
+    [
+     "Insurance",
+     "Boatsetter includes GEICO/BoatUS coverage; on other platforms you usually need your own rental/charter policy. Captained trips need a USCG-licensed captain."
+    ],
+    [
+     "Running costs",
+     "Fuel (often charged to renter), engine service, slip or storage fees, winterizing, cleaning."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Platform fees, captain pay, fuel you cover, slip fees, maintenance, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1649,7 +2075,33 @@
    "next": "A second bike or a small rental fleet.",
    "src": "Riders Share",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Riders Share plans",
+     "On the Premium plan you keep 60%, and Riders Share pays for mechanical repairs during trips plus lost income while it's fixed. Other plans let you keep more but cover less."
+    ],
+    [
+     "Insurance",
+     "Rentals are covered up to $30,000, including listed gear. Your personal bike policy usually won't cover rentals."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Platform fees, tires, chain/oil service, cleaning, insurance, depreciation. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ]
+   ]
   },
   {
    "b": "b5",
@@ -1686,7 +2138,37 @@
    "next": "A small rental house or production services.",
    "src": "ShareGrid; PremiumBeat",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "ShareGrid's fee",
+     "Owners pay a flat 15% service fee per rental. Selling gear on ShareGrid is 5% (max $500)."
+    ],
+    [
+     "Coverage",
+     "Renters must show verified coverage or buy a damage waiver; you can also carry your own equipment policy for theft/breakage between rentals."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "ShareGrid fees, repairs, batteries, cases, equipment insurance, and depreciation of the gear. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states and cities charge sales or rental tax on equipment rentals. Check your state's revenue department before your first booking."
+    ]
+   ]
   },
   {
    "b": "b6",
@@ -1723,7 +2205,37 @@
    "next": "Pair with moving help or junk removal services.",
    "src": "Turo (news blog); Money Crashers",
    "added": "2026-12-16",
-   "rental": true
+   "rental": true,
+   "costs": [
+    [
+     "Turo's cut (earnings plans)",
+     "You choose a plan: keep 70% with $250 damage responsibility (deductible), 80% with $1,500, or 90% with $2,750 per incident. You get 90% of delivery and Extras. Some cities have variable rates."
+    ],
+    [
+     "Insurance",
+     "Every plan includes up to $750,000 third-party liability. Your personal auto policy likely excludes coverage while the car is on a trip \u2014 keep your own policy for when you drive it, and tell your insurer."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable income, even if no tax form arrives. Platforms only have to send a Form 1099-K if you pass $20,000 AND 200+ transactions in a year (your state may have a lower limit)."
+    ],
+    [
+     "Self-employment tax",
+     "If it's an ongoing business (most active hosts), report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax (12.4% Social Security + 2.9% Medicare) on top of income tax; half of that is deductible."
+    ],
+    [
+     "Deductions that lower your tax",
+     "Turo fees, cleaning, car washes, repairs, tires, insurance, depreciation or IRS mileage rate, loan interest (business share), phone and parking. Keep every receipt and a simple spreadsheet from day one."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld from payouts. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Truck-specific",
+     "Box trucks and heavily loaded vans wear tires and brakes much faster; some commercial users rack up big miles, so set mileage limits."
+    ]
+   ]
   }
  ]
 }
