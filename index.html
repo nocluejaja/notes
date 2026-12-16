@@ -1365,8 +1365,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   let toast = "";
   // keep a copy of every starred idea so it stays even if it later leaves the list
   st.saved.forEach((id) => { if (!st.savedData[id]) { const x = pool.find((p) => p.id === id); if (x) st.savedData[id] = x; } });
-  async function refresh() {
-    const btn = $a("aRefresh"); btn.disabled = true; btn.textContent = "Refreshing…";
+  async function pull() {
     let fresh = null;
     try { const r = await fetch(IDEAS_URL + "?t=" + Date.now(), { cache: "no-store" }); fresh = (await r.json()).ideas; } catch (e) {}
     const before = new Set(pool.map((p) => p.id));
@@ -1376,7 +1375,11 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
       pool = [...byId.values()];
       try { localStorage.setItem(LS + ":pool", JSON.stringify(pool)); } catch (e) {}
     }
-    const added = pool.filter((p) => !before.has(p.id)).length;
+    return { fresh, added: pool.filter((p) => !before.has(p.id)).length };
+  }
+  async function refresh() {
+    const btn = $a("aRefresh"); btn.disabled = true; btn.textContent = "Refreshing…";
+    const { fresh, added } = await pull();
     const b = st.bracket === "saved" ? null : st.bracket;
     if (b) st.offset[b] = (st.offset[b] || 0) + SHOW;
     const inB = b ? pool.filter((p) => p.b === b && !st.saved.includes(p.id)).length : 0;
@@ -1440,6 +1443,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   let start = "btc"; try { start = location.hash === "#assets" ? "assets" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
   $a("aRefresh").onclick = refresh;
   render(); show(start);
+  pull().then(({ added }) => { if (added) { toast = `${added} new idea${added > 1 ? "s" : ""} loaded.`; render(); } });
 })();
 </script>
 </body></html>

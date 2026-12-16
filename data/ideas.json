@@ -1,11 +1,11 @@
 {
  "updated": "2026-12-16",
  "brackets": {
-  "b1": "$10–50",
-  "b2": "$50–300",
-  "b3": "$300–500",
-  "b4": "$500–1K",
-  "b5": "$1K–3K",
+  "b1": "$10\u201350",
+  "b2": "$50\u2013300",
+  "b3": "$300\u2013500",
+  "b4": "$500\u20131K",
+  "b5": "$1K\u20133K",
   "b6": "$3K+"
  },
  "ideas": [
@@ -13,15 +13,15 @@
    "b": "b1",
    "id": "flip",
    "name": "Thrift & clearance flipping",
-   "cost": "$10–50 of first inventory",
+   "cost": "$10\u201350 of first inventory",
    "term": "short",
    "effort": 3,
    "pays": "Buy underpriced items (thrift, yard sales, clearance) and resell on eBay, Mercari, Facebook Marketplace.",
-   "money": "Beginners often make $0–500/month in year one. A common rule: only buy at 50%+ margin and $10+ profit per item.",
+   "money": "Beginners often make $0\u2013500/month in year one. A common rule: only buy at 50%+ margin and $10+ profit per item.",
    "risk": "Items that don't sell tie up cash; platform fees and shipping eat margin.",
    "steps": [
     [
-     "Pick 1–2 categories you already know",
+     "Pick 1\u20132 categories you already know",
      "Sneakers, video games, tools or vintage clothes. Knowing what's valuable at a glance is your edge over other shoppers."
     ],
     [
@@ -53,7 +53,7 @@
    "b": "b1",
    "id": "detail",
    "name": "Hand car-wash kit",
-   "cost": "~$30–50 (buckets, soap, microfiber, interior cleaner)",
+   "cost": "~$30\u201350 (buckets, soap, microfiber, interior cleaner)",
    "term": "short",
    "effort": 3,
    "pays": "Wash and vacuum cars at customers' homes or workplaces.",
@@ -62,7 +62,7 @@
    "steps": [
     [
      "Buy a basic kit",
-     "Two buckets (wash/rinse), car soap, wash mitt, microfiber towels, interior wipes. Avoid dish soap — it strips wax."
+     "Two buckets (wash/rinse), car soap, wash mitt, microfiber towels, interior wipes. Avoid dish soap \u2014 it strips wax."
     ],
     [
      "Do 3 cars for friends at a discount",
@@ -74,14 +74,14 @@
     ],
     [
      "Offer a monthly plan",
-     "Regulars every 2–4 weeks beat chasing new customers every time."
+     "Regulars every 2\u20134 weeks beat chasing new customers every time."
     ],
     [
      "Track time per car",
      "If a car takes 90 minutes, make sure your price is worth 90 minutes of your time."
     ]
    ],
-   "next": "Upgrade to a full mobile-detailing kit ($500–1K tier).",
+   "next": "Upgrade to a full mobile-detailing kit ($500\u20131K tier).",
    "src": "check locally",
    "added": "2026-12-16"
   },
@@ -97,16 +97,16 @@
    "risk": "Bad placements earn almost nothing; you need the owner's OK and may share a cut.",
    "steps": [
     [
-     "Buy 2–3 used machines locally",
+     "Buy 2\u20133 used machines locally",
      "Facebook Marketplace and Craigslist often have them cheap. Check the coin mechanism works and the key is included."
     ],
     [
      "Choose places with waiting customers",
-     "Barbershops, laundromats, tire shops, small restaurants — anywhere people wait and kids tag along."
+     "Barbershops, laundromats, tire shops, small restaurants \u2014 anywhere people wait and kids tag along."
     ],
     [
      "Ask the owner in person",
-     "Offer a small share (often 10–20%) or a flat monthly amount. Bring a clean machine so they see what it looks like."
+     "Offer a small share (often 10\u201320%) or a flat monthly amount. Bring a clean machine so they see what it looks like."
     ],
     [
      "Write down the deal",
@@ -117,7 +117,7 @@
      "If a spot earns little, move the machine. Location is the whole game."
     ]
    ],
-   "next": "Proves you can find placements — the key skill for vending, claw machines and ATMs.",
+   "next": "Proves you can find placements \u2014 the key skill for vending, claw machines and ATMs.",
    "src": "Swoop Funding vending guide",
    "added": "2026-12-16"
   },
@@ -125,7 +125,7 @@
    "b": "b2",
    "id": "electronics",
    "name": "Broken-electronics repair & flip",
-   "cost": "$50–300 for broken phones/consoles + small tool kit",
+   "cost": "$50\u2013300 for broken phones/consoles + small tool kit",
    "term": "short",
    "effort": 3,
    "pays": "Buy broken or 'for parts' devices, fix common faults (screens, batteries, ports), resell.",
@@ -137,7 +137,7 @@
      "One console or phone model. You learn its common failures and parts fast."
     ],
     [
-     "Learn its top 2–3 repairs",
+     "Learn its top 2\u20133 repairs",
      "YouTube and iFixit guides show screens, batteries, HDMI ports, etc. Practice on the cheapest broken unit first."
     ],
     [
@@ -165,7 +165,7 @@
    "term": "short",
    "effort": 3,
    "pays": "Clean driveways, siding, decks, fences for homeowners.",
-   "money": "Typical exterior jobs run about $190–400 each.",
+   "money": "Typical exterior jobs run about $190\u2013400 each.",
    "risk": "Physical work; you can damage surfaces if untrained; get liability insurance before big jobs.",
    "steps": [
     [
@@ -174,11 +174,11 @@
     ],
     [
      "Practice on your own and friends' driveways",
-     "Learn nozzle distance — too close and you'll etch concrete or wood."
+     "Learn nozzle distance \u2014 too close and you'll etch concrete or wood."
     ],
     [
      "Start with driveways and sidewalks",
-     "Easiest, lowest-risk jobs. Siding and roofs need 'soft washing' with chemicals — learn later."
+     "Easiest, lowest-risk jobs. Siding and roofs need 'soft washing' with chemicals \u2014 learn later."
     ],
     [
      "Price by the job, not the hour",
@@ -200,8 +200,8 @@
   {
    "b": "b3",
    "id": "candyroute",
-   "name": "Small candy-machine route (5–8 units)",
-   "cost": "~$300–500 total",
+   "name": "Small candy-machine route (5\u20138 units)",
+   "cost": "~$300\u2013500 total",
    "term": "long",
    "effort": 2,
    "pays": "Same as single machines, but a route you service in one trip.",
@@ -233,16 +233,16 @@
    "b": "b4",
    "id": "pw2",
    "name": "Pressure washing (full basic kit)",
-   "cost": "$500–1,000 (washer, surface cleaner, hoses, chemicals, flyers)",
+   "cost": "$500\u20131,000 (washer, surface cleaner, hoses, chemicals, flyers)",
    "term": "short",
    "effort": 3,
    "pays": "Same service, faster and more professional, so you can take bigger jobs.",
-   "money": "Typical jobs ~$190–400; repeat clients and neighborhood stacking cut your drive time.",
+   "money": "Typical jobs ~$190\u2013400; repeat clients and neighborhood stacking cut your drive time.",
    "risk": "Equipment repairs; seasonal in cold months.",
    "steps": [
     [
      "Add a surface cleaner",
-     "The spinning disc tool cleans driveways 3–4x faster and evenly — your biggest time saver."
+     "The spinning disc tool cleans driveways 3\u20134x faster and evenly \u2014 your biggest time saver."
     ],
     [
      "Register the business and get liability insurance",
@@ -261,7 +261,7 @@
      "Offer gutter cleaning or holiday-light installs in cold months, or save summer income for the slow season."
     ]
    ],
-   "next": "Commercial-grade washer ($1,200–6,000) for storefronts and HOAs.",
+   "next": "Commercial-grade washer ($1,200\u20136,000) for storefronts and HOAs.",
    "src": "Angi; ZenBusiness startup costs",
    "added": "2026-12-16"
   },
@@ -269,11 +269,11 @@
    "b": "b4",
    "id": "lawn",
    "name": "Lawn mowing service (starter)",
-   "cost": "~$755–1,360 for push mower, trimmer, blower (as low as ~$300 used)",
+   "cost": "~$755\u20131,360 for push mower, trimmer, blower (as low as ~$300 used)",
    "term": "short",
    "effort": 3,
    "pays": "Mow, trim and blow residential lawns on a weekly or biweekly route.",
-   "money": "Standard lawns are often $45–75 per visit; bigger lawns more. Recurring customers mean steady weekly income in season.",
+   "money": "Standard lawns are often $45\u201375 per visit; bigger lawns more. Recurring customers mean steady weekly income in season.",
    "risk": "Seasonal in many areas; heat and weather; needs a way to haul equipment.",
    "steps": [
     [
@@ -286,11 +286,11 @@
     ],
     [
      "Start on your own street",
-     "Flyers and door knocks within a few blocks build a tight route — less driving, more lawns per hour."
+     "Flyers and door knocks within a few blocks build a tight route \u2014 less driving, more lawns per hour."
     ],
     [
      "Sell weekly or biweekly plans",
-     "A route of 15–20 regulars is predictable income every week of the season."
+     "A route of 15\u201320 regulars is predictable income every week of the season."
     ],
     [
      "Add services",
@@ -309,11 +309,11 @@
    "b": "b4",
    "id": "mobiledetail",
    "name": "Mobile car detailing (pro kit)",
-   "cost": "Can start around $500–1,000 if you have a car",
+   "cost": "Can start around $500\u20131,000 if you have a car",
    "term": "short",
    "effort": 3,
    "pays": "Full interior and exterior detailing at the customer's home or work.",
-   "money": "Mobile detailing averages about $144–254 per job nationally.",
+   "money": "Mobile detailing averages about $144\u2013254 per job nationally.",
    "risk": "Needs water/power access at the job; physical work; insurance recommended.",
    "steps": [
     [
@@ -337,7 +337,7 @@
      "Monthly maintenance washes for past customers keep the calendar full."
     ]
    ],
-   "next": "Add ceramic coating or paint correction later — higher-ticket services.",
+   "next": "Add ceramic coating or paint correction later \u2014 higher-ticket services.",
    "src": "Thumbtack (Apr 2026); Starter Story; Jobber",
    "added": "2026-12-16"
   },
@@ -345,11 +345,11 @@
    "b": "b4",
    "id": "windows",
    "name": "Window cleaning",
-   "cost": "Basic tools from a few hundred; small residential setup ~$1,000–3,000",
+   "cost": "Basic tools from a few hundred; small residential setup ~$1,000\u20133,000",
    "term": "short",
    "effort": 3,
    "pays": "Clean inside/outside windows for homes, then small storefronts.",
-   "money": "A typical house of ~22 windows averages about $310 (range ~$190–460).",
+   "money": "A typical house of ~22 windows averages about $310 (range ~$190\u2013460).",
    "risk": "Ladders and heights are dangerous; get insurance; seasonal in cold areas.",
    "steps": [
     [
@@ -358,7 +358,7 @@
     ],
     [
      "Learn the technique on your own home",
-     "YouTube 'fanning' squeegee technique — streak-free work is what gets repeat customers."
+     "YouTube 'fanning' squeegee technique \u2014 streak-free work is what gets repeat customers."
     ],
     [
      "Start with single-story homes",
@@ -366,7 +366,7 @@
     ],
     [
      "Add storefronts on a monthly route",
-     "Small shops want clean glass every 2–4 weeks: steady recurring income."
+     "Small shops want clean glass every 2\u20134 weeks: steady recurring income."
     ],
     [
      "Upsell screens, tracks, gutters",
@@ -381,11 +381,11 @@
    "b": "b4",
    "id": "flip2",
    "name": "Furniture & bigger-ticket flipping",
-   "cost": "$500–1,000 rolling inventory",
+   "cost": "$500\u20131,000 rolling inventory",
    "term": "short",
    "effort": 3,
    "pays": "Buy furniture/appliances cheap, clean or refinish, sell locally.",
-   "money": "Furniture flips often run 50–100% margins.",
+   "money": "Furniture flips often run 50\u2013100% margins.",
    "risk": "Needs storage space and a way to haul items.",
    "steps": [
     [
@@ -394,7 +394,7 @@
     ],
     [
      "Learn one refinish method",
-     "Paint, new hardware, or sanding and staining — one skill done well is enough."
+     "Paint, new hardware, or sanding and staining \u2014 one skill done well is enough."
     ],
     [
      "Stick to solid wood and popular styles",
@@ -417,7 +417,7 @@
    "b": "b5",
    "id": "bounce",
    "name": "Bounce house rental",
-   "cost": "Basic 10×10 ~$1,000; combos $2,000–6,000; insurance ~$1,500–3,000/yr",
+   "cost": "Basic 10\u00d710 ~$1,000; combos $2,000\u20136,000; insurance ~$1,500\u20133,000/yr",
    "term": "long",
    "effort": 2,
    "pays": "Rent to birthday parties and events, mostly weekends.",
@@ -426,7 +426,7 @@
    "steps": [
     [
      "Get an insurance quote FIRST",
-     "Inflatable-specific liability insurance can cost $1,500–3,000/yr. If the quote kills the math, you've saved a costly mistake."
+     "Inflatable-specific liability insurance can cost $1,500\u20133,000/yr. If the quote kills the math, you've saved a costly mistake."
     ],
     [
      "Buy one commercial-grade unit",
@@ -449,7 +449,7 @@
      "Google Business profile, Facebook groups, local party pages. Weekends book weeks ahead."
     ]
    ],
-   "next": "Add a combo unit — they earn more per rental.",
+   "next": "Add a combo unit \u2014 they earn more per rental.",
    "src": "Quipli; ZenBusiness; Reservety",
    "added": "2026-12-16"
   },
@@ -457,11 +457,11 @@
    "b": "b5",
    "id": "claw",
    "name": "Claw machine placement",
-   "cost": "Used full-size machines ~$500–4,000; prizes",
+   "cost": "Used full-size machines ~$500\u20134,000; prizes",
    "term": "long",
    "effort": 2,
    "pays": "Place in restaurants, laundromats, bowling alleys; you keep plays minus the location's share.",
-   "money": "Location drives everything; operators aim for prize costs around 25–35% of revenue and often give the location ~10–20%.",
+   "money": "Location drives everything; operators aim for prize costs around 25\u201335% of revenue and often give the location ~10\u201320%.",
    "risk": "Bad spots barely earn; theft/vandalism; check your state's rules on skill/prize games.",
    "steps": [
     [
@@ -470,7 +470,7 @@
     ],
     [
      "Negotiate the split",
-     "Revenue share (often 10–20%) or flat rent. Put it in writing."
+     "Revenue share (often 10\u201320%) or flat rent. Put it in writing."
     ],
     [
      "Buy a used machine with a card reader if possible",
@@ -493,11 +493,11 @@
    "b": "b5",
    "id": "carpet",
    "name": "Carpet & upholstery cleaning",
-   "cost": "Entry portable extractor ~$1,500–3,500 + chemicals",
+   "cost": "Entry portable extractor ~$1,500\u20133,500 + chemicals",
    "term": "short",
    "effort": 3,
    "pays": "Deep-clean carpets, rugs, sofas for homes, rentals and small offices.",
-   "money": "Pros often charge about $40–125 per room; upholstery about $50–150 per piece.",
+   "money": "Pros often charge about $40\u2013125 per room; upholstery about $50\u2013150 per piece.",
    "risk": "Poor results mean bad reviews; learn spotting and drying; insurance needed.",
    "steps": [
     [
@@ -506,7 +506,7 @@
     ],
     [
      "Take a short certification course",
-     "IICRC-style training teaches chemistry and drying — it also reassures customers."
+     "IICRC-style training teaches chemistry and drying \u2014 it also reassures customers."
     ],
     [
      "Practice on your own and friends' carpets",
@@ -514,7 +514,7 @@
     ],
     [
      "Target landlords and Airbnb hosts",
-     "They need cleaning between tenants/guests — steady repeat work."
+     "They need cleaning between tenants/guests \u2014 steady repeat work."
     ],
     [
      "Upsell protector, pet odor treatment, upholstery",
@@ -533,7 +533,7 @@
    "term": "long",
    "effort": 1,
    "pays": "Rent it by the day to people moving furniture, hauling yard waste, or picking up purchases.",
-   "money": "Open utility trailers commonly rent for about $50–85/day and rent frequently.",
+   "money": "Open utility trailers commonly rent for about $50\u201385/day and rent frequently.",
    "risk": "Damage, theft and renters with unsafe tow setups; get proper coverage or use a platform with protection.",
    "steps": [
     [
@@ -542,7 +542,7 @@
     ],
     [
      "Buy a common size",
-     "5×8 to 6×12 open trailers fit the most renters and most tow vehicles."
+     "5\u00d78 to 6\u00d712 open trailers fit the most renters and most tow vehicles."
     ],
     [
      "Get coverage",
@@ -557,7 +557,7 @@
      "Ratchet straps, dolly, moving blankets for a few dollars each."
     ]
    ],
-   "next": "Add a dump trailer — higher daily rates.",
+   "next": "Add a dump trailer \u2014 higher daily rates.",
    "src": "Reservety trailer guide; BigRentals",
    "added": "2026-12-16"
   },
@@ -565,11 +565,11 @@
    "b": "b5",
    "id": "atm",
    "name": "ATM in a local business",
-   "cost": "Used machines ~$1,500–3,000 + the cash you load",
+   "cost": "Used machines ~$1,500\u20133,000 + the cash you load",
    "term": "long",
    "effort": 1,
    "pays": "You earn the surcharge (avg ~$3.22 per withdrawal) in a bar, salon, convenience store, etc.",
-   "money": "Well-placed machines often net ~$200–600/month; weak spots far less.",
+   "money": "Well-placed machines often net ~$200\u2013600/month; weak spots far less.",
    "risk": "Your cash sits inside it; loading, wireless and repair costs; location can ask you to leave.",
    "steps": [
     [
@@ -586,7 +586,7 @@
     ],
     [
      "Plan your cash",
-     "Budget the cash you'll load (often a couple thousand) — that money is tied up in the machine."
+     "Budget the cash you'll load (often a couple thousand) \u2014 that money is tied up in the machine."
     ],
     [
      "Track withdrawals monthly",
@@ -601,11 +601,11 @@
    "b": "b5",
    "id": "vend",
    "name": "Used vending machine (snack/drink)",
-   "cost": "Used ~$1,200–3,000; plus $200–400 first inventory",
+   "cost": "Used ~$1,200\u20133,000; plus $200\u2013400 first inventory",
    "term": "long",
    "effort": 2,
    "pays": "Place in breakrooms, gyms, apartment laundry rooms; restock weekly.",
-   "money": "Typical net is modest — guides range from ~$40–120 to ~$75–300 per machine per month; top spots more.",
+   "money": "Typical net is modest \u2014 guides range from ~$40\u2013120 to ~$75\u2013300 per machine per month; top spots more.",
    "risk": "Location is everything; product cost and commissions eat ~half of sales.",
    "steps": [
     [
@@ -641,7 +641,7 @@
    "term": "long",
    "effort": 2,
    "pays": "Rent your car by the day through Turo.",
-   "money": "US hosts averaged ~$874/month per car in 2025, booked ~15 days/month — before maintenance and insurance.",
+   "money": "US hosts averaged ~$874/month per car in 2025, booked ~15 days/month \u2014 before maintenance and insurance.",
    "risk": "Wear and tear, mechanical failure and lost income in the shop aren't covered; check your local market first.",
    "steps": [
     [
@@ -662,7 +662,7 @@
     ],
     [
      "Budget maintenance",
-     "Set aside part of each trip for tires, brakes and oil — Turo doesn't cover wear."
+     "Set aside part of each trip for tires, brakes and oil \u2014 Turo doesn't cover wear."
     ]
    ],
    "next": "Hosts with 3 cars averaged ~$32K/year (before costs).",
@@ -673,11 +673,11 @@
    "b": "b6",
    "id": "photobooth",
    "name": "Photo booth rental",
-   "cost": "Typical startup $3,000–15,000; many launch one open-air booth around $5,000",
+   "cost": "Typical startup $3,000\u201315,000; many launch one open-air booth around $5,000",
    "term": "long",
    "effort": 2,
    "pays": "Rent booths for weddings, birthdays, corporate events and school dances.",
-   "money": "Events often bring $400–1,200; one large booking-data set puts a typical event around $681.",
+   "money": "Events often bring $400\u20131,200; one large booking-data set puts a typical event around $681.",
    "risk": "Weekend work; equipment must be reliable; insurance often required by venues.",
    "steps": [
     [
@@ -689,7 +689,7 @@
      "Camera/tablet, lighting, backdrop, printer if offering prints, and booth software for sharing."
     ],
     [
-     "Do 2–3 discounted events",
+     "Do 2\u20133 discounted events",
      "Get photos/videos of the booth in action for your marketing."
     ],
     [
@@ -709,7 +709,7 @@
    "b": "b6",
    "id": "junk",
    "name": "Junk removal (with a pickup/trailer)",
-   "cost": "~$2,000–5,000 if you already own a pickup (trailer, insurance, marketing)",
+   "cost": "~$2,000\u20135,000 if you already own a pickup (trailer, insurance, marketing)",
    "term": "short",
    "effort": 3,
    "pays": "Haul unwanted furniture, appliances, yard debris and cleanouts.",
@@ -722,7 +722,7 @@
     ],
     [
      "Learn local dump rules and fees",
-     "Landfill fees average around $62/ton nationally — know yours before quoting."
+     "Landfill fees average around $62/ton nationally \u2014 know yours before quoting."
     ],
     [
      "Price by volume",
@@ -745,11 +745,11 @@
    "b": "b6",
    "id": "route",
    "name": "Vending / ATM / claw route",
-   "cost": "$3,000–10,000+",
+   "cost": "$3,000\u201310,000+",
    "term": "long",
    "effort": 2,
-   "pays": "Scale what works: 5–10 placements serviced on one weekly loop.",
-   "money": "Roughly 15–25 typical vending machines for $1,000–2,000/month net; strong spots much more.",
+   "pays": "Scale what works: 5\u201310 placements serviced on one weekly loop.",
+   "money": "Roughly 15\u201325 typical vending machines for $1,000\u20132,000/month net; strong spots much more.",
    "risk": "Bad locations drag everything down; don't scale until one machine proves itself.",
    "steps": [
     [
@@ -758,7 +758,7 @@
     ],
     [
      "Cluster machines geographically",
-     "One loop, one day — drive time is your hidden cost."
+     "One loop, one day \u2014 drive time is your hidden cost."
     ],
     [
      "Use a simple spreadsheet or app",
@@ -770,7 +770,7 @@
     ],
     [
      "Know it can be sold",
-     "Established routes are bought and sold — the business itself becomes an asset."
+     "Established routes are bought and sold \u2014 the business itself becomes an asset."
     ]
    ],
    "next": "Hire help or sell the route later.",
@@ -781,10 +781,10 @@
    "b": "b6",
    "id": "bouncebiz",
    "name": "Party rental business (combos + trailer)",
-   "cost": "$5,000–30,000 typical to launch",
+   "cost": "$5,000\u201330,000 typical to launch",
    "term": "long",
    "effort": 3,
-   "pays": "Multiple inflatables, tables/chairs, delivery — weekend events.",
+   "pays": "Multiple inflatables, tables/chairs, delivery \u2014 weekend events.",
    "money": "Combo units earn noticeably more per rental than basic houses.",
    "risk": "Insurance, storage, a tow vehicle, and weekends are no longer yours.",
    "steps": [
@@ -807,6 +807,618 @@
    ],
    "next": "Hire delivery help as you add units.",
    "src": "Reservety 2026; Fash",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b1",
+   "id": "snowshovel",
+   "name": "Snow shoveling (winter)",
+   "cost": "~$30\u201350: two good shovels, ice melt, gloves",
+   "term": "short",
+   "effort": 3,
+   "pays": "Clear driveways, walks and steps after storms for neighbors, older homeowners and small businesses.",
+   "money": "Homeowners commonly pay $25\u201375 per hour for shoveling, or about $30\u201370 per driveway visit.",
+   "risk": "Weather-dependent; hard physical work; slippery steps you salt are a liability if missed.",
+   "steps": [
+    [
+     "Get the right gear",
+     "A wide pusher shovel for driveways, a smaller one for steps, ice melt that's safe for pets and concrete."
+    ],
+    [
+     "Sign people up BEFORE the storm",
+     "Door-hang a simple note on your street: name, number, price per visit. Neighbors book you once the forecast hits."
+    ],
+    [
+     "Offer a season list",
+     "Regulars you clear after every snowfall beat one-off calls \u2014 set a per-visit price and an order you go in."
+    ],
+    [
+     "Prioritize safety spots",
+     "Steps and walkways first; salt them. Customers notice slips more than a clean driveway."
+    ],
+    [
+     "Upgrade with profits",
+     "Save for a used snow blower ($300\u2013500 tier) so you can clear 3\u20134x more driveways per storm."
+    ]
+   ],
+   "next": "A used snow blower route.",
+   "src": "Angi; HomeAdvisor; Bob Vila",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b1",
+   "id": "petsit",
+   "name": "Pet sitting & dog walking (Rover)",
+   "cost": "~$0\u201350 (leash, bags, treats; Rover profile setup)",
+   "term": "short",
+   "effort": 2,
+   "pays": "Walk dogs, do drop-in visits, or board pets through Rover or for neighbors directly.",
+   "money": "Rover keeps a 20% service fee, so you take home 80% of what you charge. Overnight sitting commonly runs about $35\u201375/night depending on your city.",
+   "risk": "You're responsible for someone's pet; cancellations; fees cut into small bookings.",
+   "steps": [
+    [
+     "Create a strong profile",
+     "Clear photos, your experience with pets, your home setup if boarding. Profiles with reviews book far more."
+    ],
+    [
+     "Start with friends and neighbors",
+     "Ask them to book you through the app so you get your first reviews."
+    ],
+    [
+     "Price to cover the 20% fee",
+     "If you want $40/night in your pocket, list around $50."
+    ],
+    [
+     "Send photo updates",
+     "Owners rebook sitters who send pictures and short notes."
+    ],
+    [
+     "Move regulars to repeat bookings",
+     "Recurring walks fill your week and are the most reliable income."
+    ]
+   ],
+   "next": "Overnight boarding, or a local pet-care business with your own clients.",
+   "src": "Rover help center; Alidropship",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b1",
+   "id": "printables",
+   "name": "Etsy printables / digital downloads",
+   "cost": "~$0\u201350 (free design tools, $0.20 per listing)",
+   "term": "long",
+   "effort": 2,
+   "pays": "Design planners, templates, wall art or checklists once and sell the download again and again.",
+   "money": "Etsy charges $0.20 per listing, 6.5% per sale and 3% + $0.25 processing; a $10 download nets roughly $8.70.",
+   "risk": "Lots of copycats and low prices; Etsy requires the designs to be your own; most listings sell little until you find a niche.",
+   "steps": [
+    [
+     "Pick a narrow niche",
+     "e.g. budgeting sheets for teens, wedding seating charts, workout trackers \u2014 narrow beats generic."
+    ],
+    [
+     "Design 10 listings, not 1",
+     "Etsy rewards shops with variety; each listing is a lottery ticket that keeps working."
+    ],
+    [
+     "Use searchable titles",
+     "Write titles like a buyer would search: 'printable monthly budget planner PDF'."
+    ],
+    [
+     "Make great mockup images",
+     "Show the printable in use (on a desk, framed). Images sell digital items."
+    ],
+    [
+     "Double down on what sells",
+     "After 60 days, make variations of your best sellers."
+    ]
+   ],
+   "next": "Bundles, your own website, or physical prints.",
+   "src": "Etsy fee guides (2026); Checkout Page",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b2",
+   "id": "lightslabor",
+   "name": "Holiday light hanging & takedown (labor only)",
+   "cost": "~$100\u2013300 (ladder you trust, clips, timers, extension cords)",
+   "term": "short",
+   "effort": 3,
+   "pays": "Hang and remove customers' own holiday lights \u2014 takedown season is January, hanging season starts in November.",
+   "money": "Labor-only work on customer-owned lights runs about $2\u20135 per linear foot; removal alone is often about $0.50 per foot.",
+   "risk": "Ladders and rooftops are dangerous; only do single-story at first; get liability insurance before roofs.",
+   "steps": [
+    [
+     "Start with takedowns in January",
+     "Many people want lights down and stored without climbing ladders \u2014 easy first jobs."
+    ],
+    [
+     "Measure and quote per foot",
+     "Measure the roofline once and quote clearly; write it down for next season."
+    ],
+    [
+     "Use clips, never staples",
+     "Damage-free clips protect gutters and shingles and look professional."
+    ],
+    [
+     "Offer storage labeling",
+     "Label each strand by location so next year's install is fast \u2014 customers love it."
+    ],
+    [
+     "Book next season on the spot",
+     "Get a deposit or a reminder list in January for November installs."
+    ]
+   ],
+   "next": "A full holiday lighting business that supplies the lights.",
+   "src": "Grey Journal (2026); Angi",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b2",
+   "id": "gutters",
+   "name": "Gutter cleaning",
+   "cost": "~$150\u2013300 (sturdy ladder + stabilizer, scoop, gloves, buckets)",
+   "term": "short",
+   "effort": 3,
+   "pays": "Clean out gutters and downspouts in spring and fall; pairs with pressure washing and lights.",
+   "money": "Homeowners pay about $167 on average, with most jobs between $119 and $234.",
+   "risk": "Falls are the big risk \u2014 stay single-story until confident; get insurance.",
+   "steps": [
+    [
+     "Buy a ladder stabilizer",
+     "It keeps the ladder off the gutter and wider-based \u2014 the single best safety buy."
+    ],
+    [
+     "Start with single-story homes",
+     "Faster, safer, and the most common jobs."
+    ],
+    [
+     "Flush downspouts",
+     "Run a hose to confirm water flows; customers pay for working gutters, not just empty ones."
+    ],
+    [
+     "Show before/after photos",
+     "Customers can't see their gutters \u2014 photos prove the work."
+    ],
+    [
+     "Sell a twice-a-year plan",
+     "Spring + fall on a schedule = repeat income."
+    ]
+   ],
+   "next": "Bundle with pressure washing and holiday lights for year-round work.",
+   "src": "Angi; HomeAdvisor; Taskrabbit",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b2",
+   "id": "heatpress",
+   "name": "Custom shirts with a heat press",
+   "cost": "Entry heat press ~$150\u2013500 + blank shirts and transfers",
+   "term": "short",
+   "effort": 2,
+   "pays": "Print custom shirts for teams, events, small businesses, family reunions and Etsy.",
+   "money": "Small sellers commonly charge $15\u201325 per custom shirt; a supplier example puts profit around $14\u201316 per shirt at $20.",
+   "risk": "Cheap presses heat unevenly; design rights \u2014 don't print logos or characters you don't own.",
+   "steps": [
+    [
+     "Buy a reliable press",
+     "Even heat matters more than size; a 15\u00d715 press handles most shirts."
+    ],
+    [
+     "Use ready-made transfers",
+     "Screen-printed or DTF transfers are easier than cutting vinyl and look pro."
+    ],
+    [
+     "Sell to groups first",
+     "Teams, churches, reunions, small businesses \u2014 one order can be 20\u201350 shirts."
+    ],
+    [
+     "Price per order, with minimums",
+     "Setup takes time; charge more per shirt on small orders."
+    ],
+    [
+     "Show samples",
+     "Wear your work and post photos; local groups order from what they see."
+    ]
+   ],
+   "next": "Add hats, tote bags, or a second press for volume.",
+   "src": "Printify; HeatPressNation; Transfer Express",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b2",
+   "id": "movinghelp",
+   "name": "Moving help (loading/unloading labor)",
+   "cost": "~$100\u2013250: hand truck/dolly, straps, moving blankets, gloves",
+   "term": "short",
+   "effort": 3,
+   "pays": "Load and unload rental trucks and storage units; list on Moving Help marketplace or TaskRabbit.",
+   "money": "Two helpers for two hours average about $270 on the U-Haul Moving Help marketplace.",
+   "risk": "Heavy lifting and injury risk; damage claims \u2014 learn proper lifting and wrapping.",
+   "steps": [
+    [
+     "Team up with a partner",
+     "Most jobs need two people; two-person crews get booked more."
+    ],
+    [
+     "Get the basic kit",
+     "Appliance dolly, furniture straps, blankets and stretch wrap protect items and your back."
+    ],
+    [
+     "List on marketplaces",
+     "Moving Help and TaskRabbit bring customers who already need labor."
+    ],
+    [
+     "Collect reviews fast",
+     "Early 5-star reviews push you up the listings."
+    ],
+    [
+     "Add packing and junk haul-away",
+     "Higher-paid add-ons that come from the same customers."
+    ]
+   ],
+   "next": "Junk removal or a small moving company.",
+   "src": "U-Haul Moving Help; MoveBuddha",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b3",
+   "id": "snowblower",
+   "name": "Snow blower route (winter)",
+   "cost": "A used walk-behind snow blower (check local listings) + shovels, salt",
+   "term": "short",
+   "effort": 3,
+   "pays": "Clear multiple driveways per storm on a set route of regular customers.",
+   "money": "Driveway clearing usually runs about $30\u201370 per visit; per-hour shoveling/blowing about $25\u201375.",
+   "risk": "Needs snow to earn; machine breakdowns mid-storm; long hours during big storms.",
+   "steps": [
+    [
+     "Buy a reliable used two-stage blower",
+     "Two-stage handles heavy, wet snow; have it serviced before the season."
+    ],
+    [
+     "Build a tight route",
+     "10\u201320 driveways within a few blocks so you're not driving between jobs in a storm."
+    ],
+    [
+     "Set clear rules",
+     "When you start (e.g. after 2 inches), order of service, and price per visit or per season."
+    ],
+    [
+     "Carry spare parts",
+     "Shear pins and fuel \u2014 a $5 pin saves a whole night of income."
+    ],
+    [
+     "Collect payment simply",
+     "Prepaid season plans or app payments avoid chasing money."
+    ]
+   ],
+   "next": "A plow truck or commercial lots.",
+   "src": "HomeAdvisor; LawnStarter; Entrepreneur",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b3",
+   "id": "mowerflip",
+   "name": "Lawn mower & small-engine flipping",
+   "cost": "~$300\u2013500 for 2\u20134 project mowers + basic tools",
+   "term": "short",
+   "effort": 3,
+   "pays": "Buy non-running mowers, trimmers and blowers cheap, fix (usually fuel or carburetor issues), clean up and resell.",
+   "money": "Results vary: one reseller built a $50K business flipping mowers, while a mower shop owner warns riding mowers often aren't profitable once parts are added up.",
+   "risk": "Parts costs can erase profit on riders; seasonal demand (sell in spring).",
+   "steps": [
+    [
+     "Start with push mowers",
+     "Simpler and cheaper to fix than riding mowers; most problems are old fuel and dirty carburetors."
+    ],
+    [
+     "Buy complete, decent-looking units",
+     "Missing parts eat profit; avoid machines with obvious engine damage."
+    ],
+    [
+     "Learn carb cleaning and basic tune-ups",
+     "YouTube covers the common fixes; a community college small-engine course goes deeper."
+    ],
+    [
+     "Time your selling",
+     "Buy in fall/winter when cheap, sell in spring when demand peaks."
+    ],
+    [
+     "Show it running",
+     "A short video of it starting and cutting sells it fast."
+    ]
+   ],
+   "next": "Small-engine repair service for neighbors.",
+   "src": "Side Hustle Nation; LawnMowerForum; BobIsTheOilGuy forums",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b3",
+   "id": "notary",
+   "name": "Mobile notary",
+   "cost": "Varies by state: commission, bond, stamp, journal, E&O insurance (often a few hundred)",
+   "term": "short",
+   "effort": 2,
+   "pays": "Travel to customers to notarize documents (wills, affidavits, car titles); later upgrade to loan signings.",
+   "money": "Your state caps the per-signature fee (e.g. $15 in California, $10 in Arizona, $5 in Illinois), but mobile notaries add travel fees (often $25\u201375 locally). Loan signings commonly pay $75\u2013200.",
+   "risk": "Fee caps limit per-signature income; mistakes create liability (get E&O insurance); loan-signing fees vary a lot.",
+   "steps": [
+    [
+     "Check your state's notary rules",
+     "Your Secretary of State website lists requirements, fees and the fee cap."
+    ],
+    [
+     "Get commissioned and equipped",
+     "Training (if required), bond, stamp, journal, and errors & omissions insurance."
+    ],
+    [
+     "Charge travel separately",
+     "State caps apply to the notarization, not your trip; post clear travel fees."
+    ],
+    [
+     "Target hospitals, nursing homes, car dealers, law offices",
+     "They need notaries on short notice."
+    ],
+    [
+     "Upgrade to loan signing agent",
+     "Training and background check unlock higher-paying real-estate signings."
+    ]
+   ],
+   "next": "Notary signing agent for real-estate closings.",
+   "src": "National Notary Association; MobileNotaryNet; DocuSign",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b3",
+   "id": "print3d",
+   "name": "3D printing products",
+   "cost": "Printer ~$300\u2013700 + filament",
+   "term": "long",
+   "effort": 2,
+   "pays": "Design or license models and sell prints: organizers, replacement parts, custom gifts, hobby parts.",
+   "money": "A good target is about 20% profit after materials, platform fees and shipping; filament is usually the smallest cost \u2014 your time is the biggest.",
+   "risk": "Lots of competition; don't sell prints of copyrighted designs; failed prints waste time.",
+   "steps": [
+    [
+     "Learn to print reliably first",
+     "Print 20 things for yourself before selling anything."
+    ],
+    [
+     "Pick a niche with a real need",
+     "Replacement parts, RV/boat organizers, tabletop gaming, custom name items."
+    ],
+    [
+     "Use licensed or your own designs",
+     "Many designers sell commercial licenses; respect them."
+    ],
+    [
+     "Price for your time",
+     "Include print hours, post-processing, packaging and fees \u2014 not just filament."
+    ],
+    [
+     "Sell locally and online",
+     "Etsy, eBay, craft fairs, and local businesses needing custom parts."
+    ]
+   ],
+   "next": "A second printer, or design files you sell digitally.",
+   "src": "Shopify; Creality; QIDI",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b4",
+   "id": "tablechair",
+   "name": "Table & chair rentals (starter)",
+   "cost": "~$500\u20131,000 (e.g. 6-ft tables ~$145 each, folding chairs ~$11 each)",
+   "term": "long",
+   "effort": 2,
+   "pays": "Rent tables and chairs for backyard parties, graduations and church events, with delivery.",
+   "money": "Typical rental rates are about $1.50\u20133 per chair and $8\u201315 per table per day; many rental businesses set a $150\u2013300 delivery minimum.",
+   "risk": "Needs storage and a vehicle; low per-item prices mean delivery minimums matter.",
+   "steps": [
+    [
+     "Start with a 'party package'",
+     "e.g. 4 tables + 32 chairs: easy to price and covers most backyard parties."
+    ],
+    [
+     "Set a delivery minimum",
+     "Without one, gas and time eat the profit on small orders."
+    ],
+    [
+     "Buy commercial-grade",
+     "Lifetime-style tables and sturdy chairs survive hundreds of rentals."
+    ],
+    [
+     "Get on local party pages",
+     "Facebook groups, graduation and church communities book weeks ahead."
+    ],
+    [
+     "Add linens and tents later",
+     "Bundles turn small orders into bigger bookings."
+    ]
+   ],
+   "next": "Tents, linens and a full party-rental business.",
+   "src": "TapGoods; Booqable; Fash",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b5",
+   "id": "lightsbiz",
+   "name": "Holiday lighting business (you supply the lights)",
+   "cost": "Around $2,400 to start (lights, clips, ladders, insurance, marketing)",
+   "term": "short",
+   "effort": 3,
+   "pays": "Design, install, maintain and remove holiday lighting; you own the lights and lease them each season.",
+   "money": "Installers who supply the lights charge about $7\u201312 per linear foot; the average professional install is about $443, with bigger homes much more.",
+   "risk": "Short season (Oct\u2013Jan); ladder/roof safety; need storage for lights.",
+   "steps": [
+    [
+     "Get insurance first",
+     "Roof work needs liability coverage."
+    ],
+    [
+     "Buy commercial-grade LED",
+     "Lasts many seasons and you reuse it on the same house each year."
+    ],
+    [
+     "Sell all-inclusive packages",
+     "Design + install + service calls + takedown + storage \u2014 one yearly price."
+    ],
+    [
+     "Book early",
+     "Start selling in September; schedules fill by mid-November."
+    ],
+    [
+     "Renew customers in January",
+     "Takedown day is when you rebook next year."
+    ]
+   ],
+   "next": "Commercial properties and HOAs.",
+   "src": "Grey Journal (2026); Angi",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b6",
+   "id": "hotdog",
+   "name": "Hot dog cart",
+   "cost": "~$3,200\u201310,300 to launch; permits ~$300\u20131,000",
+   "term": "short",
+   "effort": 3,
+   "pays": "Sell hot dogs and drinks at events, construction sites, breweries and busy corners.",
+   "money": "Simple menu with low food cost; one guide estimates break-even in 4\u20136 months \u2014 but daily sales depend entirely on location and events.",
+   "risk": "Health permits and commissary rules; weather; some cities restrict where you can vend.",
+   "steps": [
+    [
+     "Call your health department first",
+     "Ask what permits, commissary and cart specs are required before buying."
+    ],
+    [
+     "Buy a used, compliant cart",
+     "Used carts are often about half the price of new \u2014 make sure it meets local code."
+    ],
+    [
+     "Lock in event spots",
+     "Breweries, farmers markets, sports events and construction sites give steady crowds."
+    ],
+    [
+     "Keep the menu short",
+     "A few items = fast lines, low waste."
+    ],
+    [
+     "Take cards",
+     "Card readers speed lines and raise sales."
+    ]
+   ],
+   "next": "Catering private events, or a second cart.",
+   "src": "Jim.com (2026); Entrepreneur",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b6",
+   "id": "kayak",
+   "name": "Kayak & paddleboard rentals",
+   "cost": "Startup ~$8,000\u201340,000 (boats, paddles, life jackets, trailer, insurance)",
+   "term": "long",
+   "effort": 2,
+   "pays": "Rent kayaks and paddleboards near a lake/river, or deliver them to customers.",
+   "money": "Industry guides cite typical gross margins around 60\u201380%; a starter fleet of ~18 vessels runs roughly $8,000\u201316,000.",
+   "risk": "Very seasonal; insurance and safety; need access to water and storage.",
+   "steps": [
+    [
+     "Pick your model",
+     "Fixed spot at a lake/park (may need a permit) or delivery-to-water (more flexible)."
+    ],
+    [
+     "Start small",
+     "A handful of stable recreational kayaks and boards; add as weekends sell out."
+    ],
+    [
+     "Get insurance and waivers",
+     "Required for watercraft rentals; include life jackets with every rental."
+    ],
+    [
+     "Partner with hotels and campgrounds",
+     "They send guests your way."
+    ],
+    [
+     "Price by hour/half-day/day",
+     "Most demand is weekends and holidays \u2014 plan staffing around that."
+    ]
+   ],
+   "next": "Guided tours or a second location.",
+   "src": "Reservety (2026); Entrepreneur",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b6",
+   "id": "foodtrailer",
+   "name": "Food trailer",
+   "cost": "Entry builds ~$15,000\u201330,000; used shells ~$6,000\u201310,000 need upgrades",
+   "term": "short",
+   "effort": 3,
+   "pays": "A mobile kitchen for events, breweries and regular spots \u2014 cheaper than a food truck.",
+   "money": "Startup is far below a food truck ($75,000\u2013250,000+), but income depends on menu, permits and finding busy locations.",
+   "risk": "Permits, commissary rules, staffing, long hours; you need a tow vehicle.",
+   "steps": [
+    [
+     "Start with a cart or pop-up",
+     "Test your menu at markets before investing in a trailer."
+    ],
+    [
+     "Talk to the health department",
+     "Learn the build specs before buying a used trailer \u2014 retrofits are expensive."
+    ],
+    [
+     "Inspect used trailers",
+     "Check generator, refrigeration, plumbing and code compliance."
+    ],
+    [
+     "Line up locations",
+     "Breweries, office parks and events with set schedules."
+    ],
+    [
+     "Track food cost per item",
+     "Know your margin on every menu item."
+    ]
+   ],
+   "next": "Catering and a second unit.",
+   "src": "Toast (2025\u20132026); DoorDash Merchants",
+   "added": "2026-12-16"
+  },
+  {
+   "b": "b6",
+   "id": "dumptrailer",
+   "name": "Dump trailer rental & hauling",
+   "cost": "A dump trailer (check local new/used prices) + a truck that can tow it",
+   "term": "short",
+   "effort": 2,
+   "pays": "Rent it out by the day, or haul mulch, gravel, debris and junk yourself.",
+   "money": "Dump trailers commonly rent for about $150\u2013350/day; hauling landscaping material often pays $100\u2013250 per delivery.",
+   "risk": "Needs a capable tow vehicle; renters can damage or overload it; insurance needed.",
+   "steps": [
+    [
+     "Check your truck's towing capacity",
+     "On the driver-door sticker \u2014 a loaded dump trailer is very heavy."
+    ],
+    [
+     "Decide rent vs. haul",
+     "Renting is more passive; hauling earns more per day but needs your time."
+    ],
+    [
+     "Get coverage and contracts",
+     "Rental agreements, damage deposits and insurance."
+    ],
+    [
+     "Partner with landscapers and contractors",
+     "They need hauling every week."
+    ],
+    [
+     "Document every rental",
+     "Photos at pickup/return prevent damage disputes."
+    ]
+   ],
+   "next": "A fleet of trailers or a junk removal business.",
+   "src": "Reservety trailer guide; MoneyPantry",
    "added": "2026-12-16"
   }
  ]
