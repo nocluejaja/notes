@@ -147,6 +147,14 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 .acard ol.steps li b { display: block; font-size: 13.5px; }
 .acard ol.steps li span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .acard details summary { font-weight: 600; color: var(--btc); padding: 6px 0; }
+
+.arow { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.refresh { background: transparent; color: var(--btc); border: 1px solid var(--btc); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 13px; min-height: 38px; }
+.refresh:disabled { opacity: .6; }
+.atoast { color: #86efac; font-size: 12.5px; margin: 2px 0; min-height: 0; }
+.atoast:empty { display: none; }
+.tags .new { color: #111; background: #86efac; border-color: #86efac; font-weight: 700; }
+#aCount { margin: 2px 0 0; }
 </style></head><body><div id="tabBtc">
   <header>
     <div>
@@ -265,7 +273,9 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
   <h1 class="atitle">Asset finder</h1>
   <p class="note">Things you can buy that earn money with your effort — not stocks. Pick your budget.</p>
   <div id="aBrackets" class="chips"></div>
-  <div id="aTerm" class="chips"></div>
+  <div class="arow"><div id="aTerm" class="chips"></div><button id="aRefresh" class="refresh">↻ Refresh ideas</button></div>
+  <p id="aCount" class="muted small"></p>
+  <p id="aToast" class="atoast" aria-live="polite"></p>
   <div id="aList"></div>
   <section class="ladder">
     <b>A common path: start small, reinvest</b>
@@ -1348,7 +1358,32 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   const LS = "btc-tracker:assets";
   const load = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } };
   const saveSt = (o) => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
-  const st = Object.assign({ bracket: "b1", term: "all", saved: [] }, load());
+  const st = Object.assign({ bracket: "b1", term: "all", saved: [], savedData: {}, offset: {}, seen: [] }, load());
+  const IDEAS_URL = "https://raw.githubusercontent.com/nocluejaja/notes/main/data/ideas.json";
+  const SHOW = 4; // ideas shown per budget at a time (plus your starred ones)
+  let pool = (() => { try { const c = JSON.parse(localStorage.getItem(LS + ":pool") || "null"); if (c && c.length) return c; } catch (e) {} return A; })();
+  let toast = "";
+  // keep a copy of every starred idea so it stays even if it later leaves the list
+  st.saved.forEach((id) => { if (!st.savedData[id]) { const x = pool.find((p) => p.id === id); if (x) st.savedData[id] = x; } });
+  async function refresh() {
+    const btn = $a("aRefresh"); btn.disabled = true; btn.textContent = "Refreshing…";
+    let fresh = null;
+    try { const r = await fetch(IDEAS_URL + "?t=" + Date.now(), { cache: "no-store" }); fresh = (await r.json()).ideas; } catch (e) {}
+    const before = new Set(pool.map((p) => p.id));
+    if (fresh && fresh.length) {
+      const byId = new Map(pool.map((p) => [p.id, p]));
+      fresh.forEach((p) => byId.set(p.id, p));
+      pool = [...byId.values()];
+      try { localStorage.setItem(LS + ":pool", JSON.stringify(pool)); } catch (e) {}
+    }
+    const added = pool.filter((p) => !before.has(p.id)).length;
+    const b = st.bracket === "saved" ? null : st.bracket;
+    if (b) st.offset[b] = (st.offset[b] || 0) + SHOW;
+    const inB = b ? pool.filter((p) => p.b === b && !st.saved.includes(p.id)).length : 0;
+    toast = (fresh ? (added ? `${added} new idea${added > 1 ? "s" : ""} added. ` : "List is up to date. ") : "Couldn't reach the latest list — showing saved ideas. ") +
+      (b ? (inB > SHOW ? "Rotated to the next picks for this budget." : "All ideas for this budget are showing.") : "") + " Your ★ ideas stay put.";
+    saveSt(st); btn.disabled = false; btn.textContent = "↻ Refresh ideas"; render();
+  }
   const $a = (id) => document.getElementById(id);
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -1356,7 +1391,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     const saved = st.saved.includes(x.id);
     return `<article class="acard">
       <header><b>${esc(x.name)}</b><button class="star ${saved ? "on" : ""}" data-id="${x.id}" aria-label="${saved ? "Remove from" : "Save to"} my list">${saved ? "★" : "☆"}</button></header>
-      <div class="tags"><span>${x.term === "short" ? "Short-term · cash in weeks" : "Long-term · builds over months"}</span><span>${EFF[x.effort]}</span></div>
+      <div class="tags">${x.added && Date.now() - Date.parse(x.added) < 14 * 86400e3 && !st.seen.includes(x.id) ? '<span class="new">NEW</span>' : ""}<span>${x.term === "short" ? "Short-term · cash in weeks" : "Long-term · builds over months"}</span><span>${EFF[x.effort]}</span></div>
       <p class="acost">${esc(x.cost)}</p>
       <p>${esc(x.pays)}</p>
       <p><b>Money:</b> ${esc(x.money)}</p>
@@ -1368,13 +1403,29 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     $a("aBrackets").innerHTML = BRACKETS.map((b) => `<button class="chip ${st.bracket === b.id ? "on" : ""}" data-b="${b.id}">${b.label}</button>`).join("") +
       `<button class="chip ${st.bracket === "saved" ? "on" : ""}" data-b="saved">★ My list (${st.saved.length})</button>`;
     $a("aTerm").innerHTML = [["all", "All"], ["short", "Short-term"], ["long", "Long-term"]].map(([k, l]) => `<button class="chip sm ${st.term === k ? "on" : ""}" data-t="${k}">${l}</button>`).join("");
-    let list = st.bracket === "saved" ? A.filter((x) => st.saved.includes(x.id)) : A.filter((x) => x.b === st.bracket);
-    if (st.term !== "all") list = list.filter((x) => x.term === st.term);
+    const starred = st.saved.map((id) => pool.find((p) => p.id === id) || st.savedData[id]).filter(Boolean);
+    let list;
+    if (st.bracket === "saved") list = starred;
+    else {
+      const pinned = starred.filter((x) => x.b === st.bracket);
+      let rest = pool.filter((x) => x.b === st.bracket && !st.saved.includes(x.id));
+      if (st.term !== "all") rest = rest.filter((x) => x.term === st.term);
+      const off = rest.length ? (st.offset[st.bracket] || 0) % rest.length : 0;
+      const rot = rest.slice(off).concat(rest.slice(0, off)).slice(0, SHOW);
+      list = pinned.concat(rot);
+      rot.forEach((x) => { if (!st.seen.includes(x.id)) st.seen.push(x.id); });
+      $a("aCount").textContent = `${pinned.length ? pinned.length + " starred + " : ""}${rot.length} of ${rest.length} ideas in this budget`;
+    }
+    if (st.bracket === "saved") $a("aCount").textContent = `${starred.length} starred`;
+    $a("aToast").textContent = toast; toast = "";
     $a("aList").innerHTML = list.length ? list.map(card).join("") : `<p class="muted small">${st.bracket === "saved" ? "Tap ☆ on any idea to save it here." : "Nothing in this range for that filter."}</p>`;
     document.querySelectorAll("#aBrackets .chip").forEach((c) => (c.onclick = () => { st.bracket = c.dataset.b; saveSt(st); render(); }));
     document.querySelectorAll("#aTerm .chip").forEach((c) => (c.onclick = () => { st.term = c.dataset.t; saveSt(st); render(); }));
     document.querySelectorAll("#aList .star").forEach((s) => (s.onclick = () => {
-      const i = st.saved.indexOf(s.dataset.id); i >= 0 ? st.saved.splice(i, 1) : st.saved.push(s.dataset.id); saveSt(st); render();
+      const id = s.dataset.id, i = st.saved.indexOf(id);
+      if (i >= 0) { st.saved.splice(i, 1); delete st.savedData[id]; }
+      else { st.saved.push(id); st.savedData[id] = pool.find((p) => p.id === id); }
+      saveSt(st); render();
     }));
   }
 
@@ -1387,6 +1438,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   }
   document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
   let start = "btc"; try { start = location.hash === "#assets" ? "assets" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
+  $a("aRefresh").onclick = refresh;
   render(); show(start);
 })();
 </script>
