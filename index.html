@@ -117,7 +117,31 @@ input,textarea{font-size:16px!important}
 .phase{max-width:190px}
 .pushbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 12px 0; }
 .pushbox p { margin: 4px 0 8px; } .pushbox textarea { font-size: 12px !important; font-family: ui-monospace, monospace; }
-</style></head><body>
+
+#tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: rgba(15,17,21,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); z-index: 10; }
+#tabbar button { flex: 1; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 15px; font-weight: 600; min-height: 44px; }
+#tabbar button.on { background: var(--btc); color: #111; border-color: var(--btc); }
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+.atitle { font-size: 28px; margin: 4px 0 2px; color: var(--btc); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-weight: 600; font-size: 14px; min-height: 40px; }
+.chip.sm { padding: 6px 10px; font-size: 12.5px; min-height: 34px; }
+.chip.on { background: var(--btc); color: #111; border-color: var(--btc); }
+.acard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.acard header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.acard header b { font-size: 16px; }
+.acard p { margin: 6px 0; font-size: 13.5px; }
+.acost { color: var(--btc); font-weight: 600; }
+.arisk { color: #fca5a5; }
+.asrc { color: var(--muted); font-size: 11px !important; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.star { background: transparent; color: var(--btc); border: 0; font-size: 22px; padding: 0 4px; min-width: 44px; min-height: 36px; }
+.acard details { margin-top: 4px; padding: 6px 0 0; background: none; border: 0; }
+.acard ol { margin: 6px 0; padding-left: 20px; font-size: 13px; }
+.ladder { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btc); border-radius: 10px; padding: 10px 12px; margin: 14px 0 8px; font-size: 13px; }
+.ladder ol { margin: 6px 0 0; padding-left: 18px; }
+</style></head><body><div id="tabBtc">
   <header>
     <div>
       <div class="muted small">BTC / USD</div>
@@ -230,7 +254,26 @@ input,textarea{font-size:16px!important}
     <span id="updated"></span> · <a href="#" id="refresh">refresh</a><br>
     History only covers 4 halvings. This shows context, not buy/sell advice. The extension never trades.
   </footer>
-  
+  </div>
+<div id="tabAssets" hidden>
+  <h1 class="atitle">Asset finder</h1>
+  <p class="note">Things you can buy that earn money with your effort — not stocks. Pick your budget.</p>
+  <div id="aBrackets" class="chips"></div>
+  <div id="aTerm" class="chips"></div>
+  <div id="aList"></div>
+  <section class="ladder">
+    <b>A common path: start small, reinvest</b>
+    <ol>
+      <li>Flip items ($10–50) → build cash and learn pricing</li>
+      <li>Pressure washer or candy machines ($50–500) → first steady jobs or placements</li>
+      <li>Bounce house, ATM or vending machine ($1K–3K) → income that doesn't need you every hour</li>
+      <li>Routes or a Turo car ($3K+) → scale what already worked</li>
+    </ol>
+  </section>
+  <p class="muted small">Earnings vary a lot by location and effort; figures come from 2026 industry guides and platform data, not guarantees. Check local licenses, taxes and insurance before you start. I'm not a financial advisor.</p>
+</div>
+<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button></nav>
+
 <script>
 (function(){
   const K = "btc-tracker:";
@@ -991,6 +1034,163 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     catch (e) { $p("pushCode").select(); $p("pushCopied").textContent = "Select all and copy"; }
   };
   init();
+})();
+</script>
+<script>(function () {
+  // Budget brackets and asset ideas. Figures are from 2026 industry guides/platform data where noted;
+  // "check locally" means prices depend on your area. Nothing here is a guarantee of income.
+  const BRACKETS = [
+    { id: "b1", label: "$10–50", min: 10, max: 50 },
+    { id: "b2", label: "$50–300", min: 50, max: 300 },
+    { id: "b3", label: "$300–500", min: 300, max: 500 },
+    { id: "b4", label: "$500–1K", min: 500, max: 1000 },
+    { id: "b5", label: "$1K–3K", min: 1000, max: 3000 },
+    { id: "b6", label: "$3K+", min: 3000, max: Infinity }
+  ];
+  const A = [
+    { b: "b1", id: "flip", name: "Thrift & clearance flipping", cost: "$10–50 of first inventory", term: "short", effort: 3,
+      pays: "Buy underpriced items (thrift, yard sales, clearance) and resell on eBay, Mercari, Facebook Marketplace.",
+      money: "Beginners often make $0–500/month in year one. A common rule: only buy at 50%+ margin and $10+ profit per item.",
+      risk: "Items that don't sell tie up cash; platform fees and shipping eat margin.",
+      steps: ["Pick 1–2 categories you know (sneakers, games, tools, vintage clothes)", "Before buying, check eBay SOLD listings, not asking prices", "Reinvest every dollar of profit for the first 3 months"],
+      next: "Profits fund a pressure washer or a few candy machines.",
+      src: "Hostinger reselling guide; Side Hustle Nation" },
+    { b: "b1", id: "detail", name: "Hand car-wash / detailing kit", cost: "~$30–50 (buckets, soap, microfiber, interior cleaner)", term: "short", effort: 3,
+      pays: "Wash and vacuum cars at customers' homes or workplaces.",
+      money: "Check local prices; repeat customers matter more than one-off jobs.",
+      risk: "Weather and your time are the limits; some apartments ban washing in lots.",
+      steps: ["Do 3 cars for friends at a discount for before/after photos", "Post in local Facebook groups and Nextdoor", "Offer a monthly plan to regulars"],
+      next: "Upgrade to a pressure washer and add driveways.",
+      src: "check locally" },
+    { b: "b2", id: "candy", name: "Bulk candy / gumball machines", cost: "Used units from ~$50 each", term: "long", effort: 1,
+      pays: "Place machines in barbershops, laundromats, restaurants; refill every few weeks.",
+      money: "A good spot can bring up to ~$30/month per machine. Small, but it stacks with more machines.",
+      risk: "Bad placements earn almost nothing; you need the owner's OK and may share a cut.",
+      steps: ["Buy 2–3 used machines locally", "Ask small businesses with foot traffic for a spot", "Track sales per location; move duds after 60 days"],
+      next: "Proves you can find placements, which is the key skill for vending and ATMs.",
+      src: "Swoop Funding vending guide" },
+    { b: "b2", id: "electronics", name: "Broken-electronics repair & flip", cost: "$50–300 for broken phones/consoles + small tool kit", term: "short", effort: 3,
+      pays: "Buy broken or 'for parts' devices, fix common faults (screens, batteries, ports), resell.",
+      money: "Electronics and game consoles are among the more reliable resale categories when sourced cheap.",
+      risk: "Some repairs fail; always test before listing and learn one device type first.",
+      steps: ["Pick one device family (e.g. one console model)", "Learn its 2–3 most common repairs on YouTube", "Buy 'for parts' units under ~40% of working price"],
+      next: "Scale volume or add a repair service.",
+      src: "SaleHoo flipping guide; Side Hustle School" },
+    { b: "b3", id: "pw1", name: "Pressure washing (starter)", cost: "Gas pressure washer $350+; basic kit under ~$1,000", term: "short", effort: 3,
+      pays: "Clean driveways, siding, decks, fences for homeowners.",
+      money: "Typical exterior jobs run about $190–400 each.",
+      risk: "Physical work; you can damage surfaces if untrained; get liability insurance before big jobs.",
+      steps: ["Practice on your own and friends' driveways", "Price by the job, start with driveways and sidewalks", "Knock doors near each job — neighbors see the results"],
+      next: "Add surface cleaner, then a trailer setup as bookings grow.",
+      src: "Angi pricing; Homebase startup kit" },
+    { b: "b3", id: "candyroute", name: "Small candy-machine route (5–8 units)", cost: "~$300–500 total", term: "long", effort: 2,
+      pays: "Same as single machines, but a route you service in one trip.",
+      money: "Each good spot up to ~$30/month; a route of 8 decent spots is real side income, not a living.",
+      risk: "Location quality is everything.",
+      steps: ["Only expand after your first machines show which spots work", "Group locations close together", "Keep a simple log per machine"],
+      next: "Graduate to a full-size vending machine.",
+      src: "Swoop Funding vending guide" },
+    { b: "b4", id: "pw2", name: "Pressure washing (full basic kit)", cost: "$500–1,000 (washer, surface cleaner, hoses, chemicals, flyers)", term: "short", effort: 3,
+      pays: "Same service, faster and more professional, so you can take bigger jobs.",
+      money: "Typical jobs ~$190–400; repeat clients and neighborhood stacking cut your drive time.",
+      risk: "Equipment repairs; seasonal in cold months.",
+      steps: ["Register the business and get general liability insurance", "Make a simple Google Business profile with before/after photos", "Offer seasonal packages (spring cleanup)"],
+      next: "Commercial-grade washer ($1,200–6,000) for storefronts and HOAs.",
+      src: "Angi; ZenBusiness startup costs" },
+    { b: "b4", id: "flip2", name: "Furniture & bigger-ticket flipping", cost: "$500–1,000 rolling inventory", term: "short", effort: 3,
+      pays: "Buy furniture/appliances cheap, clean or refinish, sell locally.",
+      money: "Furniture flips often run 50–100% margins.",
+      risk: "Needs storage space and a way to haul items.",
+      steps: ["Watch 'free' and 'curb alert' listings", "Learn one refinish technique (paint, hardware swap)", "Sell locally to avoid shipping"],
+      next: "Reinvest into a rental asset (bounce house, ATM).",
+      src: "SaleHoo flipping guide" },
+    { b: "b5", id: "bounce", name: "Bounce house rental", cost: "Basic 10×10 ~$1,000; combos $2,000–6,000; insurance ~$1,500–3,000/yr", term: "long", effort: 2,
+      pays: "Rent to birthday parties and events, mostly weekends.",
+      money: "A basic unit rents around $100/day; ~10 rentals to break even on a $1,000 unit. Industry average is about 1.5 rentals per unit per week.",
+      risk: "Insurance is required and not cheap; buy commercial-grade (cheap residential units tear and void coverage); weather and seasons.",
+      steps: ["Get an inflatable-specific liability quote before buying", "Check local competitor prices and delivery fees", "List on Google, Facebook, and local party groups"],
+      next: "Add a combo unit — they earn more per rental.",
+      src: "Quipli; ZenBusiness; Reservety" },
+    { b: "b5", id: "atm", name: "ATM in a local business", cost: "Used machines ~$1,500–3,000 + the cash you load", term: "long", effort: 1,
+      pays: "You earn the surcharge (avg ~$3.22 per withdrawal) in a bar, salon, convenience store, etc.",
+      money: "Well-placed machines often net ~$200–600/month; weak spots far less.",
+      risk: "Your cash sits inside it; armored/loading, wireless and repair costs; location can ask you to leave.",
+      steps: ["Find a cash-heavy business without an ATM", "Sign a placement agreement (who gets what share)", "Start with one; track withdrawals per month before buying another"],
+      next: "Several placements become a route you service weekly.",
+      src: "MoneyInc 2026; ThePricer (Oct 2026)" },
+    { b: "b5", id: "vend", name: "Used vending machine (snack/drink)", cost: "Used ~$1,200–3,000; plus $200–400 first inventory", term: "long", effort: 2,
+      pays: "Place in breakrooms, gyms, apartment laundry rooms; restock weekly.",
+      money: "Typical net is modest — guides range from ~$40–120 to ~$75–300 per machine per month; top spots more.",
+      risk: "Location is everything; product cost and commissions eat ~half of sales.",
+      steps: ["Secure the location first, then buy the machine", "Add a card reader", "Track net per machine monthly"],
+      next: "A route of 10+ machines is how operators make meaningful income.",
+      src: "NerdWallet; Crestmont Capital; Grey Journal" },
+    { b: "b6", id: "turo", name: "Car on Turo (car sharing)", cost: "A paid-off car (economy cars often do best per dollar)", term: "long", effort: 2,
+      pays: "Rent your car by the day through Turo.",
+      money: "US hosts averaged ~$874/month per car in 2025, booked ~15 days/month — before maintenance and insurance.",
+      risk: "Wear and tear, mechanical failure and lost income in the shop aren't covered; check your local market first.",
+      steps: ["Run Turo's earnings estimator for your car and ZIP", "Price against local competitors", "Start with the 'more protection' plan until you learn"],
+      next: "Hosts with 3 cars averaged ~$32K/year (before costs).",
+      src: "Turo (Sept 2026); Money Crashers" },
+    { b: "b6", id: "route", name: "Vending / ATM route (several machines)", cost: "$3,000–10,000+", term: "long", effort: 2,
+      pays: "Scale what works: 5–10 placements serviced on one weekly loop.",
+      money: "Roughly 15–25 typical machines for $1,000–2,000/month net; strong spots much more.",
+      risk: "Bad locations drag everything down; don't scale until one machine proves itself.",
+      steps: ["Only scale proven placements", "Cluster machines to cut drive time", "Reinvest until the route pays for itself"],
+      next: "Hire help or sell the route later — routes can be sold.",
+      src: "Grey Journal; StartCosts" },
+    { b: "b6", id: "bouncebiz", name: "Party rental business (combos + trailer)", cost: "$5,000–30,000 typical to launch", term: "long", effort: 3,
+      pays: "Multiple inflatables, tables/chairs, delivery — weekend events.",
+      money: "Combo units earn noticeably more per rental than basic houses.",
+      risk: "Insurance, storage, a tow vehicle, and weekends are no longer yours.",
+      steps: ["Start with one or two units and prove demand", "Add a trailer when bookings pass ~2/weekend", "Use rental booking software"],
+      next: "Hire delivery help as you add units.",
+      src: "Reservety 2026; Fash" }
+  ];
+  const EFF = ["", "Low effort", "Medium effort", "Hands-on"];
+  const LS = "btc-tracker:assets";
+  const load = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } };
+  const saveSt = (o) => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
+  const st = Object.assign({ bracket: "b1", term: "all", saved: [] }, load());
+  const $a = (id) => document.getElementById(id);
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function card(x) {
+    const saved = st.saved.includes(x.id);
+    return `<article class="acard">
+      <header><b>${esc(x.name)}</b><button class="star ${saved ? "on" : ""}" data-id="${x.id}" aria-label="${saved ? "Remove from" : "Save to"} my list">${saved ? "★" : "☆"}</button></header>
+      <div class="tags"><span>${x.term === "short" ? "Short-term · cash in weeks" : "Long-term · builds over months"}</span><span>${EFF[x.effort]}</span></div>
+      <p class="acost">${esc(x.cost)}</p>
+      <p>${esc(x.pays)}</p>
+      <p><b>Money:</b> ${esc(x.money)}</p>
+      <p class="arisk"><b>Watch out:</b> ${esc(x.risk)}</p>
+      <details><summary>First steps</summary><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="muted small">Next level: ${esc(x.next)}</p></details>
+      <p class="asrc">Source: ${esc(x.src)}</p></article>`;
+  }
+  function render() {
+    $a("aBrackets").innerHTML = BRACKETS.map((b) => `<button class="chip ${st.bracket === b.id ? "on" : ""}" data-b="${b.id}">${b.label}</button>`).join("") +
+      `<button class="chip ${st.bracket === "saved" ? "on" : ""}" data-b="saved">★ My list (${st.saved.length})</button>`;
+    $a("aTerm").innerHTML = [["all", "All"], ["short", "Short-term"], ["long", "Long-term"]].map(([k, l]) => `<button class="chip sm ${st.term === k ? "on" : ""}" data-t="${k}">${l}</button>`).join("");
+    let list = st.bracket === "saved" ? A.filter((x) => st.saved.includes(x.id)) : A.filter((x) => x.b === st.bracket);
+    if (st.term !== "all") list = list.filter((x) => x.term === st.term);
+    $a("aList").innerHTML = list.length ? list.map(card).join("") : `<p class="muted small">${st.bracket === "saved" ? "Tap ☆ on any idea to save it here." : "Nothing in this range for that filter."}</p>`;
+    document.querySelectorAll("#aBrackets .chip").forEach((c) => (c.onclick = () => { st.bracket = c.dataset.b; saveSt(st); render(); }));
+    document.querySelectorAll("#aTerm .chip").forEach((c) => (c.onclick = () => { st.term = c.dataset.t; saveSt(st); render(); }));
+    document.querySelectorAll("#aList .star").forEach((s) => (s.onclick = () => {
+      const i = st.saved.indexOf(s.dataset.id); i >= 0 ? st.saved.splice(i, 1) : st.saved.push(s.dataset.id); saveSt(st); render();
+    }));
+  }
+
+  // Tabs
+  function show(tab) {
+    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets";
+    document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+    try { localStorage.setItem("btc-tracker:tab", tab); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
+  render(); show(start);
 })();
 </script>
 </body></html>
