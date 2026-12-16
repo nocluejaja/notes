@@ -451,7 +451,8 @@
    ],
    "next": "Add a combo unit \u2014 they earn more per rental.",
    "src": "Quipli; ZenBusiness; Reservety",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b5",
@@ -559,7 +560,8 @@
    ],
    "next": "Add a dump trailer \u2014 higher daily rates.",
    "src": "Reservety trailer guide; BigRentals",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b5",
@@ -667,7 +669,8 @@
    ],
    "next": "Hosts with 3 cars averaged ~$32K/year (before costs).",
    "src": "Turo (Sept 2026); Money Crashers",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b6",
@@ -703,7 +706,8 @@
    ],
    "next": "Second booth lets you book two events in one day.",
    "src": "Reservety 2026; Check Cherry; ZenBusiness",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b6",
@@ -807,7 +811,8 @@
    ],
    "next": "Hire delivery help as you add units.",
    "src": "Reservety 2026; Fash",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b1",
@@ -1239,7 +1244,8 @@
    ],
    "next": "Tents, linens and a full party-rental business.",
    "src": "TapGoods; Booqable; Fash",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b5",
@@ -1347,7 +1353,8 @@
    ],
    "next": "Guided tours or a second location.",
    "src": "Reservety (2026); Entrepreneur",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
   },
   {
    "b": "b6",
@@ -1419,7 +1426,304 @@
    ],
    "next": "A fleet of trailers or a junk removal business.",
    "src": "Reservety trailer guide; MoneyPantry",
-   "added": "2026-12-16"
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b2",
+   "id": "turocohost",
+   "name": "Turo co-host (manage other people's cars)",
+   "cost": "~$50\u2013300 (cleaning kit, phone mount, lockbox); no car needed",
+   "term": "long",
+   "effort": 3,
+   "pays": "Run Turo listings for owners who don't want the work: messaging, cleaning, handoffs, pricing. You keep a share of each car's earnings.",
+   "money": "In Turo's own program, owners keep 70% of what their car earns and the managing host does the work. Turo says cars average about $906/month \u2014 so roughly $270/month per car for the host before costs (our math from Turo's figures).",
+   "risk": "Turo picks managing hosts from its top performers, so you usually need a strong record first; cleaning and late-night handoffs are real work.",
+   "steps": [
+    [
+     "Learn Turo hosting first",
+     "List your own car (or a family member's) to build reviews and learn pricing and handoffs."
+    ],
+    [
+     "Hit All-Star Host standards",
+     "High ratings, fast replies, few cancellations \u2014 this is what owners and Turo look for."
+    ],
+    [
+     "Find owners directly too",
+     "People with a second car, travel nurses, deployed military, busy professionals."
+    ],
+    [
+     "Use a written agreement",
+     "Revenue split, who pays for cleaning/tires, damage process, how either side ends it."
+    ],
+    [
+     "Build a cleaning + handoff system",
+     "Checklists, lockboxes or remote unlock, photo logs at every trip."
+    ]
+   ],
+   "next": "A fleet of managed cars without buying them.",
+   "src": "Turo (2026)",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b1",
+   "id": "neighbor",
+   "name": "Rent out your garage, driveway or parking (Neighbor)",
+   "cost": "$0 if you have the space",
+   "term": "long",
+   "effort": 1,
+   "pays": "List unused garage, driveway, carport or land for people to store cars, boats, RVs or belongings.",
+   "money": "Parking spots commonly earn $50\u2013300/month; garages around $330/month in Seattle vs about $100 in Des Moines (Nov 2026).",
+   "risk": "Check your lease/HOA rules; you'll have renters accessing your property.",
+   "steps": [
+    [
+     "Check lease/HOA/city rules",
+     "Some HOAs and leases restrict storage rentals."
+    ],
+    [
+     "Measure and photograph the space",
+     "Exact dimensions and clear photos get booked faster."
+    ],
+    [
+     "Use the earnings calculator",
+     "Price against nearby listings; start slightly lower for first reviews."
+    ],
+    [
+     "Set access rules",
+     "Hours, who can enter, what can be stored."
+    ],
+    [
+     "List every type of space",
+     "A driveway spot + garage + side yard are separate listings and incomes."
+    ]
+   ],
+   "next": "Lease extra land or a lot for RV/boat storage.",
+   "src": "Money Crashers (Nov 2026); FinanceBuzz; Neighbor",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b6",
+   "id": "turoluxury",
+   "name": "Luxury car on Turo",
+   "cost": "A paid-off or financed luxury car (Turo's limit: market value up to $200,000)",
+   "term": "long",
+   "effort": 2,
+   "pays": "Rent premium cars for weekends, weddings, birthdays and visiting executives \u2014 fits naturally with a luxury-watch clientele.",
+   "money": "Turo-reported averages: Cadillac CT5 about $11,065/year, Audi S5 Cabriolet about $17,764/year \u2014 versus about $7,000 for a Fiat 500. Higher earnings come with higher car payments, insurance and repair costs.",
+   "risk": "Depreciation and expensive repairs; damage deductibles; luxury renters expect spotless cars and fast responses.",
+   "steps": [
+    [
+     "Run Turo's Carculator for your city",
+     "Compare models by average earnings, not just daily price."
+    ],
+    [
+     "Pick approachable luxury",
+     "Models like Cadillac CT5, BMW 3/5 Series, Audi convertibles balance demand and repair costs."
+    ],
+    [
+     "Choose your earnings plan carefully",
+     "Plans that pay you 90% leave you the first $2,750 of damage \u2014 know your risk."
+    ],
+    [
+     "Offer delivery and airport handoffs",
+     "Premium guests pay for convenience."
+    ],
+    [
+     "Cross-sell your network",
+     "Your watch clients (and their events) are natural luxury-rental customers, and vice versa."
+    ]
+   ],
+   "next": "A small premium fleet, or event/wedding packages.",
+   "src": "Turo (2026); Money Crashers",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b6",
+   "id": "rv",
+   "name": "RV or camper rental (Outdoorsy / RVshare)",
+   "cost": "An RV or travel trailer you own (or buy used) + rental-use insurance",
+   "term": "long",
+   "effort": 2,
+   "pays": "List an RV or trailer for weekend and summer trips; deliver trailers to campsites for extra fees.",
+   "money": "Outdoorsy estimates travel trailers earn about $75\u2013150/night after its ~20% commission; one realistic example: about $8,375 net in year one for a Class C at 75 nights (~$700/month).",
+   "risk": "Seasonal; cleaning and maintenance; RVs depreciate; RVshare's owner fees can run 25\u201335%.",
+   "steps": [
+    [
+     "Check local demand",
+     "Search your area on Outdoorsy/RVshare: how many listings, nightly prices, booked calendars."
+    ],
+    [
+     "Start with a towable trailer",
+     "Cheaper to buy and maintain than motorhomes; offer delivery to campgrounds."
+    ],
+    [
+     "Get proper coverage",
+     "Platform protection or a rental-use policy \u2014 personal RV policies don't cover rentals."
+    ],
+    [
+     "Write a clear guide",
+     "Hookups, generator, dumping tanks \u2014 fewer calls, better reviews."
+    ],
+    [
+     "Budget cleaning and maintenance",
+     "Turnover cleaning and yearly service eat into each booking."
+    ]
+   ],
+   "next": "A second trailer or a delivery-only rental business.",
+   "src": "Outdoorsy (May 2026); RVshare; RecNation",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b6",
+   "id": "boat",
+   "name": "Boat or jet ski rental (Boatsetter / GetMyBoat)",
+   "cost": "A boat or jet ski you own + storage, maintenance",
+   "term": "long",
+   "effort": 2,
+   "pays": "Rent your boat or jet ski by the half-day or day, with or without a licensed captain.",
+   "money": "Boatsetter advertises that owners average about $20,000/year; fees vary a lot \u2014 GetMyBoat about 8.5%, Boatsetter 10\u201335% depending on insurance.",
+   "risk": "Seasonal; wear on engines; insurance and captain rules; storms and cancellations.",
+   "steps": [
+    [
+     "Check your waterway's demand",
+     "Look at booked listings near you and their prices."
+    ],
+    [
+     "Decide captained vs bareboat",
+     "Captained trips can earn more and reduce damage risk."
+    ],
+    [
+     "Get insured coverage",
+     "Boatsetter includes insurance; on other platforms you arrange it."
+    ],
+    [
+     "Prep a safety briefing and checklist",
+     "Fuel, life jackets, rules \u2014 protects you and earns reviews."
+    ],
+    [
+     "Price by half-day and full day",
+     "Weekend and holiday demand drives most income."
+    ]
+   ],
+   "next": "A second watercraft or captain services.",
+   "src": "Boatsetter; GetMyBoat; Soundings",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b6",
+   "id": "motorcycle",
+   "name": "Motorcycle rental (Riders Share)",
+   "cost": "A motorcycle you own",
+   "term": "long",
+   "effort": 1,
+   "pays": "List your bike for weekend and touring rentals; renters are verified and trips are covered.",
+   "money": "Riders Share's own figures: about $100 profit per rental day for touring bikes, ~$64 adventure, ~$43 cruisers; most rentals start Friday or Saturday.",
+   "risk": "Wear and damage; seasonal in cold climates; insurance limits (up to $30,000 on their coverage).",
+   "steps": [
+    [
+     "Check which bikes book in your area",
+     "Touring and adventure bikes earn most per day."
+    ],
+    [
+     "Choose your owner plan",
+     "The premium plan pays 60% but covers mechanical repairs during trips and lost income."
+    ],
+    [
+     "Keep weekends open",
+     "Most trips start Friday or Saturday."
+    ],
+    [
+     "Great photos and fast replies",
+     "Listings with clear photos and quick acceptance get booked more."
+    ],
+    [
+     "Inspect and log every trip",
+     "Photos before and after protect you in claims."
+    ]
+   ],
+   "next": "A second bike or a small rental fleet.",
+   "src": "Riders Share",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b5",
+   "id": "cameragear",
+   "name": "Camera & video gear rental (ShareGrid)",
+   "cost": "Gear you own or buy (cameras, lenses, lights), often $1,000+",
+   "term": "long",
+   "effort": 1,
+   "pays": "Rent your photo/video equipment to local creators and productions.",
+   "money": "Earnings range widely \u2014 from a few hundred dollars a month to over $100,000 a year for very active owners; renters must have verified coverage.",
+   "risk": "Gear damage and wear; demand is strongest in cities with production work.",
+   "steps": [
+    [
+     "Check local demand",
+     "Search ShareGrid in your city for the gear you own."
+    ],
+    [
+     "List every component separately",
+     "Lenses, batteries and accessories each get their own value and price."
+    ],
+    [
+     "Bundle kits",
+     "A camera + lens + batteries 'kit' rents more than single items."
+    ],
+    [
+     "Meet renters in person",
+     "Handoffs let you check ID and gear condition."
+    ],
+    [
+     "Reinvest in in-demand items",
+     "Popular lenses and lights often rent more than camera bodies."
+    ]
+   ],
+   "next": "A small rental house or production services.",
+   "src": "ShareGrid; PremiumBeat",
+   "added": "2026-12-16",
+   "rental": true
+  },
+  {
+   "b": "b6",
+   "id": "vantruck",
+   "name": "Cargo van or box truck on Turo",
+   "cost": "A cargo van or box truck",
+   "term": "long",
+   "effort": 2,
+   "pays": "Rent vans and trucks for moves, deliveries and gig drivers \u2014 Turo now allows box trucks.",
+   "money": "Turo points to a roughly $11.9B US truck-rental market; demand peaks in spring/summer moving season, with gig delivery drivers filling slower periods.",
+   "risk": "Heavy wear; commercial users drive more miles; check insurance limits for larger vehicles.",
+   "steps": [
+    [
+     "Check local listings",
+     "See what vans/trucks rent for nearby and how booked they are."
+    ],
+    [
+     "Target movers and gig drivers",
+     "Weekly or monthly rentals to delivery drivers smooth out slow months."
+    ],
+    [
+     "Add moving extras",
+     "Dolly, blankets, straps as paid add-ons."
+    ],
+    [
+     "Set mileage limits",
+     "Protects you from heavy wear on long trips."
+    ],
+    [
+     "Plan maintenance",
+     "Tires and brakes wear faster on loaded vehicles."
+    ]
+   ],
+   "next": "Pair with moving help or junk removal services.",
+   "src": "Turo (news blog); Money Crashers",
+   "added": "2026-12-16",
+   "rental": true
   }
  ]
 }
