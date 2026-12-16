@@ -141,6 +141,12 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 .acard ol { margin: 6px 0; padding-left: 20px; font-size: 13px; }
 .ladder { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btc); border-radius: 10px; padding: 10px 12px; margin: 14px 0 8px; font-size: 13px; }
 .ladder ol { margin: 6px 0 0; padding-left: 18px; }
+
+.acard ol.steps { padding-left: 20px; }
+.acard ol.steps li { margin: 8px 0; }
+.acard ol.steps li b { display: block; font-size: 13.5px; }
+.acard ol.steps li span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.acard details summary { font-weight: 600; color: var(--btc); padding: 6px 0; }
 </style></head><body><div id="tabBtc">
   <header>
     <div>
@@ -1047,103 +1053,294 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     { id: "b5", label: "$1K–3K", min: 1000, max: 3000 },
     { id: "b6", label: "$3K+", min: 3000, max: Infinity }
   ];
+  // steps: [title, explanation]
   const A = [
     { b: "b1", id: "flip", name: "Thrift & clearance flipping", cost: "$10–50 of first inventory", term: "short", effort: 3,
       pays: "Buy underpriced items (thrift, yard sales, clearance) and resell on eBay, Mercari, Facebook Marketplace.",
       money: "Beginners often make $0–500/month in year one. A common rule: only buy at 50%+ margin and $10+ profit per item.",
       risk: "Items that don't sell tie up cash; platform fees and shipping eat margin.",
-      steps: ["Pick 1–2 categories you know (sneakers, games, tools, vintage clothes)", "Before buying, check eBay SOLD listings, not asking prices", "Reinvest every dollar of profit for the first 3 months"],
-      next: "Profits fund a pressure washer or a few candy machines.",
+      steps: [
+        ["Pick 1–2 categories you already know", "Sneakers, video games, tools or vintage clothes. Knowing what's valuable at a glance is your edge over other shoppers."],
+        ["Set up eBay and Facebook Marketplace accounts", "eBay reaches buyers nationwide; Marketplace is free and good for bulky items you don't want to ship."],
+        ["Check SOLD prices before you buy anything", "In the eBay app, search the item, then filter by 'Sold items'. Asking prices lie; sold prices are what people actually paid."],
+        ["Use the 50% / $10 rule", "Only buy if you can sell for about double what you pay AND clear at least $10 after fees and shipping. That covers your time and mistakes."],
+        ["List well", "Bright daylight photos from several angles, the brand and size in the title, and honest condition notes. Good listings sell faster and for more."],
+        ["Reinvest everything for 3 months", "Put every dollar of profit back into inventory. That's how $30 turns into a few hundred to move up a tier."]
+      ],
+      next: "Profits fund a pressure washer, lawn gear or candy machines.",
       src: "Hostinger reselling guide; Side Hustle Nation" },
-    { b: "b1", id: "detail", name: "Hand car-wash / detailing kit", cost: "~$30–50 (buckets, soap, microfiber, interior cleaner)", term: "short", effort: 3,
+    { b: "b1", id: "detail", name: "Hand car-wash kit", cost: "~$30–50 (buckets, soap, microfiber, interior cleaner)", term: "short", effort: 3,
       pays: "Wash and vacuum cars at customers' homes or workplaces.",
       money: "Check local prices; repeat customers matter more than one-off jobs.",
       risk: "Weather and your time are the limits; some apartments ban washing in lots.",
-      steps: ["Do 3 cars for friends at a discount for before/after photos", "Post in local Facebook groups and Nextdoor", "Offer a monthly plan to regulars"],
-      next: "Upgrade to a pressure washer and add driveways.",
+      steps: [
+        ["Buy a basic kit", "Two buckets (wash/rinse), car soap, wash mitt, microfiber towels, interior wipes. Avoid dish soap — it strips wax."],
+        ["Do 3 cars for friends at a discount", "Take before/after photos. Those photos are your advertising."],
+        ["Post in local Facebook groups and Nextdoor", "Show the photos and a simple price list (e.g. exterior, interior, both)."],
+        ["Offer a monthly plan", "Regulars every 2–4 weeks beat chasing new customers every time."],
+        ["Track time per car", "If a car takes 90 minutes, make sure your price is worth 90 minutes of your time."]
+      ],
+      next: "Upgrade to a full mobile-detailing kit ($500–1K tier).",
       src: "check locally" },
     { b: "b2", id: "candy", name: "Bulk candy / gumball machines", cost: "Used units from ~$50 each", term: "long", effort: 1,
       pays: "Place machines in barbershops, laundromats, restaurants; refill every few weeks.",
       money: "A good spot can bring up to ~$30/month per machine. Small, but it stacks with more machines.",
       risk: "Bad placements earn almost nothing; you need the owner's OK and may share a cut.",
-      steps: ["Buy 2–3 used machines locally", "Ask small businesses with foot traffic for a spot", "Track sales per location; move duds after 60 days"],
-      next: "Proves you can find placements, which is the key skill for vending and ATMs.",
+      steps: [
+        ["Buy 2–3 used machines locally", "Facebook Marketplace and Craigslist often have them cheap. Check the coin mechanism works and the key is included."],
+        ["Choose places with waiting customers", "Barbershops, laundromats, tire shops, small restaurants — anywhere people wait and kids tag along."],
+        ["Ask the owner in person", "Offer a small share (often 10–20%) or a flat monthly amount. Bring a clean machine so they see what it looks like."],
+        ["Write down the deal", "One page: where it sits, their share, how often you service it, either side can end it with notice."],
+        ["Track each machine for 60 days", "If a spot earns little, move the machine. Location is the whole game."]
+      ],
+      next: "Proves you can find placements — the key skill for vending, claw machines and ATMs.",
       src: "Swoop Funding vending guide" },
     { b: "b2", id: "electronics", name: "Broken-electronics repair & flip", cost: "$50–300 for broken phones/consoles + small tool kit", term: "short", effort: 3,
       pays: "Buy broken or 'for parts' devices, fix common faults (screens, batteries, ports), resell.",
       money: "Electronics and game consoles are among the more reliable resale categories when sourced cheap.",
       risk: "Some repairs fail; always test before listing and learn one device type first.",
-      steps: ["Pick one device family (e.g. one console model)", "Learn its 2–3 most common repairs on YouTube", "Buy 'for parts' units under ~40% of working price"],
-      next: "Scale volume or add a repair service.",
+      steps: [
+        ["Pick one device family", "One console or phone model. You learn its common failures and parts fast."],
+        ["Learn its top 2–3 repairs", "YouTube and iFixit guides show screens, batteries, HDMI ports, etc. Practice on the cheapest broken unit first."],
+        ["Buy 'for parts' under ~40% of working price", "That leaves room for parts, a failed repair, and profit."],
+        ["Test fully before listing", "Run it for an hour. Selling something that dies in a week brings returns and bad reviews."],
+        ["List with proof", "Show it powered on and working in photos or a short video."]
+      ],
+      next: "Scale volume or offer repairs to others.",
       src: "SaleHoo flipping guide; Side Hustle School" },
     { b: "b3", id: "pw1", name: "Pressure washing (starter)", cost: "Gas pressure washer $350+; basic kit under ~$1,000", term: "short", effort: 3,
       pays: "Clean driveways, siding, decks, fences for homeowners.",
       money: "Typical exterior jobs run about $190–400 each.",
       risk: "Physical work; you can damage surfaces if untrained; get liability insurance before big jobs.",
-      steps: ["Practice on your own and friends' driveways", "Price by the job, start with driveways and sidewalks", "Knock doors near each job — neighbors see the results"],
-      next: "Add surface cleaner, then a trailer setup as bookings grow.",
+      steps: [
+        ["Buy a gas washer (~3,000+ PSI, 2.5+ GPM)", "GPM (water flow) matters more than PSI for speed. Used units are fine if the pump runs smoothly."],
+        ["Practice on your own and friends' driveways", "Learn nozzle distance — too close and you'll etch concrete or wood."],
+        ["Start with driveways and sidewalks", "Easiest, lowest-risk jobs. Siding and roofs need 'soft washing' with chemicals — learn later."],
+        ["Price by the job, not the hour", "Look up 3 local competitors' prices and land near the middle."],
+        ["Knock doors near each job", "Neighbors can see the clean driveway. That's your best advertising."],
+        ["Get insurance before bigger jobs", "General liability protects you if you damage something."]
+      ],
+      next: "Full kit with a surface cleaner, then a trailer setup.",
       src: "Angi pricing; Homebase startup kit" },
     { b: "b3", id: "candyroute", name: "Small candy-machine route (5–8 units)", cost: "~$300–500 total", term: "long", effort: 2,
       pays: "Same as single machines, but a route you service in one trip.",
       money: "Each good spot up to ~$30/month; a route of 8 decent spots is real side income, not a living.",
       risk: "Location quality is everything.",
-      steps: ["Only expand after your first machines show which spots work", "Group locations close together", "Keep a simple log per machine"],
-      next: "Graduate to a full-size vending machine.",
+      steps: [
+        ["Only expand after your first machines prove themselves", "Use what you learned about which kinds of places work."],
+        ["Cluster locations on one loop", "Service everything in one trip so gas and time don't eat the profit."],
+        ["Keep a log per machine", "Date, cash collected, refill cost. Move or drop anything earning too little."],
+        ["Buy candy in bulk", "Warehouse clubs or wholesale suppliers keep your cost per sale low."]
+      ],
+      next: "Graduate to a claw machine or full-size vending machine.",
       src: "Swoop Funding vending guide" },
     { b: "b4", id: "pw2", name: "Pressure washing (full basic kit)", cost: "$500–1,000 (washer, surface cleaner, hoses, chemicals, flyers)", term: "short", effort: 3,
       pays: "Same service, faster and more professional, so you can take bigger jobs.",
       money: "Typical jobs ~$190–400; repeat clients and neighborhood stacking cut your drive time.",
       risk: "Equipment repairs; seasonal in cold months.",
-      steps: ["Register the business and get general liability insurance", "Make a simple Google Business profile with before/after photos", "Offer seasonal packages (spring cleanup)"],
+      steps: [
+        ["Add a surface cleaner", "The spinning disc tool cleans driveways 3–4x faster and evenly — your biggest time saver."],
+        ["Register the business and get liability insurance", "Check your city/county for a business license; insurance is usually affordable monthly."],
+        ["Make a free Google Business profile", "Before/after photos plus reviews bring calls from people searching 'pressure washing near me'."],
+        ["Bundle services", "Driveway + sidewalk + patio for one price raises your average job."],
+        ["Plan for winter", "Offer gutter cleaning or holiday-light installs in cold months, or save summer income for the slow season."]
+      ],
       next: "Commercial-grade washer ($1,200–6,000) for storefronts and HOAs.",
       src: "Angi; ZenBusiness startup costs" },
+    { b: "b4", id: "lawn", name: "Lawn mowing service (starter)", cost: "~$755–1,360 for push mower, trimmer, blower (as low as ~$300 used)", term: "short", effort: 3,
+      pays: "Mow, trim and blow residential lawns on a weekly or biweekly route.",
+      money: "Standard lawns are often $45–75 per visit; bigger lawns more. Recurring customers mean steady weekly income in season.",
+      risk: "Seasonal in many areas; heat and weather; needs a way to haul equipment.",
+      steps: [
+        ["Buy reliable used equipment", "A self-propelled mower, string trimmer and leaf blower cover most yards. Check Facebook Marketplace."],
+        ["Price per lawn, not per hour", "Get faster and you earn more. Have a minimum charge to cover drive time."],
+        ["Start on your own street", "Flyers and door knocks within a few blocks build a tight route — less driving, more lawns per hour."],
+        ["Sell weekly or biweekly plans", "A route of 15–20 regulars is predictable income every week of the season."],
+        ["Add services", "Edging, leaf cleanup, aeration and overseeding pay more per visit."],
+        ["Get insurance", "Lawn care liability insurance is relatively cheap and protects you if a rock breaks a window."]
+      ],
+      next: "Commercial mower and a trailer when your route fills up.",
+      src: "Homebase lawn guide; StartCosts; Angi" },
+    { b: "b4", id: "mobiledetail", name: "Mobile car detailing (pro kit)", cost: "Can start around $500–1,000 if you have a car", term: "short", effort: 3,
+      pays: "Full interior and exterior detailing at the customer's home or work.",
+      money: "Mobile detailing averages about $144–254 per job nationally.",
+      risk: "Needs water/power access at the job; physical work; insurance recommended.",
+      steps: [
+        ["Build the kit", "Shop vac, carpet/upholstery extractor or spotter, polisher (later), quality microfiber, interior cleaner, tire shine."],
+        ["Create 3 packages", "e.g. Interior, Exterior, Full. Simple choices make it easy to say yes."],
+        ["Practice on 5 cars", "Time yourself and photograph before/after. Adjust prices to your real time."],
+        ["List on Google, Nextdoor, Facebook", "Before/after photos sell detailing better than anything."],
+        ["Offer maintenance plans", "Monthly maintenance washes for past customers keep the calendar full."]
+      ],
+      next: "Add ceramic coating or paint correction later — higher-ticket services.",
+      src: "Thumbtack (Apr 2026); Starter Story; Jobber" },
+    { b: "b4", id: "windows", name: "Window cleaning", cost: "Basic tools from a few hundred; small residential setup ~$1,000–3,000", term: "short", effort: 3,
+      pays: "Clean inside/outside windows for homes, then small storefronts.",
+      money: "A typical house of ~22 windows averages about $310 (range ~$190–460).",
+      risk: "Ladders and heights are dangerous; get insurance; seasonal in cold areas.",
+      steps: [
+        ["Buy pro hand tools", "Squeegee, scrubber, extension pole, scraper, buckets, quality ladder with stand-offs."],
+        ["Learn the technique on your own home", "YouTube 'fanning' squeegee technique — streak-free work is what gets repeat customers."],
+        ["Start with single-story homes", "Lower risk while you learn ladder safety."],
+        ["Add storefronts on a monthly route", "Small shops want clean glass every 2–4 weeks: steady recurring income."],
+        ["Upsell screens, tracks, gutters", "Easy add-ons raise each job."]
+      ],
+      next: "Water-fed pole system for taller homes and commercial work.",
+      src: "Jobber; Connecteam; Housecall Pro" },
     { b: "b4", id: "flip2", name: "Furniture & bigger-ticket flipping", cost: "$500–1,000 rolling inventory", term: "short", effort: 3,
       pays: "Buy furniture/appliances cheap, clean or refinish, sell locally.",
       money: "Furniture flips often run 50–100% margins.",
       risk: "Needs storage space and a way to haul items.",
-      steps: ["Watch 'free' and 'curb alert' listings", "Learn one refinish technique (paint, hardware swap)", "Sell locally to avoid shipping"],
-      next: "Reinvest into a rental asset (bounce house, ATM).",
+      steps: [
+        ["Watch 'free' and curb-alert listings", "Free solid-wood pieces are pure margin after your time."],
+        ["Learn one refinish method", "Paint, new hardware, or sanding and staining — one skill done well is enough."],
+        ["Stick to solid wood and popular styles", "Particle board rarely survives refinishing; mid-century and farmhouse styles sell fast."],
+        ["Stage photos", "Clean background, good light, a plant or lamp. Staged photos sell for more."],
+        ["Sell locally", "Shipping furniture kills margin; Marketplace pickup is easiest."]
+      ],
+      next: "Reinvest into a rental asset (bounce house, trailer, ATM).",
       src: "SaleHoo flipping guide" },
     { b: "b5", id: "bounce", name: "Bounce house rental", cost: "Basic 10×10 ~$1,000; combos $2,000–6,000; insurance ~$1,500–3,000/yr", term: "long", effort: 2,
       pays: "Rent to birthday parties and events, mostly weekends.",
       money: "A basic unit rents around $100/day; ~10 rentals to break even on a $1,000 unit. Industry average is about 1.5 rentals per unit per week.",
       risk: "Insurance is required and not cheap; buy commercial-grade (cheap residential units tear and void coverage); weather and seasons.",
-      steps: ["Get an inflatable-specific liability quote before buying", "Check local competitor prices and delivery fees", "List on Google, Facebook, and local party groups"],
+      steps: [
+        ["Get an insurance quote FIRST", "Inflatable-specific liability insurance can cost $1,500–3,000/yr. If the quote kills the math, you've saved a costly mistake."],
+        ["Buy one commercial-grade unit", "Commercial vinyl lasts years; residential units tear within a few dozen rentals."],
+        ["Check local rules", "Some states require inflatable inspections or permits."],
+        ["Set prices from competitors", "Search local rental companies; match their delivery fees and minimums."],
+        ["Write a rental agreement and waiver", "Covers weather cancellations, supervision and damage."],
+        ["List everywhere", "Google Business profile, Facebook groups, local party pages. Weekends book weeks ahead."]
+      ],
       next: "Add a combo unit — they earn more per rental.",
       src: "Quipli; ZenBusiness; Reservety" },
+    { b: "b5", id: "claw", name: "Claw machine placement", cost: "Used full-size machines ~$500–4,000; prizes", term: "long", effort: 2,
+      pays: "Place in restaurants, laundromats, bowling alleys; you keep plays minus the location's share.",
+      money: "Location drives everything; operators aim for prize costs around 25–35% of revenue and often give the location ~10–20%.",
+      risk: "Bad spots barely earn; theft/vandalism; check your state's rules on skill/prize games.",
+      steps: [
+        ["Find the location before buying", "Family restaurants, laundromats and arcades with kids and waiting time do best."],
+        ["Negotiate the split", "Revenue share (often 10–20%) or flat rent. Put it in writing."],
+        ["Buy a used machine with a card reader if possible", "Cashless play raises revenue; check it's sturdy and serviceable."],
+        ["Pick prizes people want", "Fresh, eye-catching plush or blind boxes. Stale prizes kill plays."],
+        ["Set fair win settings and track weekly", "Log revenue and prize cost. Swap prizes before moving the machine."]
+      ],
+      next: "A route of several machines serviced in one loop.",
+      src: "Fun-Space 2026 guide; CandyMachines.com" },
+    { b: "b5", id: "carpet", name: "Carpet & upholstery cleaning", cost: "Entry portable extractor ~$1,500–3,500 + chemicals", term: "short", effort: 3,
+      pays: "Deep-clean carpets, rugs, sofas for homes, rentals and small offices.",
+      money: "Pros often charge about $40–125 per room; upholstery about $50–150 per piece.",
+      risk: "Poor results mean bad reviews; learn spotting and drying; insurance needed.",
+      steps: [
+        ["Buy a quality portable extractor", "Cheap machines leave carpets wet and dirty. Entry pro units (e.g. Mytee, Sandia) are the usual start."],
+        ["Take a short certification course", "IICRC-style training teaches chemistry and drying — it also reassures customers."],
+        ["Practice on your own and friends' carpets", "Learn how long carpets take to dry and how to treat pet stains."],
+        ["Target landlords and Airbnb hosts", "They need cleaning between tenants/guests — steady repeat work."],
+        ["Upsell protector, pet odor treatment, upholstery", "Add-ons often double a small job."]
+      ],
+      next: "Truck-mounted system ($8K+) once you're booked solid.",
+      src: "Housecall Pro; StartCosts" },
+    { b: "b5", id: "trailer", name: "Utility trailer rental", cost: "A used open utility trailer (check local used prices)", term: "long", effort: 1,
+      pays: "Rent it by the day to people moving furniture, hauling yard waste, or picking up purchases.",
+      money: "Open utility trailers commonly rent for about $50–85/day and rent frequently.",
+      risk: "Damage, theft and renters with unsafe tow setups; get proper coverage or use a platform with protection.",
+      steps: [
+        ["Check local demand", "Search 'utility trailer rental [your city]' and see who rents and for how much."],
+        ["Buy a common size", "5×8 to 6×12 open trailers fit the most renters and most tow vehicles."],
+        ["Get coverage", "Use a peer-to-peer rental platform with damage protection, or get commercial coverage."],
+        ["Document every rental", "Photos at pickup and return, check lights and tires. This prevents most disputes."],
+        ["Add extras", "Ratchet straps, dolly, moving blankets for a few dollars each."]
+      ],
+      next: "Add a dump trailer — higher daily rates.",
+      src: "Reservety trailer guide; BigRentals" },
     { b: "b5", id: "atm", name: "ATM in a local business", cost: "Used machines ~$1,500–3,000 + the cash you load", term: "long", effort: 1,
       pays: "You earn the surcharge (avg ~$3.22 per withdrawal) in a bar, salon, convenience store, etc.",
       money: "Well-placed machines often net ~$200–600/month; weak spots far less.",
-      risk: "Your cash sits inside it; armored/loading, wireless and repair costs; location can ask you to leave.",
-      steps: ["Find a cash-heavy business without an ATM", "Sign a placement agreement (who gets what share)", "Start with one; track withdrawals per month before buying another"],
+      risk: "Your cash sits inside it; loading, wireless and repair costs; location can ask you to leave.",
+      steps: [
+        ["Find a cash-heavy business without an ATM", "Bars, barbershops, nail salons, small stores, flea markets."],
+        ["Agree on the split in writing", "A placement agreement covers who gets what share of the surcharge and how long it stays."],
+        ["Buy a used, compliant machine", "Make sure it's EMV-chip compliant and has a processor lined up."],
+        ["Plan your cash", "Budget the cash you'll load (often a couple thousand) — that money is tied up in the machine."],
+        ["Track withdrawals monthly", "Under ~100 a month usually isn't worth it; move it or negotiate."]
+      ],
       next: "Several placements become a route you service weekly.",
-      src: "MoneyInc 2026; ThePricer (Oct 2026)" },
+      src: "MoneyInc 2026; ThePricer (Oct 2026); Back of Napkin" },
     { b: "b5", id: "vend", name: "Used vending machine (snack/drink)", cost: "Used ~$1,200–3,000; plus $200–400 first inventory", term: "long", effort: 2,
       pays: "Place in breakrooms, gyms, apartment laundry rooms; restock weekly.",
       money: "Typical net is modest — guides range from ~$40–120 to ~$75–300 per machine per month; top spots more.",
       risk: "Location is everything; product cost and commissions eat ~half of sales.",
-      steps: ["Secure the location first, then buy the machine", "Add a card reader", "Track net per machine monthly"],
+      steps: [
+        ["Secure the location first", "Workplaces with 50+ people, gyms, apartment laundry rooms. Then buy the machine."],
+        ["Buy a combo or snack machine with a card reader", "Many people don't carry cash; card readers raise sales."],
+        ["Stock what sells", "Start with best-sellers, then use sales data to swap slow items."],
+        ["Restock on a schedule", "Empty slots lose sales; a weekly route keeps it full."],
+        ["Track net per machine monthly", "Sales minus product, commission, card fees. Drop locations that don't cover your time."]
+      ],
       next: "A route of 10+ machines is how operators make meaningful income.",
       src: "NerdWallet; Crestmont Capital; Grey Journal" },
     { b: "b6", id: "turo", name: "Car on Turo (car sharing)", cost: "A paid-off car (economy cars often do best per dollar)", term: "long", effort: 2,
       pays: "Rent your car by the day through Turo.",
       money: "US hosts averaged ~$874/month per car in 2025, booked ~15 days/month — before maintenance and insurance.",
       risk: "Wear and tear, mechanical failure and lost income in the shop aren't covered; check your local market first.",
-      steps: ["Run Turo's earnings estimator for your car and ZIP", "Price against local competitors", "Start with the 'more protection' plan until you learn"],
+      steps: [
+        ["Run Turo's earnings estimator", "Enter your car and ZIP for a local estimate before buying anything."],
+        ["Choose a reliable, cheap-to-fix car", "Economy cars like a Kia Rio or Toyota Yaris are among Turo's best earners for what they cost."],
+        ["Pick a protection plan", "More protection keeps less of each trip but lowers your damage bill. Start safer."],
+        ["Set up smooth handoffs", "Lockbox or remote unlock, clear photos at every handoff."],
+        ["Budget maintenance", "Set aside part of each trip for tires, brakes and oil — Turo doesn't cover wear."]
+      ],
       next: "Hosts with 3 cars averaged ~$32K/year (before costs).",
       src: "Turo (Sept 2026); Money Crashers" },
-    { b: "b6", id: "route", name: "Vending / ATM route (several machines)", cost: "$3,000–10,000+", term: "long", effort: 2,
+    { b: "b6", id: "photobooth", name: "Photo booth rental", cost: "Typical startup $3,000–15,000; many launch one open-air booth around $5,000", term: "long", effort: 2,
+      pays: "Rent booths for weddings, birthdays, corporate events and school dances.",
+      money: "Events often bring $400–1,200; one large booking-data set puts a typical event around $681.",
+      risk: "Weekend work; equipment must be reliable; insurance often required by venues.",
+      steps: [
+        ["Choose open-air or 360 booth", "Open-air with prints suits weddings; 360 video is popular for parties and brands."],
+        ["Buy reliable gear + software", "Camera/tablet, lighting, backdrop, printer if offering prints, and booth software for sharing."],
+        ["Do 2–3 discounted events", "Get photos/videos of the booth in action for your marketing."],
+        ["Partner with venues and planners", "Wedding venues and DJs refer constantly; offer them a referral fee."],
+        ["Sell packages", "Hours + prints + custom backdrop + guest book. Upsells raise each event."]
+      ],
+      next: "Second booth lets you book two events in one day.",
+      src: "Reservety 2026; Check Cherry; ZenBusiness" },
+    { b: "b6", id: "junk", name: "Junk removal (with a pickup/trailer)", cost: "~$2,000–5,000 if you already own a pickup (trailer, insurance, marketing)", term: "short", effort: 3,
+      pays: "Haul unwanted furniture, appliances, yard debris and cleanouts.",
+      money: "Homeowners pay about $240 per job on average; full loads more.",
+      risk: "Heavy work; dump fees eat profit; know what's illegal to dump (paint, chemicals).",
+      steps: [
+        ["Check your truck's tow capacity", "It's on the driver-door sticker. A dump trailer saves your back at the landfill."],
+        ["Learn local dump rules and fees", "Landfill fees average around $62/ton nationally — know yours before quoting."],
+        ["Price by volume", "Quote by fractions of a load (1/4, 1/2, full) and include dump fees."],
+        ["Sell or donate good items", "Furniture you can resell or donate cuts dump costs and adds income."],
+        ["Get commercial auto + liability insurance", "Personal policies usually don't cover business hauling."]
+      ],
+      next: "A larger dump trailer or box truck for big cleanouts.",
+      src: "Jobber; InvoiceOwl; Durable" },
+    { b: "b6", id: "route", name: "Vending / ATM / claw route", cost: "$3,000–10,000+", term: "long", effort: 2,
       pays: "Scale what works: 5–10 placements serviced on one weekly loop.",
-      money: "Roughly 15–25 typical machines for $1,000–2,000/month net; strong spots much more.",
+      money: "Roughly 15–25 typical vending machines for $1,000–2,000/month net; strong spots much more.",
       risk: "Bad locations drag everything down; don't scale until one machine proves itself.",
-      steps: ["Only scale proven placements", "Cluster machines to cut drive time", "Reinvest until the route pays for itself"],
-      next: "Hire help or sell the route later — routes can be sold.",
+      steps: [
+        ["Only scale proven placement types", "Copy what worked: same kind of location, same products."],
+        ["Cluster machines geographically", "One loop, one day — drive time is your hidden cost."],
+        ["Use a simple spreadsheet or app", "Revenue, product cost and service time per machine."],
+        ["Reinvest until it pays for itself", "Then decide how much to take out."],
+        ["Know it can be sold", "Established routes are bought and sold — the business itself becomes an asset."]
+      ],
+      next: "Hire help or sell the route later.",
       src: "Grey Journal; StartCosts" },
     { b: "b6", id: "bouncebiz", name: "Party rental business (combos + trailer)", cost: "$5,000–30,000 typical to launch", term: "long", effort: 3,
       pays: "Multiple inflatables, tables/chairs, delivery — weekend events.",
       money: "Combo units earn noticeably more per rental than basic houses.",
       risk: "Insurance, storage, a tow vehicle, and weekends are no longer yours.",
-      steps: ["Start with one or two units and prove demand", "Add a trailer when bookings pass ~2/weekend", "Use rental booking software"],
+      steps: [
+        ["Start with one or two units and prove demand", "Don't buy a fleet before you've had a busy season."],
+        ["Add a trailer when bookings pass ~2 per weekend", "Delivering multiple units needs space and a proper tow setup."],
+        ["Use booking software", "Online booking, deposits and waivers save hours each week."],
+        ["Bundle tables, chairs, concessions", "Higher ticket per party with little extra delivery time."]
+      ],
       next: "Hire delivery help as you add units.",
       src: "Reservety 2026; Fash" }
   ];
@@ -1164,7 +1361,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
       <p>${esc(x.pays)}</p>
       <p><b>Money:</b> ${esc(x.money)}</p>
       <p class="arisk"><b>Watch out:</b> ${esc(x.risk)}</p>
-      <details><summary>First steps</summary><ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="muted small">Next level: ${esc(x.next)}</p></details>
+      <details><summary>Step-by-step plan (${x.steps.length} steps)</summary><ol class="steps">${x.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol><p class="muted small">Next level: ${esc(x.next)}</p></details>
       <p class="asrc">Source: ${esc(x.src)}</p></article>`;
   }
   function render() {
