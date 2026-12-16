@@ -1388,9 +1388,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     const btn = $a("aRefresh"); btn.disabled = true; btn.textContent = "Refreshing…";
     const { fresh, added } = await pull();
     const b = st.bracket === "saved" ? null : st.bracket;
-    const step = b === "rentals" ? 6 : SHOW;
+    const step = b === "rentals" || b === "apps" ? 6 : SHOW;
     if (b) st.offset[b] = (st.offset[b] || 0) + step;
-    const inB = b ? pool.filter((p) => (b === "rentals" ? p.rental : p.b === b) && !st.saved.includes(p.id)).length : 0;
+    const inB = b ? pool.filter((p) => (b === "rentals" ? p.rental : b === "apps" ? p.apps : p.b === b) && !st.saved.includes(p.id)).length : 0;
     toast = (fresh ? (added ? `${added} new idea${added > 1 ? "s" : ""} added. ` : "List is up to date. ") : "Couldn't reach the latest list — showing saved ideas. ") +
       (b ? (inB > step ? "Rotated to the next picks for this budget." : "All ideas for this budget are showing.") : "") + " Your ★ ideas stay put.";
     saveSt(st); btn.disabled = false; btn.textContent = "↻ Refresh ideas"; render();
@@ -1402,7 +1402,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     const saved = st.saved.includes(x.id);
     return `<article class="acard">
       <header><b>${esc(x.name)}</b><button class="star ${saved ? "on" : ""}" data-id="${x.id}" aria-label="${saved ? "Remove from" : "Save to"} my list">${saved ? "★" : "☆"}</button></header>
-      <div class="tags">${st.bracket === "rentals" || st.bracket === "saved" ? `<span>${(BRACKETS.find((k) => k.id === x.b) || {}).label || ""}</span>` : ""}${x.added && Date.now() - Date.parse(x.added) < 14 * 86400e3 && !st.seen.includes(x.id) ? '<span class="new">NEW</span>' : ""}<span>${x.term === "short" ? "Short-term · cash in weeks" : "Long-term · builds over months"}</span><span>${EFF[x.effort]}</span></div>
+      <div class="tags">${st.bracket === "rentals" || st.bracket === "apps" || st.bracket === "saved" ? `<span>${(BRACKETS.find((k) => k.id === x.b) || {}).label || ""}</span>` : ""}${x.added && Date.now() - Date.parse(x.added) < 14 * 86400e3 && !st.seen.includes(x.id) ? '<span class="new">NEW</span>' : ""}<span>${x.term === "short" ? "Short-term · cash in weeks" : "Long-term · builds over months"}</span><span>${EFF[x.effort]}</span></div>
       <p class="acost">${esc(x.cost)}</p>
       <p>${esc(x.pays)}</p>
       <p><b>Money:</b> ${esc(x.money)}</p>
@@ -1414,21 +1414,22 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   function render() {
     $a("aBrackets").innerHTML = BRACKETS.map((b) => `<button class="chip ${st.bracket === b.id ? "on" : ""}" data-b="${b.id}">${b.label}</button>`).join("") +
       `<button class="chip ${st.bracket === "rentals" ? "on" : ""}" data-b="rentals">🚗 Rentals</button>` +
+      `<button class="chip ${st.bracket === "apps" ? "on" : ""}" data-b="apps">💻 Apps & AI</button>` +
       `<button class="chip ${st.bracket === "saved" ? "on" : ""}" data-b="saved">★ My list (${st.saved.length})</button>`;
     $a("aTerm").innerHTML = [["all", "All"], ["short", "Short-term"], ["long", "Long-term"]].map(([k, l]) => `<button class="chip sm ${st.term === k ? "on" : ""}" data-t="${k}">${l}</button>`).join("");
     const starred = st.saved.map((id) => pool.find((p) => p.id === id) || st.savedData[id]).filter(Boolean);
     let list;
     if (st.bracket === "saved") list = starred;
     else {
-      const inGroup = (x) => (st.bracket === "rentals" ? x.rental : x.b === st.bracket);
+      const inGroup = (x) => (st.bracket === "rentals" ? x.rental : st.bracket === "apps" ? x.apps : x.b === st.bracket);
       const pinned = starred.filter(inGroup);
       let rest = pool.filter((x) => inGroup(x) && !st.saved.includes(x.id));
       if (st.term !== "all") rest = rest.filter((x) => x.term === st.term);
       const off = rest.length ? (st.offset[st.bracket] || 0) % rest.length : 0;
-      const rot = rest.slice(off).concat(rest.slice(0, off)).slice(0, st.bracket === "rentals" ? 6 : SHOW);
+      const rot = rest.slice(off).concat(rest.slice(0, off)).slice(0, st.bracket === "rentals" || st.bracket === "apps" ? 6 : SHOW);
       list = pinned.concat(rot);
       rot.forEach((x) => { if (!st.seen.includes(x.id)) st.seen.push(x.id); });
-      $a("aCount").textContent = `${pinned.length ? pinned.length + " starred + " : ""}${rot.length} of ${rest.length} ideas ${st.bracket === "rentals" ? "you rent out, Turo-style" : "in this budget"}`;
+      $a("aCount").textContent = `${pinned.length ? pinned.length + " starred + " : ""}${rot.length} of ${rest.length} ideas ${st.bracket === "rentals" ? "you rent out, Turo-style" : st.bracket === "apps" ? "you build with AI" : "in this budget"}`;
     }
     if (st.bracket === "saved") $a("aCount").textContent = `${starred.length} starred`;
     $a("aToast").textContent = toast; toast = "";

@@ -2236,6 +2236,384 @@
      "Box trucks and heavily loaded vans wear tires and brakes much faster; some commercial users rack up big miles, so set mileage limits."
     ]
    ]
+  },
+  {
+   "b": "b1",
+   "id": "aiwebsites",
+   "name": "Websites & booking pages for local businesses (built with AI)",
+   "cost": "$0\u201350: a domain (~$12\u201325/yr) for demos; hosting can be free",
+   "term": "short",
+   "effort": 2,
+   "pays": "Build fast, clean websites, booking pages and quote calculators for barbers, contractors, food trucks and other local businesses that have outdated or no sites.",
+   "money": "Freelance designers commonly charge $1,500\u20138,000 per small-business site; start lower ($300\u2013800) while you build a portfolio, then add $50\u2013150/month for hosting and updates.",
+   "risk": "Clients expect revisions and support; don't hold their domain hostage \u2014 let them own it.",
+   "steps": [
+    [
+     "Build 3 demo sites first",
+     "Pick 3 real local businesses with bad sites and rebuild their homepage with AI. These become your portfolio and your pitch."
+    ],
+    [
+     "Pick one niche",
+     "\"Websites for barbershops\" sells easier than \"I do websites.\" Learn what that niche needs (booking, prices, Google reviews)."
+    ],
+    [
+     "Offer a fixed package",
+     "e.g., 5-page site + booking + Google Business setup for one flat price, live in 7 days."
+    ],
+    [
+     "Pitch in person or by DM",
+     "Show them their own business redesigned. That converts far better than a cold email."
+    ],
+    [
+     "Sell monthly care",
+     "Hosting, edits and updates for a monthly fee turns one-time jobs into recurring income."
+    ],
+    [
+     "Get paid upfront",
+     "Take 50% before you start, 50% before launch; use a simple written agreement."
+    ]
+   ],
+   "next": "A small agency with several monthly-care clients.",
+   "src": "Jim.com 2026 pricing study; WebsiteSetup; Ueni",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "Card processors and freelance platforms take a cut of each payment; direct clients cost less."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Your job",
+     "Read your employment agreement for side-work or IP clauses, and keep apps unrelated to watches or your employer's clients."
+    ]
+   ]
+  },
+  {
+   "b": "b1",
+   "id": "aiautomation",
+   "name": "AI automations for small businesses",
+   "cost": "$0\u201350/month for tools (n8n can be self-hosted free; Make/Zapier have free tiers)",
+   "term": "short",
+   "effort": 2,
+   "pays": "Set up automations that save owners time: website inquiries \u2192 CRM \u2192 AI-drafted reply, missed-call text-back, review requests, invoice reminders.",
+   "money": "Simple automations commonly sell for $300\u2013500; Upwork lists AI automation engineers around $35\u201360/hr, and retainers of $1.2K\u20133.5K/month per client are reported for ongoing work.",
+   "risk": "Lots of competition on Upwork; automations break when the apps they connect change, so plan for maintenance.",
+   "steps": [
+    [
+     "Learn one tool deeply",
+     "n8n, Make or Zapier \u2014 pick one and build 3 workflows for yourself."
+    ],
+    [
+     "Pick one workflow for one niche",
+     "e.g., \"instant lead replies for home-service companies.\" Narrow offers sell faster than menus."
+    ],
+    [
+     "Build a working demo",
+     "Record a 2-minute video of it running. Demos close deals."
+    ],
+    [
+     "Charge per workflow + monthly upkeep",
+     "A setup fee plus a monthly fee to monitor and fix it."
+    ],
+    [
+     "Collect results",
+     "Track hours saved or leads answered \u2014 that becomes your sales pitch."
+    ]
+   ],
+   "next": "A productized automation agency with retainers.",
+   "src": "Upwork Dec 2026 (via BigIdeasDB); VirtualUncle; BetOnAI",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "Upwork/Fiverr take a cut; direct clients cost less. AI API usage is usually cents per task."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Your job",
+     "Read your employment agreement for side-work or IP clauses, and keep apps unrelated to watches or your employer's clients."
+    ]
+   ]
+  },
+  {
+   "b": "b1",
+   "id": "chromeext",
+   "name": "Chrome extension (free + paid upgrade)",
+   "cost": "$5 one-time Chrome Web Store developer fee",
+   "term": "long",
+   "effort": 2,
+   "pays": "Build a browser extension that solves one annoying task (like the BTC tracker I built you), give the basic version free, and charge for a Pro upgrade.",
+   "money": "Highly variable. Extensions reach Chrome's huge user base, but most earn little \u2014 growth depends on solving a real, searched-for problem.",
+   "risk": "Chrome's review rules; users rarely pay unless it saves them real time or money.",
+   "steps": [
+    [
+     "Find a repeated annoyance",
+     "Look at Reddit/forum complaints in a niche you know (car rentals, side hustles, reselling)."
+    ],
+    [
+     "Build an MVP with AI",
+     "One feature, done well. You already have experience from your BTC extension."
+    ],
+    [
+     "Pay the $5 and publish",
+     "Use a separate email for the developer account; write a clear listing with screenshots."
+    ],
+    [
+     "Add a paid tier",
+     "Take payments on your own site (Stripe, Lemon Squeezy, etc.) and unlock Pro features."
+    ],
+    [
+     "Collect feedback and iterate",
+     "Reviews and user requests tell you what to build next."
+    ]
+   ],
+   "next": "A suite of small extensions or a web app version.",
+   "src": "Chrome for Developers; Extension Booster (2026)",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "$5 once; payment processor fees on your Pro sales."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states tax digital products or software subscriptions. App stores collect it for you; direct sales may need you to register."
+    ]
+   ]
+  },
+  {
+   "b": "b2",
+   "id": "iphoneapp",
+   "name": "iPhone app on the App Store",
+   "cost": "$99/year Apple Developer Program + a Mac (or cloud Mac) to publish",
+   "term": "long",
+   "effort": 3,
+   "pays": "Build a simple, useful iPhone app with AI help \u2014 trackers, calculators, checklists for a niche \u2014 and sell it or offer a subscription.",
+   "money": "Under Apple's Small Business Program (under $1M/year), Apple keeps 15% of sales instead of 30%. Most apps earn little; niche tools with clear value do best.",
+   "risk": "App review rejections, lots of competition, and $99/year even with no sales.",
+   "steps": [
+    [
+     "Validate first",
+     "Find a niche where people already pay for clunky tools or spreadsheets."
+    ],
+    [
+     "Start as a web app",
+     "A home-screen web app (like your BTC TRACKER) tests demand before paying $99."
+    ],
+    [
+     "Join the Apple Developer Program",
+     "Then enroll in the Small Business Program to pay 15% instead of 30%."
+    ],
+    [
+     "Ship a small version 1",
+     "One core feature, clean design, App Store screenshots."
+    ],
+    [
+     "Market where your users are",
+     "TikTok demos, Reddit, niche forums; ask happy users for reviews."
+    ]
+   ],
+   "next": "A subscription app or a family of niche apps.",
+   "src": "Apple; Paddle (2026); Adapty",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "$99/year; Apple keeps 15% (Small Business Program) of paid apps and in-app purchases. Apple collects sales tax for you."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ]
+   ]
+  },
+  {
+   "b": "b2",
+   "id": "shopifyapp",
+   "name": "Shopify app",
+   "cost": "$19 one-time Shopify App Store registration",
+   "term": "long",
+   "effort": 3,
+   "pays": "Build a small app that helps online stores (shipping notes, upsells, inventory alerts) and charge a monthly subscription.",
+   "money": "Shopify takes 0% of your first $1,000,000 in lifetime app revenue, then 15%. Merchants are used to paying monthly for apps.",
+   "risk": "Shopify's review standards are strict; support requests from merchants.",
+   "steps": [
+    [
+     "Talk to store owners",
+     "Find a problem merchants complain about in Shopify forums or Reddit."
+    ],
+    [
+     "Build with Shopify's templates",
+     "Use their app template and AI to build the core feature."
+    ],
+    [
+     "Register ($19) and submit",
+     "Pass Shopify's app review checklist."
+    ],
+    [
+     "Price monthly",
+     "A free tier + $5\u201330/month plans is common."
+    ],
+    [
+     "Answer support fast",
+     "Reviews in the App Store drive installs."
+    ]
+   ],
+   "next": "Multiple apps or agency work for stores.",
+   "src": "Shopify developer docs",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "$19 once; 0% of first $1M lifetime revenue, 15% after."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ]
+   ]
+  },
+  {
+   "b": "b2",
+   "id": "microsaas",
+   "name": "Micro-SaaS (small subscription web tool)",
+   "cost": "~$20\u2013100/month: hosting, domain, AI API costs",
+   "term": "long",
+   "effort": 3,
+   "pays": "A small subscription web tool for one niche \u2014 e.g., a cleaning-checklist and damage-photo log for Turo/rental hosts.",
+   "money": "Be realistic: across thousands of tracked micro-SaaS products, the median earns about $145/month while the average is about $4,298 \u2014 a few big winners pull the average up.",
+   "risk": "Most products earn little; selling is harder than building.",
+   "steps": [
+    [
+     "Pick a niche you understand",
+     "Rentals, side hustles, local services \u2014 places you can find customers."
+    ],
+    [
+     "Pre-sell before building",
+     "Get 5 people to say yes (or pay) for the idea before coding."
+    ],
+    [
+     "Build the smallest version",
+     "AI can build it fast; focus on one job done well."
+    ],
+    [
+     "Charge from day one",
+     "Even $9\u201319/month validates demand better than free users."
+    ],
+    [
+     "Spend most time on distribution",
+     "Communities, short videos, SEO pages \u2014 the median founder struggles with selling, not building."
+    ]
+   ],
+   "next": "Grow to multiple customers per niche, or sell the product later.",
+   "src": "Mean CEO micro-SaaS statistics (2026); BigIdeasDB",
+   "added": "2026-12-16",
+   "apps": true,
+   "costs": [
+    [
+     "Fees",
+     "Payment processor fees (~3% range) plus hosting/API costs that grow with users."
+    ],
+    [
+     "Income tax",
+     "All of it is taxable, even if no tax form arrives. Platforms only send a 1099-K past $20,000 AND 200+ transactions a year (your state may be lower); clients who pay you $2,000+ directly may send a 1099-NEC (2026)."
+    ],
+    [
+     "Self-employment tax",
+     "Report it on Schedule C. Net profit of $400+ adds 15.3% self-employment tax on top of income tax; half of it is deductible."
+    ],
+    [
+     "Deductions",
+     "Business share of your AI subscriptions (e.g., Claude), computer, software, hosting, domains, developer fees, and marketing. Keep receipts."
+    ],
+    [
+     "Set money aside",
+     "Nothing is withheld. Many people save 25\u201330% of profit (rule of thumb) and pay quarterly estimates: Apr 15, Jun 15, Sep 15, Jan 15."
+    ],
+    [
+     "Sales tax",
+     "Some states tax digital products or software subscriptions. App stores collect it for you; direct sales may need you to register."
+    ],
+    [
+     "Your job",
+     "Read your employment agreement for side-work or IP clauses, and keep apps unrelated to watches or your employer's clients."
+    ]
+   ]
   }
  ]
 }
