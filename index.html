@@ -119,7 +119,7 @@ input,textarea{font-size:16px!important}
 .pushbox p { margin: 4px 0 8px; } .pushbox textarea { font-size: 12px !important; font-family: ui-monospace, monospace; }
 
 #tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: rgba(15,17,21,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); z-index: 10; }
-#tabbar button { flex: 1; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 15px; font-weight: 600; min-height: 44px; }
+#tabbar button { flex: 1; white-space: nowrap; padding-left: 4px !important; padding-right: 4px !important; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 15px; font-weight: 600; min-height: 44px; }
 #tabbar button.on { background: var(--btc); color: #111; border-color: var(--btc); }
 body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 .atitle { font-size: 28px; margin: 4px 0 2px; color: var(--btc); }
@@ -197,6 +197,61 @@ body.night-on{background:#14110d}
 #tabNight .rec div{color:var(--n-muted);font-size:13px;margin-top:2px}
 #tabNight .nnext{text-align:center;color:var(--n-muted);font-size:13px;margin-top:10px}
 #tabNight .back{background:none;border:0;color:var(--n-acc);font-size:14px;padding:0;margin-bottom:8px}
+#tabNight .nnote{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:64px;background:#14110d;border:1px solid var(--n-line);color:var(--n-text);border-radius:10px;padding:10px;font:15px/1.45 -apple-system,system-ui,sans-serif;resize:vertical}
+#tabNight .ngoalwrap{background:#1a2016;border:1px solid #2e3a25;border-radius:10px;padding:0 12px 12px}
+#tabNight .ngoalwrap .ngoal{border:0;background:none;padding:10px 0 0}
+#tabNight .gl span{flex:1}
+#tabPlan{padding-bottom:90px}
+#tabPlan .ptitle{font-size:22px;margin:8px 0 4px}
+#tabPlan h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 10px}
+#tabPlan h3{font-size:13px;color:var(--muted);margin:16px 0 6px}
+#tabPlan .pmuted{color:var(--muted);font-size:13px;line-height:1.45}
+#tabPlan .small{font-size:12px}
+#tabPlan .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+#tabPlan .prow{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:14px}
+#tabPlan input,#tabPlan select{background:#0f1115;border:1px solid var(--line);color:inherit;border-radius:8px;padding:8px;font-size:16px}
+#tabPlan .prow input{width:100px;text-align:right}
+#tabPlan .pbig{display:flex;align-items:baseline;gap:10px;margin:12px 0 6px}
+#tabPlan .pbig span{font-size:32px;font-weight:800}
+#tabPlan .pbig small{color:var(--muted);font-size:13px}
+#tabPlan .pbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#232833}
+#tabPlan .pbar i{display:block;height:100%}
+#tabPlan #pBarJob,#tabPlan .plegend .j{background:#5b6b8c}
+#tabPlan #pBarSide,#tabPlan .plegend .s{background:#3ecf8e}
+#tabPlan .plegend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+#tabPlan .plegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#tabPlan .stream{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#tabPlan .stream .t{font-size:11px;color:var(--muted);background:#232833;border-radius:6px;padding:2px 6px}
+#tabPlan .stream b{margin-left:auto}
+#tabPlan .stream button{background:none;border:0;color:var(--muted);font-size:18px}
+#tabPlan .padd{display:grid;grid-template-columns:1fr 80px;gap:6px;margin-top:10px}
+#tabPlan .padd #pName{grid-column:1/3}
+#tabPlan .padd button{background:var(--btc);color:#111;border:0;border-radius:8px;font-weight:700}
+#tabPlan .ptable{width:100%;border-collapse:collapse;font-size:13px}
+#tabPlan .ptable td{padding:7px 0;border-bottom:1px solid var(--line)}
+#tabPlan .ptable td:last-child{text-align:right;font-weight:700}
+#tabPlan .ptable td:nth-child(2){color:var(--muted);text-align:right;padding-right:10px}
+#tabPlan .ptable tr.t td{border-bottom:0;color:#3ecf8e}
+#tabPlan .psplit{display:flex;gap:4px;margin-bottom:8px}
+#tabPlan .psplit div{background:#232833;border-radius:8px;padding:8px;font-size:11px;color:var(--muted);min-width:0}
+#tabPlan .psplit div:first-child{background:#1f3a2c}
+#tabPlan .psplit b{display:block;color:#fff;font-size:14px}
+#tabPlan ul{padding-left:18px;margin:6px 0}
+#tabPlan li{margin:4px 0}
+#tabPlan .pphase{border-top:1px solid var(--line);padding:10px 0}
+#tabPlan .pphase:first-child{border-top:0;padding-top:0}
+#tabPlan .pphase .ph{display:flex;justify-content:space-between;align-items:baseline}
+#tabPlan .pphase .pph b{font-size:15px}
+#tabPlan .pphase .pph span{font-size:12px;color:var(--muted)}
+#tabPlan .pstep{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;line-height:1.4}
+#tabPlan .pstep input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#3ecf8e}
+#tabPlan .pstep.done span{color:var(--muted);text-decoration:line-through}
+#tabPlan .pstep small{display:block;color:var(--muted);font-size:12px;text-decoration:none}
+#tabPlan label.pstep{color:#e8eaf0;text-align:left;justify-content:flex-start;font-weight:400;max-width:none;width:auto}
+#tabPlan .pph b{color:#fff}
+#tabPlan .pphase{max-width:none}
+#tabPlan .pph{display:block!important}
+#tabPlan .pph span{display:block;margin-top:2px}
 </style></head><body><div id="tabBtc">
   <header>
     <div>
@@ -311,6 +366,51 @@ body.night-on{background:#14110d}
     History only covers 4 halvings. This shows context, not buy/sell advice. The extension never trades.
   </footer>
   </div>
+<div id="tabPlan" hidden>
+  <h1 class="ptitle">🎯 $5K Worst-Month Plan</h1>
+  <p class="pmuted">Goal: at least $5,000 even in your slowest month. Your job covers part of it; monthly side income has to cover the rest.</p>
+
+  <section class="pcard">
+    <h2>Your scoreboard</h2>
+    <label class="prow">Job income in a slow month <span>$<input id="pJob" type="number" inputmode="numeric" min="0" step="50"></span></label>
+    <label class="prow">Goal for your worst month <span>$<input id="pGoal" type="number" inputmode="numeric" min="0" step="100"></span></label>
+    <div class="pbig"><span id="pTotal">$0</span><small id="pGap"></small></div>
+    <div class="pbar"><i id="pBarJob"></i><i id="pBarSide"></i></div>
+    <div class="plegend"><span><i class="j"></i>Job</span><span><i class="s"></i>Side income that repeats</span></div>
+    <h3>Monthly side income</h3>
+    <div id="pStreams"></div>
+    <div class="padd"><input id="pName" placeholder="Client / app (e.g. Ruiz Barbershop)"><input id="pAmt" type="number" inputmode="numeric" placeholder="$/mo"><select id="pType"><option value="site">Website</option><option value="auto">Automation</option><option value="app">App</option><option value="other">Other</option></select><button id="pAddBtn">Add</button></div>
+    <p class="pmuted small" id="pMix"></p>
+  </section>
+
+  <section class="pcard">
+    <h2>Example: how $2,900+/month could add up</h2>
+    <table class="ptable">
+      <tr><td>Website care plans</td><td>15 × $75</td><td>$1,125</td></tr>
+      <tr><td>Automations (missed calls, follow-ups)</td><td>5 × $250</td><td>$1,250</td></tr>
+      <tr><td>Your own app subscriptions</td><td>~35 × $19</td><td>$665</td></tr>
+      <tr class="t"><td>Side income that repeats</td><td></td><td>$3,040</td></tr>
+    </table>
+    <p class="pmuted small">Planning assumptions, not guarantees. Setup fees ($400–1,500 per client) come on top and help during the ramp-up. Realistically this takes many months; most clients come from many conversations.</p>
+  </section>
+
+  <section class="pcard">
+    <h2>Your $3,000: a sample split</h2>
+    <div class="psplit"><div style="flex:50"><b>$1,500</b>Slow-month cushion — don't touch</div><div style="flex:15"><b>$300</b>Tools</div><div style="flex:10"><b>$200</b>Cards &amp; demos</div><div style="flex:33"><b>$1,000</b>Reserve for what works</div></div>
+    <ul class="pmuted small">
+      <li><b>Tools (~$300 a year to start):</b> a domain (~$12–25/yr), free hosting tiers for demos, Chrome Web Store $5 one-time, payment/invoice app (fees per payment), texting service for automations (pay-as-you-go).</li>
+      <li><b>Cards &amp; demos:</b> business cards with a QR code to your portfolio.</li>
+      <li><b>Reserve:</b> only spend when a client or app is already paying and needs it.</li>
+    </ul>
+    <p class="pmuted small">It's your money and your call — this is just one way to keep a safety net while you build. Not financial advice.</p>
+  </section>
+
+  <section class="pcard">
+    <h2>Roadmap</h2>
+    <div id="pRoad"></div>
+  </section>
+  <p class="pmuted small">Check your employment agreement before side work, and keep side clients unrelated to watches or your employer's customers. Set aside part of side profit for taxes (many use 25–30% as a habit) and ask a tax pro once.</p>
+</div>
 <div id="tabNight" hidden>
   <div class="nhead"><h1>🌙 Tonight</h1><span id="nStreak" class="npill"></span></div>
   <p class="nsub" id="nSub"></p>
@@ -321,7 +421,6 @@ body.night-on{background:#14110d}
     <p class="nmuted" id="nDoneCount"></p>
   </section>
   <section class="ncard"><h2>Earlier chapters</h2><div id="nArchive"></div></section>
-  <section class="ncard"><h2>Free courses: learn to build with AI</h2><div id="nCourses"></div></section>
   <section class="ncard"><h2>Books for bedtime</h2><div id="nBooks"></div></section>
   <p class="nmuted small">The story is fiction, written to teach. Money and tax ideas are general info, not financial or tax advice.</p>
 </div>
@@ -344,7 +443,7 @@ body.night-on{background:#14110d}
   </section>
   <p class="muted small">Earnings vary a lot by location and effort; figures come from 2026 industry guides and platform data, not guarantees. Check local licenses, taxes and insurance before you start. I'm not a financial advisor.</p>
 </div>
-<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="night">🌙 Night</button></nav>
+<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="plan">🎯 Plan</button><button data-tab="night">🌙 Night</button></nav>
 
 <script>
 (function(){
@@ -1110,312 +1209,482 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
 </script>
 <script>window.__NIGHT_DATA = {
  "updated": "2026-12-17",
+ "version": 2,
  "season": 1,
- "title": "Jay & the Quiet Money",
+ "title": "Jay's $5K Floor",
  "chapters": [
   {
    "n": 1,
-   "title": "The Slow Month",
-   "skill": "Money basics",
+   "title": "The $5,000 Floor",
+   "skill": "The math",
    "story": [
-    "Jay sold high-end furniture on commission, and December was the kind of month that made his stomach drop every time he opened his banking app. Last month: $4,800. This month, with ten days left: $1,900. Same rent. Same car payment. Same Jay.",
-    "He was eating cereal at 11 PM, thumb flicking through videos he wouldn't remember, when his neighbor Dee knocked. Dee was sixty-one, a retired electrician who somehow always had a new trailer parked in her driveway.",
-    "\"Your porch light's been on for three nights,\" she said. \"Either you're throwing a party or you can't sleep.\"",
-    "\"Can't sleep. Commission's dead this month.\"",
-    "Dee sat on the step. \"How much do you need a month? Not want. Need.\"",
-    "Jay opened his mouth and realized he didn't know. He knew roughly what came in. He had no idea what went out.",
-    "\"That's your first problem,\" Dee said. \"Not the slow month. Slow months are weather — they come no matter what. The problem is you're flying a plane without a fuel gauge.\"",
-    "She made him pull up his last 30 days of transactions right there on the step. Rent, car, phone, insurance: the bills that never move. Then food, gas, subscriptions, and a pile of $12 and $18 charges he didn't remember making.",
-    "\"Add up the bills that never move,\" Dee said. \"That number is your floor. Every month, you need to clear it. Everything above it is where you get to make choices.\"",
-    "Jay's floor was $2,350. Some months he cleared it by double. Some months, like this one, he didn't.",
-    "\"Now,\" Dee said, standing up and stretching, \"the people who get ahead with swingy income do one boring thing. They plan around their worst months, not their best ones. Goodnight, Jay.\"",
-    "He turned off the porch light. For the first time in a week, it felt like the problem had edges."
+    "The text from his manager came at 4:52 PM on a Tuesday: \"Traffic's slow. Might be a light month, guys. Hang in there.\"",
+    "Jay sold high-end furniture on commission. In a good month, he cleared $5,000. In a bad one, like the one he could feel coming, it was closer to $2,000. Same rent. Same car payment. Same guy, working the same hours, standing on the same showroom floor waiting for the door to open.",
+    "He drove home, ate standing at the counter, and did the thing he always did when he was anxious: he opened his phone and scrolled until the anxiety went numb. At 11:40 PM he looked up and realized he'd watched forty minutes of strangers renovating kitchens.",
+    "There was a knock. His neighbor Dee, sixty-one, a retired electrician who now rented out a small fleet of trailers from her driveway, was standing there holding a flashlight.",
+    "\"Your porch light's been on every night this week,\" she said. \"Either you're having parties without me, or you can't sleep.\"",
+    "\"Slow month,\" Jay said. \"Again.\"",
+    "Dee sat down on the step like she owned it. \"How slow?\"",
+    "\"Maybe two grand.\"",
+    "\"And what do you want? Not in a good month. In the worst month.\"",
+    "Jay hadn't thought about it that way. \"I want to make five thousand. Even when it's slow. Especially when it's slow.\"",
+    "\"Good. That's a real goal. Now let's make it math instead of a wish.\" She held out her hand for his phone, opened the calculator, and handed it back. \"Worst month at the showroom?\"",
+    "\"About $2,100.\"",
+    "\"So the gap is?\"",
+    "\"$2,900.\"",
+    "\"That's the number. Not five thousand. Twenty-nine hundred. That's what you need coming in from somewhere else, every month, whether the showroom door opens or not.\" She paused. \"And here's the part most people miss. It has to be money that repeats. A one-time gig fills one slow month. Repeating money fills all of them.\"",
+    "Jay frowned. \"Like what?\"",
+    "\"Like my trailers. Every month, a handful of people rent them. Some months more, some less, but it never drops to zero. My worst trailer month is still a month with income. That's the kind of money you want — money that shows up on the first of the month like rent does, just pointed the other direction.\"",
+    "\"I don't have trailers.\"",
+    "\"No. But you have a laptop, you're good with people, and you just told me you spend two hours a night on your phone.\" She smiled. \"That's a lot of hours you already have. You're just spending them on other people's kitchens.\"",
+    "Jay laughed despite himself. \"Okay. What else?\"",
+    "\"What do you have saved?\"",
+    "\"Three thousand. I've been holding it for… I don't know. Something.\"",
+    "\"Then this is the something. But listen carefully.\" Dee held up one finger. \"You do not spend all of it. Half of it is your cushion. That's what keeps you from panicking during the slow month while you build. The other half is your building money. Tools, a few business cards, maybe a domain or two. If you're careful, you'll spend way less than that.\"",
+    "\"Fifteen hundred to keep. Fifteen hundred to build.\"",
+    "\"That's how I'd do it. It's your money — you decide. But never bet the cushion. People who bet the cushion make desperate decisions, and desperate decisions are expensive.\"",
+    "Jay opened his notes and typed three lines:",
+    "Worst month at work: $2,100.\nGap to $5,000: $2,900 every month.\n$3,000 saved: $1,500 cushion, $1,500 to build.",
+    "He stared at it. For months the problem had felt like weather — something that just happened to him. Now it had edges. It had a number.",
+    "\"Tomorrow,\" Dee said, standing up and clicking her flashlight on, \"I'll show you the menu.\"",
+    "\"The menu?\"",
+    "\"Of ways to make twenty-nine hundred dollars that repeat. Goodnight, Jay.\"",
+    "He turned off the porch light. For the first time that week, he fell asleep before midnight."
    ],
-   "lesson": "Know your floor: the total of bills that never change. With commission or side-hustle income, plan your life around your worst month, not your best one.",
-   "goal": "Add up last month's fixed bills (rent, car, phone, insurance, debt minimums). Write your 'floor' number in your notes app.",
-   "minutes": 4
+   "lesson": "Turn a wish into math: worst month at work → gap to your goal. The gap must be filled with money that repeats every month (monthly clients, subscriptions, rentals), not one-time gigs. Protect part of your savings as a cushion; build with the rest.",
+   "goal": "In the notes under this goal, write: your worst-month work income, your gap to $5,000, and how you'd split your $3,000 (cushion vs. building money).",
+   "minutes": 3
   },
   {
    "n": 2,
-   "title": "The Cushion",
-   "skill": "Money basics",
+   "title": "The Menu",
+   "skill": "Pick your engines",
    "story": [
-    "The next evening, Jay found Dee in her garage, rewiring a trailer's brake lights.",
-    "\"I did it,\" he said. \"My floor is $2,350.\"",
-    "\"Good. Now — how many months of floor do you have sitting in savings?\"",
-    "Jay did the math in his head and winced. \"About three weeks.\"",
-    "Dee clicked the light on. It flickered, then held. \"Here's the thing nobody tells you about savings. It's not about getting rich. A cushion buys you time. And time is what lets you make good decisions instead of desperate ones.\"",
-    "She pointed at the trailer. \"When my first trailer broke an axle, I had four months of floor in the bank. I fixed it, kept renting it, and it's paid for itself eleven times since. My friend had the same trailer, same axle, no cushion. He sold it for half what he paid, just to make rent.\"",
-    "Jay thought about that. Same asset. Same problem. Different outcome — because one of them had time.",
-    "\"How much?\" he asked.",
-    "\"Common rule of thumb is three to six months of your floor. With commission income, lean toward the bigger end. But don't let the big number freeze you. Start with one month. Then two.\"",
-    "\"That's $2,350 before I even start.\"",
-    "\"So start with what you can. Put it somewhere separate. Give it a name. People who name their savings account spend it less.\" She grinned. \"Mine was called DO NOT TOUCH, DEE.\"",
-    "Jay went home and opened a second savings bucket in his bank app. He named it BUYS ME TIME and moved $50 into it. It felt small and stupid.",
-    "It also felt like the first brick of something."
+    "Dee's garage smelled like sawdust and coffee. On a whiteboard she'd drawn three big boxes.",
+    "\"Three engines,\" she said, tapping each one. \"Each one can make money that repeats. Each one fills a different part of your twenty-nine hundred.\"",
+    "The first box said: WEBSITES + CARE PLANS.",
+    "\"Every small business needs to look real online,\" Dee said. \"The barbershop, the taco truck, the plumber with a website from 2011. You build them a clean, modern site — and with AI doing the heavy lifting, that's an evening of work, not a month. Then you charge a setup fee once, and a monthly fee to keep it updated, hosted, fixed when something breaks. That monthly fee is the engine.\"",
+    "\"How much?\"",
+    "\"Freelancers charge all over the map — a lot of them charge thousands for a site. You don't have to start there. Start where people say yes quickly. A few hundred to build it. Fifty to a hundred a month to take care of it. Small numbers. But they repeat.\"",
+    "The second box said: AUTOMATIONS.",
+    "\"Business owners are drowning in small, boring tasks,\" she said. \"Missed calls that never get called back. Leads from their website that sit in an inbox for two days. Reviews they forget to ask for. You set up a little machine that does it automatically — AI writes the messages, a service sends them. Setup fee, then a monthly fee to keep the machine running.\"",
+    "\"That sounds harder.\"",
+    "\"It's harder than a website. It also pays more, because it directly makes them money. If your machine saves a plumber two jobs a month, a couple hundred bucks a month is a bargain to him.\"",
+    "The third box said: YOUR OWN APPS.",
+    "\"This is the slow one,\" Dee admitted. \"An app or a browser extension that strangers pay a few dollars a month for. It starts tiny. Most people quit before it grows. But it's the one engine that doesn't need you to show up. Build it once, sell it a thousand times.\"",
+    "Jay looked at the three boxes. \"Which one do I pick?\"",
+    "\"All three, in order. Engine one pays fastest. Engine two pays most per client. Engine three pays while you sleep, eventually.\" She wrote numbers under each box:",
+    "Websites: 15 clients × $75/month = $1,125\nAutomations: 5 clients × $250/month = $1,250\nApps: $650/month from subscriptions",
+    "\"Add it up.\"",
+    "Jay did. \"$3,025.\"",
+    "\"Plus your worst showroom month?\"",
+    "\"$5,125.\" He sat back. \"That's… actually not crazy.\"",
+    "\"It's not crazy. It's also not fast. Fifteen website clients is fifteen conversations that went well — which usually means forty or fifty conversations total. Five automation clients means you have to be good. The app money might take a year. Most people who try this get to maybe a third of it in the first few months and quit because it feels slow.\"",
+    "\"So how do I not quit?\"",
+    "\"You track it. Every client is a brick. You stop thinking 'I need $2,900' and start thinking 'I need one more brick this week.'\" She capped the marker. \"And you start with engine one tomorrow, because the first dollar from a stranger changes how you see everything.\"",
+    "That night, instead of scrolling, Jay opened Claude and typed something different from anything he'd ever asked it:",
+    "\"I'm going to build modern one-page websites for small local businesses — barbers, food trucks, contractors, groomers. Give me a reusable website template I can quickly customize: business name, services with prices, hours, location map, a call button, and a booking or contact button. Mobile-first, fast, clean. Explain exactly how to change each part and how to put it online for free or cheap.\"",
+    "Forty minutes later, he had a template. It looked better than half the sites on his own street.",
+    "He went to bed at 11:15. He didn't even miss his phone."
    ],
-   "lesson": "An emergency cushion is an asset: it buys you time, so you never have to make desperate money decisions. Many guides suggest 3–6 months of your fixed bills; with commission income, aim higher. Start with one month.",
-   "goal": "Open (or rename) a separate savings bucket with a name that means something to you, and move any amount into it — even $10.",
-   "minutes": 4
+   "lesson": "Three engines can fill a monthly gap: (1) websites + monthly care plans — fastest; (2) automations with monthly fees — highest per client; (3) your own apps — slowest, but don't need you. Break the gap into bricks: e.g., 15 sites × $75 + 5 automations × $250 + $650 apps ≈ $3,000/month. (Planning example, not a guarantee.)",
+   "goal": "In the notes under this goal, write your own version of the menu: how many website clients, automation clients and app dollars would fill YOUR gap. Then ask Claude for a reusable one-page website template for local businesses.",
+   "minutes": 3
   },
   {
    "n": 3,
-   "title": "What Pays You",
-   "skill": "Assets vs. liabilities",
+   "title": "The Template Weekend",
+   "skill": "Build your demo",
    "story": [
-    "Saturday morning, Dee handed Jay a coffee and a legal pad. \"Walk around your apartment,\" she said. \"Write down everything you own worth more than $100.\"",
-    "Jay came back twenty minutes later with a list: car, TV, gaming setup, a nice camera he used twice, a pressure washer from his old house, a road bike, and a laptop.",
-    "\"Now,\" Dee said, \"next to each one, write whether it puts money in your pocket or takes money out every month.\"",
-    "The car: takes out — payment, insurance, gas. The TV: takes out, a little, through the subscriptions it needs. The gaming setup, the bike: neutral, mostly.",
-    "\"The camera?\" Dee asked.",
-    "\"Just sits there.\"",
-    "\"The pressure washer?\"",
-    "\"Sits in my mom's garage.\"",
-    "Dee tapped the pad. \"So you own two things that could pay you, and they're both asleep. A camera rents. A pressure washer cleans driveways for $150 a pop. Neither one cares that it's December.\"",
-    "\"I'm not trying to start a driveway business, Dee.\"",
-    "\"You don't have to. I'm teaching you how to see. Most people sort stuff into 'nice' and 'not nice.' Rich people — the quiet kind — sort stuff into 'pays me' and 'costs me.' An asset is anything that puts money in your pocket. A liability takes it out. Your car is a liability you need. That's fine. The problem is when every single thing you own is a liability.\"",
-    "Jay looked at the list again. It looked different now. Like a map with some unexplored roads on it.",
-    "\"Here's the real secret,\" Dee added, sipping her coffee. \"The best asset you own isn't on that list. It's the thing between your ears. Skills pay you, too. And skills don't depreciate if you keep feeding them.\""
+    "Saturday morning, Jay set a rule: no showroom thoughts, no scrolling, three hours of building, then lunch.",
+    "He picked a real business to practice on: Ruiz Barbershop, two blocks from his apartment. Great reviews, always busy, and a website that still said \"Website coming soon!\" with a picture of scissors from a stock photo site.",
+    "He opened his template and asked Claude to customize it:",
+    "\"Customize this template for a barbershop called Ruiz Barbershop on Fifth Street. Services: haircut $30, fade $35, beard trim $15, kids cut $20. Hours: Tue–Sat 9–7. Add a bold 'Book a chair' button and a 'Call now' button. Make the design feel classic — dark green, cream, gold accents. Use placeholder photos I can swap later.\"",
+    "It came back clean, handsome, and fast. He tweaked the colors, swapped in the shop's real photos from their public social media, and checked it on his phone. Then he checked it on Dee's phone. Then he checked it on an old tablet just to be sure.",
+    "\"Here's what most people get wrong,\" Dee said, leaning over his shoulder with a mug. \"They build something and then they spend a week polishing it nobody asked for. You're not building art. You're building a demo. The demo's only job is to make the owner say, 'Wait, that's my shop?'\"",
+    "By noon, Jay had three demos: Ruiz Barbershop, a taco truck called La Esquina, and a dog groomer called Suds & Paws. Each one took less than an hour once the template existed.",
+    "Then came the part he'd been dreading: money.",
+    "He listed what he actually needed:",
+    "A domain name for his own little business — about $12 a year.\nA free hosting plan for demos (several services offer them for simple sites).\nBusiness cards with a QR code that opens his portfolio — about $25.\nA way to send invoices and take card payments — free to set up, with fees per payment.",
+    "Total: under $50.",
+    "\"That's it?\" Jay said. \"I set aside fifteen hundred dollars for this.\"",
+    "\"And you'll be glad you did,\" Dee said. \"Because it means when something works and you need to spend on it — a better tool, a paid service a client needs, a small ad — you won't hesitate. The building money isn't for spending. It's for not panicking.\"",
+    "He named his little business. He went through a dozen bad names before settling on something simple: Fifth Street Web — after the street where all three demo businesses were. He bought the domain. He ordered fifty business cards.",
+    "That night, he did one more thing. He made a page on his own new site called \"Recent Work\" and put all three demos on it, each one labeled \"concept design.\"",
+    "\"Concept design?\" Dee asked.",
+    "\"They're not my clients yet,\" Jay said. \"I'm not going to pretend they are.\"",
+    "Dee nodded slowly. \"Good. People will forgive you for being new. They won't forgive you for lying. Honesty is a business asset too.\"",
+    "Jay set his alarm. Monday, he'd walk into Ruiz Barbershop with his phone in his hand and his heart in his throat.",
+    "He fell asleep thinking about colors and buttons instead of kitchens he'd never cook in."
    ],
-   "lesson": "Sort what you own into 'pays me' and 'costs me.' An asset puts money in your pocket; a liability takes it out. Skills are assets too — often your best one.",
-   "goal": "List 5 things you own worth $100+. Mark each one 'pays me', 'costs me', or 'asleep' (could pay you but doesn't yet).",
-   "minutes": 4
+   "lesson": "Build a reusable template once, then customize it per business in under an hour. A demo's only job is to make the owner say 'that's my shop.' Startup costs can be tiny (domain, cards, free hosting tiers) — keep the rest as 'no-panic' money. Label demos honestly as concepts.",
+   "goal": "Pick 1 real local business with a weak or missing website and build a demo for it with AI using their public info. In the notes under this goal, write the business name and the 3 things your demo fixes.",
+   "minutes": 3
   },
   {
    "n": 4,
-   "title": "The First Prompt",
-   "skill": "Using AI to build",
+   "title": "Three Doors on Fifth Street",
+   "skill": "Selling in person",
    "story": [
-    "Sunday night, Jay couldn't sleep again. But instead of scrolling, he opened Claude on his laptop and typed: \"make me an app that makes money.\"",
-    "The answer was polite, long, and useless — a list of generic app ideas he could have found anywhere.",
-    "He told Dee about it the next day. She laughed so hard she had to set down her drill.",
-    "\"You asked a genie for 'money,'\" she said. \"Every genie story ends badly that way. These AI tools are more like a brilliant new apprentice. Brilliant, but they've never met you. They don't know your problem unless you tell them.\"",
-    "\"So what do I tell it?\"",
-    "\"Same thing I'd tell an apprentice. Who's this for. What's annoying them. What 'done' looks like.\"",
-    "Jay thought about the showroom. Every customer asked the same question: will this couch fit through my door and in my space? He and the other salespeople measured with tape and guessed.",
-    "That night he tried again:",
-    "\"I sell furniture. Customers constantly ask if a sofa will fit through their doorway and in their room. I want a simple web page where they enter their door width, hallway width, and room size, pick a sofa's dimensions, and it tells them yes/no with a short explanation. Keep it one page, works on a phone, no login. Explain how to open it when you're done.\"",
-    "This time, the answer was a working page. He opened it on his phone. He typed in his own doorway. It worked.",
-    "Jay stared at it. A real thing. Built in forty minutes, by a guy who sold couches.",
-    "\"Describe the problem, not the solution,\" Dee said the next morning, reading the prompt over his shoulder. \"That's the whole skill. Everything else is practice.\""
+    "Monday, 10:15 AM. Jay stood outside Ruiz Barbershop for six full minutes pretending to read his phone.",
+    "Inside, the owner, Marco Ruiz, was finishing a fade. Two guys waited on the bench. Jay almost walked away. Then he remembered Dee's words from the night before: \"The worst thing that happens is a no. You've survived thousands of no's at the showroom. This is just a different showroom.\"",
+    "He walked in. \"Hey — are you Marco? I'm Jay. I live two blocks over. I made something for your shop — can I show you for thirty seconds?\"",
+    "Marco looked at him like he was selling insurance. \"I'm with a client.\"",
+    "\"Totally. I'll wait.\"",
+    "He waited fifteen minutes. When Marco finished, Jay held out his phone. \"Your website says coming soon. I built what it could look like. Your real prices, your hours, a book-a-chair button. This is just a demo — I'm not charging you anything to look.\"",
+    "Marco took the phone. He scrolled. He scrolled back up. He showed it to one of the guys on the bench, who said, \"Yo, that's clean.\"",
+    "\"How much?\" Marco asked.",
+    "Jay had practiced this in the mirror. \"Four hundred to put it live with your own web address. Then seventy-five a month and I handle everything — updates, price changes, holiday hours, if anything breaks, I fix it. You text me, it's done.\"",
+    "Marco handed the phone back. \"Let me think about it.\"",
+    "Jay's stomach dropped. At the showroom, \"let me think about it\" usually meant no. He thanked Marco, left a business card, and walked to the next door.",
+    "La Esquina's owner, Rosa, was prepping for lunch and had no time. She took a card without looking at the demo. That one stung.",
+    "Suds & Paws was different. The owner, a woman named Denise, looked at the demo for a long time. \"My niece made my website,\" she said. \"I love my niece. I hate my website.\" She asked three questions: could customers book appointments online, could she change prices herself, and what happened if Jay disappeared.",
+    "Jay answered honestly. Online booking: yes, through a booking service she'd sign up for, which he'd connect. Changing prices: he could do it within a day, or show her how. If he disappeared: she'd own the domain and the site files, always, in her name.",
+    "\"I own it?\" Denise said. \"My niece's guy owns my domain and I can't get it back.\"",
+    "\"You own it,\" Jay said. \"Always.\"",
+    "She said yes on the spot. Four hundred setup, seventy-five a month.",
+    "Jay walked out onto Fifth Street and didn't know what to do with his hands. He called Dee.",
+    "\"One yes,\" he said. \"Out of three.\"",
+    "\"One out of three is a great day,\" she said. \"Most days will be one out of ten. You're going to get way more no's than yes's. That's not failure. That's the price of the yes's.\"",
+    "That night, he wrote down every question Denise asked and every objection Marco and Rosa didn't say out loud but probably thought. He asked Claude to help him write a short, plain-English answer to each one — not salesy, just clear.",
+    "Three days later, Marco texted him: \"Ok let's do it. Can it have a gallery of cuts?\"",
+    "Two clients. $150 a month that repeats. $800 in setup fees.",
+    "Jay opened his notes and drew two small bricks."
    ],
-   "lesson": "AI tools build what you describe. Good prompts include: who it's for, the exact problem, what 'done' looks like, and limits (one page, works on phone, no login). Describe the problem, not just 'make me an app.'",
-   "goal": "Write a 4-line prompt about a real annoyance from your work or life: Who it's for · The problem · What 'done' looks like · Limits. Paste it into Claude, ChatGPT, or Gemini and see what comes back.",
-   "minutes": 4
+   "lesson": "Walk in with a demo built for THAT business; ask for 30 seconds; state a simple price (setup + monthly). Let clients own their domain — trust closes deals. Expect many no's; write down every question and objection and prepare honest answers.",
+   "goal": "Make a list of 10 local businesses you could visit with a demo. In the notes under this goal, write their names and your 1-sentence opener.",
+   "minutes": 3
   },
   {
    "n": 5,
-   "title": "Three Apprentices",
-   "skill": "Using AI to build",
+   "title": "The Napkin Contract",
+   "skill": "Getting paid right",
    "story": [
-    "Jay got a little obsessed. Every night that week, he built something tiny: a commission calculator, a follow-up text generator, a page that turned his sales notes into a neat summary.",
-    "Some worked perfectly. Some broke in weird ways he didn't understand.",
-    "\"Why'd this one break?\" he asked Dee, holding up his phone.",
-    "\"No idea. I'm an electrician.\" She shrugged. \"But when I'm stuck on a wiring job, I call a second electrician. Different person, different eyes. They catch what I can't.\"",
-    "So Jay tried it. He took the broken code Claude had written, pasted it into ChatGPT, and asked: \"Here's code for a commission calculator. It shows NaN when I leave a field empty. What's wrong and how do I fix it?\" ChatGPT spotted the bug in seconds.",
-    "Then he went further. He asked Gemini to play a skeptical customer and poke holes in his couch-fit page. It pointed out that people don't know their doorway width off the top of their heads — they'd need a little diagram showing where to measure.",
-    "Jay hadn't thought of that at all.",
-    "He started thinking of them as three apprentices. One to build. One to check the work. One to argue with him. None of them was perfect. Each of them was faster than working alone.",
-    "\"There's a trap, though,\" Dee warned when he showed her. \"Don't let them think for you. They'll agree with bad ideas if you sound excited. Your job is to be the boss. You decide what's good. You test it with real people. The apprentices just swing the hammer.\""
+    "Denise wanted to start Friday. That's when Jay realized he had no idea how to actually be paid.",
+    "\"You need three things,\" Dee said, sliding a napkin across her kitchen table. \"What you'll do. What you won't do. And when the money moves.\"",
+    "She drew three lines on the napkin.",
+    "\"What you'll do: build the site, connect the booking, put it live on her domain, handle updates for the monthly fee. How many updates? Be specific. 'Unlimited' sounds generous until someone asks you to redesign everything every Tuesday.\"",
+    "Jay thought. \"Small updates — prices, hours, photos, text. Up to, say, an hour a month. Bigger changes get quoted separately.\"",
+    "\"Good. What you won't do?\"",
+    "\"I won't run her social media. I won't write her blog. I won't fix her printer.\"",
+    "Dee laughed. \"You'd be amazed how often the printer comes up. And when the money moves?\"",
+    "\"Half up front, half before it goes live. Monthly fee charged automatically on the first.\"",
+    "\"Automatically,\" Dee repeated. \"Never chase. If you have to text people every month asking for seventy-five dollars, you'll start to hate them, and they'll start to resent you. Set it up once so it just happens.\"",
+    "That night, Jay asked Claude to help turn the napkin into a one-page agreement. He was clear in his prompt: \"Plain English, one page, for a small local business website. Include scope, what's included in the monthly care plan, what's not included, payment terms (50% upfront, 50% before launch, monthly fee auto-charged), who owns the domain and files (the client), and how either side can cancel with 30 days notice. I'm not a lawyer; flag anything I should have a professional review.\"",
+    "He read it three times. He changed two sentences that sounded too formal. He made a note to have someone who knew contracts look at it once he had a few clients.",
+    "Next, he set up invoicing. He picked a payment service that let him send an invoice by text and save a card for monthly billing. He sent Denise her first invoice: $200 deposit.",
+    "At 9:41 PM, his phone buzzed. Payment received: $200.00.",
+    "Jay stared at it. Then he did what Dee had told him to do with every dollar from now on. He opened his bank app, made a new savings bucket called TAXES, and moved $50 into it.",
+    "\"Why a quarter?\" he'd asked her earlier.",
+    "\"Because nobody takes taxes out of side money for you. It's income whether or not a form shows up. If it's a real ongoing business, there's usually self-employment tax on the profit too, on top of regular income tax. Lots of people put aside twenty-five to thirty percent of profit as a habit and pay quarterly. Go see a tax pro once to learn what actually applies to you. But build the habit now, while it's small.\"",
+    "He also started a simple log: date, client, amount in, amount out, what for. The $12 domain went in. The $25 business cards went in. His AI subscription — the business portion of it — went in.",
+    "\"Boring,\" Jay said, showing Dee the log.",
+    "\"Boring is how you keep the money you make,\" she said. \"Exciting is how you lose it.\"",
+    "Friday, Suds & Paws went live. Denise posted it on her social media with the caption \"New website by my guy Jay!\" and tagged him.",
+    "Two days later, a stranger messaged him: \"Saw Denise's site. Do you do this for nail salons?\"",
+    "Jay smiled at his phone. Then he put it face-down and went to sleep."
    ],
-   "lesson": "Use multiple AI tools as a team: one builds, a second reviews or debugs, a third plays a skeptical user. Paste the exact error and what you expected. You stay the boss — test with real people, not just AI praise.",
-   "goal": "Take something an AI built for you (or yesterday's prompt result) and ask a different AI: 'Act as a skeptical first-time user. What's confusing or broken?' Write down 2 things it found.",
-   "minutes": 4
+   "lesson": "Every client gets a one-page agreement: what you'll do, what you won't, payment timing (e.g., 50% upfront, 50% before launch), auto-billed monthly fees, client owns their domain, 30-day cancel. Never chase money monthly. Set aside a share for taxes and log every dollar in and out. (Have a pro review your agreement; not legal/tax advice.)",
+   "goal": "In the notes under this goal, write your offer in 5 lines: what's included, what's not, setup price, monthly price, payment timing. Then ask an AI to turn it into a plain one-page agreement.",
+   "minutes": 3
   },
   {
    "n": 6,
-   "title": "Finding the Itch",
-   "skill": "Product ideas",
+   "title": "The Missed Calls",
+   "skill": "Engine two: automations",
    "story": [
-    "\"I want to build something people actually pay for,\" Jay told Dee. \"But every idea I have already exists.\"",
-    "Dee was coiling an extension cord. \"Of course it exists. Hammers exist. People still buy new hammers.\"",
-    "\"So how do I pick?\"",
-    "\"You go where people complain.\" She handed him the cord. \"When I started renting trailers, I didn't guess what people needed. I stood at the hardware store and listened. 'The rental place closes at five.' 'They want a $500 deposit.' 'The trailer had a flat.' Complaints are a map to money.\"",
-    "That week, Jay changed how he used his phone at night. Instead of scrolling for entertainment, he scrolled for pain. He read Reddit threads in small-business forums. He read one-star reviews of popular apps. He read comments under videos where people asked \"is there an app that…\"",
-    "He kept a note called ITCHES. By Friday it had 23 entries. A few kept repeating:",
-    "\"I keep losing track of which customers I promised to follow up with.\"\n\"I wish I could see when I'm wasting time on my phone.\"\n\"Small shops say their booking pages look like they're from 2009.\"",
-    "\"Three repeats,\" Dee said, reading the list. \"Repeats mean it's not just one grumpy person. Now ask: who's already paying to fix it, and what do they hate about the current fix?\"",
-    "Jay realized one-star reviews were exactly that — people who cared enough to pay, then got disappointed. Each one was a blueprint for something better.",
-    "\"Good,\" Dee said. \"Now you're not guessing. You're listening.\""
+    "The nail salon became client number three. A food truck became number four. By week six, Jay had five website clients and $375 a month repeating. It was real. It was also only thirteen percent of his gap.",
+    "\"Websites are your foot in the door,\" Dee said. \"Now listen at the door.\"",
+    "\"Listen for what?\"",
+    "\"Ask every client one question: 'What eats your time?' Then shut up and let them talk.\"",
+    "Jay asked Marco at the barbershop. Marco talked for ten minutes about no-shows.",
+    "He asked Denise at Suds & Paws. Denise talked about forgetting to ask happy customers for reviews.",
+    "But the answer that changed everything came from a plumber named Tony, who'd hired Jay for a website and was, as Tony put it, \"on my back under a sink half the day.\"",
+    "\"I miss calls,\" Tony said. \"Constantly. I'm elbow-deep in a drain, the phone rings, I can't answer. By the time I call back, they've already called the next plumber on Google. I bet I lose three or four jobs a month.\"",
+    "\"What's a job worth?\"",
+    "\"Two, three hundred bucks. Sometimes way more.\"",
+    "Jay did the math in his head. Three lost jobs a month at $250 was $750 walking out the door. Every month.",
+    "That night, he described the problem to Claude in detail:",
+    "\"A plumber misses calls while working. When a call is missed, I want the caller to automatically get a friendly text within a minute: 'Hi, this is Tony's Plumbing — sorry I missed you, I'm on a job. What do you need help with? I'll call you back within the hour.' Their reply should be forwarded to Tony's phone and logged in a simple sheet with the time, number, and message. What services can do this, what will it cost per month, and walk me through setting it up step by step.\"",
+    "Claude walked him through it: a phone service that could detect missed calls and send texts, an automation tool to connect it to a spreadsheet, and the message templates. Some pieces had small monthly costs — a few dollars, plus a small charge per text.",
+    "It took Jay two evenings and one frustrating hour where nothing worked until he realized he'd pasted the wrong phone number. He tested it by calling Tony's new number from Dee's phone and hanging up. Forty seconds later, Dee's phone buzzed with a friendly text.",
+    "\"Huh,\" Dee said. \"That's genuinely useful.\"",
+    "He offered it to Tony: $400 to set it up, $200 a month to run it, monitor it, and fix it.",
+    "\"That's a lot,\" Tony said.",
+    "\"How many jobs does it need to save you to pay for itself?\" Jay asked.",
+    "Tony thought about it. \"One.\"",
+    "\"And you said you miss three or four.\"",
+    "Tony laughed. \"You sound like a salesman.\"",
+    "\"I am a salesman,\" Jay said. \"I just finally have something worth selling.\"",
+    "Tony signed up. In the first month, the missed-call text caught nine people who would have hung up and called someone else. Tony booked five of them.",
+    "He also told every plumber, electrician, and HVAC guy he knew.",
+    "Jay updated his notes. Websites: $375 a month. Automations: $200 a month. Gap remaining: $2,325.",
+    "Still a long way. But for the first time, he could see the road."
    ],
-   "lesson": "The best ideas come from repeated complaints. Look at one-star reviews of existing tools, forum threads, and 'is there an app that…' comments. A problem that shows up again and again is worth solving.",
-   "goal": "Start an 'Itches' note. Spend 15 minutes reading complaints (app one-star reviews, Reddit, comments) and write down 5 real problems people mention.",
-   "minutes": 4
+   "lesson": "Websites get you in the door; asking 'What eats your time?' finds bigger problems. Automations that recover lost money (missed calls, slow lead replies, review requests) are easy to justify: price them against how much they save. Ask: 'How many jobs does it need to save to pay for itself?'",
+   "goal": "Ask one business owner (or think of one you know): 'What eats your time?' In the notes under this goal, write the problem, what it costs them per month, and an automation idea that could fix it.",
+   "minutes": 3
   },
   {
    "n": 7,
-   "title": "The Smallest Thing",
-   "skill": "Shipping",
+   "title": "When It Broke",
+   "skill": "Reliability",
    "story": [
-    "Jay picked his itch: salespeople forgetting to follow up. He'd lost deals that way himself.",
-    "He started planning. It would have a dashboard, reminders, text templates, team leaderboards, a calendar sync, a mobile app, and AI-written messages.",
-    "Two weeks later, he had a folder of half-finished pieces and nothing that worked.",
-    "Dee listened to him explain it all. Then she walked him to her driveway, where her newest trailer sat.",
-    "\"You know what my first rental business was?\" she asked. \"One trailer. No website. A sign in my yard and a phone number. I didn't build a rental empire. I rented one trailer to one guy, and he brought it back, and I did it again.\"",
-    "\"That's different. That's a trailer.\"",
-    "\"It's exactly the same. What's the one-trailer version of your idea?\"",
-    "Jay thought. The whole point was: don't forget to follow up. The one-trailer version was… a list of names with dates, and a reminder when a date arrived.",
-    "\"That's barely anything,\" he said.",
-    "\"Perfect. Build that. If people use barely anything, then you build more. If they don't, you've lost a weekend instead of a year.\"",
-    "That night he described it to Claude as a Chrome extension: add a customer name, a note, and a follow-up date; get a desktop notification that morning. One screen. Nothing else.",
-    "It took one evening. He installed it on his work computer the next morning. Two days later, it reminded him about a couple who'd been \"thinking about\" a dining table. He texted them. They bought it that weekend.",
-    "Barely anything had just paid for itself."
+    "At 6:12 AM on a Wednesday, Jay's phone rang. It was Tony, and Tony was not happy.",
+    "\"Your text thing is sending people the wrong message. A lady just called me asking why I told her 'Hi, this is Suds & Paws.'\"",
+    "Jay sat straight up in bed. His stomach turned to ice.",
+    "He'd built Denise a review-request automation the night before. Somewhere, somehow, he'd copied Tony's setup as a starting point and missed one field. Now some of Tony's callers were getting Denise's dog-grooming message.",
+    "He fixed it in twelve minutes, still in his pajamas, heart pounding. Then he called Tony back.",
+    "\"It's fixed. That was my mistake — I copied a setup and missed a field. I'm going to text every person who got the wrong message and apologize on your behalf. And I'm not charging you this month.\"",
+    "There was a long pause. \"You're not charging me?\"",
+    "\"It was my mistake.\"",
+    "Another pause. \"Fine. Don't do it again.\"",
+    "Jay spent the rest of the day sick to his stomach. That evening, he told Dee everything.",
+    "She didn't laugh this time. \"Good,\" she said.",
+    "\"Good?\"",
+    "\"Good that it happened now, with one client, instead of later with twenty. And good that you owned it. Owning it is why he's still your client.\" She pulled up a stool. \"Now. Why did it happen?\"",
+    "\"Because I was rushing. Because I copied something and didn't check it.\"",
+    "\"So what's the fix? Not for Tony. For you.\"",
+    "Jay thought about it. At the showroom, there was a checklist for every delivery: measure, inspect, wrap, confirm the address. Nobody liked it. Nobody skipped it either, because skipping it was how couches ended up at the wrong house.",
+    "\"A checklist,\" he said. \"For every new automation. Every client's name and number checked twice. A test call from a different phone before it goes live. And a test every Monday to make sure everything's still running.\"",
+    "\"There it is,\" Dee said. \"That Monday test? That's what the monthly fee is for. People don't pay you two hundred a month for the setup. They pay you to make sure it keeps working while they're under a sink.\"",
+    "Jay asked Claude to help him build two things that night: a launch checklist, and a simple Monday morning check — a list of every client's automation with a quick test for each one, so he'd catch problems before clients did.",
+    "It took him fifteen minutes every Monday. In the next three months, it caught two problems before anyone noticed: a service that changed its settings, and a client who'd changed their phone number without telling him.",
+    "Both times, Jay fixed it and texted the client: \"Heads up — caught and fixed an issue with your missed-call texts this morning. All good now.\"",
+    "Both clients wrote back some version of the same thing: \"This is why I pay you.\"",
+    "Tony, meanwhile, stayed. Six weeks later, he referred his brother-in-law, an electrician.",
+    "\"Mistakes don't lose clients,\" Dee said when Jay told her. \"Hiding mistakes loses clients. Repeated mistakes lose clients. You turned a mistake into proof that you pay attention.\""
    ],
-   "lesson": "Build the smallest version that solves the core problem (an MVP — minimum viable product). If people use it, add more. If not, you lost a weekend, not a year.",
-   "goal": "Take one idea from your Itches list and write its 'one-trailer version' in one sentence: the smallest thing that would still help.",
-   "minutes": 4
+   "lesson": "Things will break. Own mistakes fast, fix them, and make it right. Then build systems so it doesn't repeat: a launch checklist (double-check names/numbers, test from another phone) and a weekly check of every client's setup. Monthly fees pay for reliability, not just setup.",
+   "goal": "In the notes under this goal, write a 5-step launch checklist for anything you build for a client, and the 1 thing you'd check every Monday.",
+   "minutes": 3
   },
   {
    "n": 8,
-   "title": "Showing People",
-   "skill": "Feedback",
+   "title": "The Referral Engine",
+   "skill": "Getting clients without knocking",
    "story": [
-    "Jay's follow-up extension worked — for him. But he was terrified to show anyone.",
-    "\"What if they think it's dumb?\" he asked.",
-    "\"Then you'll find out in five minutes instead of five months,\" Dee said. \"Free lesson.\"",
-    "He showed it to two coworkers at the showroom. The first one, Marcus, installed it on the spot. The second, Priya, frowned.",
-    "\"I don't sit at a computer,\" she said. \"I'm on my phone all day.\"",
-    "Jay's first instinct was to explain why she was wrong. Instead, he remembered Dee's rule: when someone tells you how they actually live, write it down. Don't argue with reality.",
-    "He asked her three questions he'd prepared:",
-    "\"What do you use now to remember follow-ups?\" — \"Sticky notes. And I forget half of them.\"\n\"What would make this worth using?\" — \"If it texted me.\"\n\"Would you pay for that?\" — \"If it got me one more sale a month? Obviously.\"",
-    "That last answer stuck with him. Not \"it's cool.\" Not \"nice job.\" A reason to pay, in her own words.",
-    "Marcus, meanwhile, used it for a week and came back with a complaint: \"I want to see all my follow-ups for the week on one screen.\" Another note.",
-    "Jay realized his job had changed. He wasn't just building anymore. He was collecting what people actually do and what they'd pay for. The building was the easy part now — his apprentices could do that. The listening was his part.",
-    "\"Compliments are cheap,\" Dee said when he told her. \"Complaints and purchases are the real data.\""
+    "By month three, Jay had a problem he hadn't expected: he was running out of doors.",
+    "He'd visited every business on Fifth Street. He'd visited most of Fourth and Sixth. He was getting one yes out of every eight or nine visits, and each visit took time he didn't have after full days at the showroom.",
+    "\"I can't knock on doors forever,\" he told Dee.",
+    "\"You don't have to. You have nine clients. How many have you asked for a referral?\"",
+    "Jay thought. \"None. I didn't want to be pushy.\"",
+    "\"It's not pushy if you did a good job. Happy people like helping. You just have to make it easy.\" She wrote on her whiteboard: WHO, WHEN, WHAT THEY GET.",
+    "\"Who do you ask? Your happiest clients. When? Right after a win — when they tell you the site's getting compliments, or the missed-call texts booked them a job. What do they get? Something that rewards them for helping.\"",
+    "Jay worked it out. For every referral that became a client, the person who referred them got one month of their care plan free. It cost him $75 or $200 once, and it could bring in a client paying for years.",
+    "He asked Claude to help him write a message that didn't sound like a sales pitch. After a few tries, he had something he liked:",
+    "\"Hey Tony — really glad the missed-call texts have been catching jobs for you. Quick favor: do you know any other contractors who lose calls while they're working? If you send them my way and they sign up, your next month is on me. No pressure at all.\"",
+    "He sent versions of it to his four happiest clients.",
+    "Tony sent two electricians and an HVAC guy. Denise sent a pet sitter. Marco sent his cousin, who owned a tattoo shop.",
+    "Three of them signed up.",
+    "Then Jay noticed something. Tony's people were the best clients by far. They had real money problems — missed calls, slow follow-ups, forgotten quotes — that an automation could solve. They paid more, complained less, and talked to each other constantly.",
+    "\"That's your niche,\" Dee said when he showed her. \"Stop being 'a guy who makes websites.' Be 'the guy who makes sure contractors never lose a job to a missed call.' Specific people refer specific people.\"",
+    "Jay changed his business card. Fifth Street Web — Websites & Automations for Contractors. He changed the headline on his own site. He made one new demo: a site for an imaginary roofing company, built specifically to show how a contractor's site should work — big call button, instant quote request form, missed-call text-back already built in.",
+    "Within a month, two roofers found him through his site. He'd never even met them.",
+    "That night, he updated his notes:",
+    "Website clients: 10 → $750/month.\nAutomation clients: 4 → $800/month.\nTotal repeating: $1,550/month.\nGap remaining: $1,350.",
+    "He'd crossed the halfway line. He hadn't knocked on a door in three weeks."
    ],
-   "lesson": "Show your first version to real people early. Ask: What do you use now? What would make this worth using? Would you pay for it? Compliments are cheap — complaints and payments are real feedback.",
-   "goal": "Show something you made (or describe your idea) to 1 real person. Ask the three questions: What do you use now? What would make it worth using? Would you pay for it? Write down their exact words.",
-   "minutes": 4
+   "lesson": "Ask happy clients for referrals right after a win, and make it easy with a short message and a reward (e.g., a free month for each referral that signs up). Then niche down: 'websites & automations for contractors' gets more referrals than 'I make websites.'",
+   "goal": "In the notes under this goal, write your referral message (3 sentences max) and the reward you'd offer. Also write which type of business you'd most like to specialize in and why.",
+   "minutes": 3
   },
   {
    "n": 9,
-   "title": "What Is It Worth?",
-   "skill": "Pricing",
+   "title": "Build Once, Sell Many",
+   "skill": "Engine three: your own app",
    "story": [
-    "Priya's words echoed in Jay's head: if it got me one more sale a month, obviously.",
-    "\"How do I decide what to charge?\" he asked Dee.",
-    "\"How do you price furniture?\"",
-    "\"The store sets it.\"",
-    "\"Okay. How would you price my trailer rentals?\"",
-    "Jay thought. \"What other people charge, I guess?\"",
-    "Dee shook her head. \"That's where most people start, and it's where most people stay broke. Start with what it's worth to them. My customer rents a trailer to move a couch instead of paying movers $400. I charge $60. That's a great deal for him and great money for me. Price sits between what it costs you and what it saves them.\"",
-    "Jay ran the numbers for Priya. One extra sale a month meant, for her, around $150 in commission. If his tool cost $5 a month, that was a ridiculous deal for her. Even $15 was.",
-    "\"So I should charge $15?\"",
-    "\"Maybe. But here's the trick: give people a free version that's genuinely useful, and a paid version for people who want more. Free gets people in the door. Paid is for the ones who're getting real value.\"",
-    "Jay sketched it out. Free: up to 10 follow-ups, desktop reminders. Pro: unlimited follow-ups, the weekly view Marcus wanted, phone text reminders Priya wanted.",
-    "He noticed something. The Pro features weren't random. They were exactly what real people had asked for. Nobody had to be convinced to want them.",
-    "\"That's the whole game,\" Dee said. \"Free solves the problem. Paid solves it better, for people who care most.\""
+    "In month four, Jay noticed he'd built the same thing five times.",
+    "Every contractor wanted a quote calculator on their site: pick the job type, enter a few numbers — square feet, number of rooms, materials — and get a rough price range, then a button to request an exact quote. Roofers wanted it. Painters wanted it. A fence guy wanted it. Each time, Jay asked Claude to build a new one from scratch and spent an evening customizing it.",
+    "\"You keep building the same trailer,\" Dee said, after he complained about it. \"At some point, you stop building trailers one at a time and start renting them out.\"",
+    "\"What do you mean?\"",
+    "\"I mean: what if you built one quote calculator that any contractor could sign up for, customize themselves, and pay you a monthly fee for? Not a project. A product.\"",
+    "Jay thought about it all weekend. The idea scared him a little. Client work was predictable: build what they ask for, get paid. A product meant strangers, support emails, payment systems, and the very real possibility nobody would pay.",
+    "But the math was hard to ignore. A website client paid $75 a month and took his time every month. A product subscriber might pay $19 a month and take almost none of his time once it worked.",
+    "He started small, the way Dee always told him to. He described the product to Claude carefully:",
+    "\"I want to build a simple web app for small contractors. They sign up, enter their business name and logo, choose a trade (roofing, painting, fencing, etc.), and set price ranges for common jobs. The app gives them a quote calculator they can embed on their website or share as a link. When a homeowner uses it, the contractor gets an email with the details. Start with the simplest version that works. Tell me which pieces I need, which services handle login and payments, and what it will cost per month at 10 users and at 100 users.\"",
+    "It took him three weekends to get something that worked. It had bugs. The design was plain. One feature he'd been excited about turned out to be confusing, so he cut it.",
+    "He called it QuoteBox.",
+    "He didn't launch it to the world. He offered it to his own contractor clients first, free for a month, and asked them to break it. They did. Tony found that it showed prices with too many decimal places. The fence guy wanted to add a \"rush job\" fee. The painter wanted it in Spanish too.",
+    "Jay fixed each one. Then, in month five, he started charging: $19 a month, or free for his existing care-plan clients as a bonus — which also made those clients much less likely to leave.",
+    "He posted about it in two online contractor forums — honestly, saying he'd built it and wanted feedback. A handful of strangers signed up. Then a few more.",
+    "By the end of month five, QuoteBox had eleven paying users. $209 a month.",
+    "\"That's less than one automation client,\" Jay said, a little deflated.",
+    "\"It's eleven people who found you without a handshake,\" Dee said. \"And next month, you won't have to rebuild it. That's the difference. Client money is a salary. Product money is a tree. Trees are slow. Then they're not.\""
    ],
-   "lesson": "Price on value, not just on what others charge: what does it save or earn the customer? A free tier gets people in; a paid tier should contain the exact upgrades real users asked for.",
-   "goal": "For your idea (or ScrollCheck), write a Free vs. Pro split: 3 things free, 3 things paid — and next to each paid feature, who asked for it or why it's worth paying for.",
-   "minutes": 4
+   "lesson": "When you've built the same thing 3+ times, turn it into a product: one app many customers configure themselves and pay a small monthly fee for. Start with your existing clients as testers, fix what they find, then charge. Product money grows slowly but doesn't need your hours.",
+   "goal": "In the notes under this goal, list anything you've built or done more than twice (for work, friends, or yourself). Pick one and write how it could become a $10–30/month app for a specific type of person.",
+   "minutes": 3
   },
   {
    "n": 10,
-   "title": "The First Dollar",
-   "skill": "Taxes & records",
+   "title": "The February Test",
+   "skill": "Measuring progress",
    "story": [
-    "Jay connected a payment system to his extension on a Thursday. On Saturday at 9:14 AM, his phone buzzed.",
-    "Payment received: $4.99.",
-    "It was from someone he'd never met, in Ohio. Priya had posted about it in a sales group, and a stranger had paid him. Jay screenshotted it. Then he screenshotted the screenshot, just to be sure.",
-    "He drove straight to Dee's house. She was proud, but practical.",
-    "\"Congrats. Now, where's the tax money going?\"",
-    "\"It's five dollars, Dee.\"",
-    "\"It's five dollars today. Get the habit right while it's small, and you'll never get the IRS letter that ruins people.\" She pulled out her phone and showed him a savings account called TAXES — DO NOT TOUCH, DEE. \"Every dollar my trailers make, a chunk goes straight in here. Nobody withholds taxes from side income. That's your job now.\"",
-    "She explained: side income counts as income even if no form shows up in the mail. If it's a real ongoing business, there's usually self-employment tax on the profit, too — on top of regular income tax. Lots of people set aside 25 to 30 percent of profit as a rough habit and pay estimated taxes during the year. A tax pro could tell him exactly what applied to him.",
-    "\"And keep records,\" Dee added. \"Every receipt. Software, your AI subscriptions, the developer fee. Those are business expenses — they lower what you owe.\"",
-    "Jay opened his bank app. He made a third bucket: TAXES. He moved $1.50 into it.",
-    "Then he made a spreadsheet: date, what came in, what went out, what for.",
-    "It felt less exciting than the $4.99. It also felt like what separates a hobby from a business."
+    "February came, and the showroom died.",
+    "It always did. Holidays were over, tax refunds hadn't arrived, and nobody was buying $4,000 sofas. Jay's commission for the month: $1,870. Even worse than his \"worst month\" number.",
+    "A year ago, this month would have wrecked him. He'd have stopped sleeping, put groceries on a credit card, and stared at his ceiling doing math that never worked.",
+    "Instead, he sat down at Dee's kitchen table with a spreadsheet.",
+    "Website care plans: 11 clients, $825.\nAutomation clients: 5 clients, $1,000.\nQuoteBox: 14 subscribers, $266.\nTotal repeating: $2,091.",
+    "Plus the showroom: $1,870.",
+    "Total for February: $3,961.",
+    "\"Not five thousand,\" Jay said.",
+    "\"No,\" Dee agreed. \"What was February last year?\"",
+    "He checked. \"$2,240.\"",
+    "\"So in your worst month, you made seventy-seven percent more than last year's worst month. And you didn't touch your cushion?\"",
+    "\"Didn't touch it. It's still fifteen hundred. Actually, I've only spent about six hundred of the building money, too.\"",
+    "Dee leaned back. \"Jay, do you understand what that means? You're not hoping anymore. You're measuring. Hope doesn't scale. Measurement does.\"",
+    "She showed him a habit she'd used for years with her trailers. Every first of the month, she wrote one line in a notebook: total repeating income, number of customers, and the gap to her goal. That was it. One line. But looking at twelve lines in a row told her more than any amount of worrying.",
+    "Jay started doing the same thing. He added one more column: how many hours per week he'd spent on the side business. February: about twelve.",
+    "\"Why hours?\" Dee asked.",
+    "\"Because if I'm making $2,000 a month in twelve hours a week, that's about $40 an hour. And some of it's growing without me. If I'm making $2,000 a month in forty hours a week, that's a second job, not a business.\"",
+    "Dee nodded slowly. \"That's a very good column.\"",
+    "He also looked at which engine was doing what. Websites were steady but slow-growing — each new client took real time to land and build. Automations paid the most per client but needed the most care. QuoteBox was tiny but had grown every single month without him knocking on a door.",
+    "\"So what's the move?\" Jay asked.",
+    "\"What do you think it is?\"",
+    "He thought. \"Keep the websites as the front door. Push automations, because one automation client equals almost three website clients. And keep feeding QuoteBox, because it's the only thing that grows while I sleep.\"",
+    "\"Sounds like a plan written by someone who measures things,\" Dee said.",
+    "That night, Jay wrote one line in his notes: \"Feb — repeating $2,091 · gap to $2,900: $809 · hours/week: 12.\"",
+    "Eight hundred and nine dollars. A few more bricks.",
+    "He slept fine."
    ],
-   "lesson": "Side income is taxable even without a tax form. Set aside a share of profit (many use 25–30% as a habit), keep every receipt, and talk to a tax pro once. Records turn a hobby into a business. (General info, not tax advice.)",
-   "goal": "Create a simple money log (notes app or sheet) with columns: Date · In · Out · What for. If you have any side income, start a separate 'Taxes' savings bucket.",
-   "minutes": 4
+   "lesson": "Measure every month in one line: total repeating income, number of customers, gap to goal, hours per week. Compare worst month vs. last year's worst month. Use the numbers to decide which engine to push (highest $ per hour, and what grows without you).",
+   "goal": "In the notes under this goal, write today's one-line scoreboard: repeating income right now (even $0), number of paying customers, gap to your goal, and hours/week you can realistically commit.",
+   "minutes": 3
   },
   {
    "n": 11,
-   "title": "Selling to Shops",
-   "skill": "Client work",
+   "title": "Raising the Price",
+   "skill": "Pricing up",
    "story": [
-    "The extension made $83 its first month. Jay loved it, but it wasn't paying rent yet.",
-    "\"Products are slow at first,\" Dee said. \"They grow while you sleep, but they start slow. Want faster money? Sell your skill to people who already have money and problems.\"",
-    "\"Like who?\"",
-    "\"Like the barbershop on Fifth with the website that says 'Coming Soon' since 2019.\"",
-    "Jay laughed. Then he stopped laughing, because she was right. His own itch list had said it: small shops' booking pages looked ancient.",
-    "That week, he picked three local businesses with bad websites: the barbershop, a taco truck, and a dog groomer. For each one, he asked Claude to build a clean, one-page site — their real name, their real menu or services, a booking button — using details from their public social media.",
-    "Then he walked into the barbershop with the demo on his phone.",
-    "\"I made this for you,\" he said. \"It's free to look at. If you want it live with your own domain, it's $400, and $40 a month if you want me to keep it updated.\"",
-    "The owner scrolled through it for a long time. \"That's my shop,\" he finally said. \"That looks like a real business.\"",
-    "He said yes. The taco truck said maybe. The groomer said no.",
-    "Jay was ecstatic. Dee wasn't surprised. \"You didn't sell a website,\" she said. \"You sold him seeing his business the way he wishes it looked. People buy the picture, not the code.\""
+    "By spring, Jay was turning down work. He had more interest than time, especially from contractors who'd heard about him from other contractors.",
+    "\"That's a pricing problem,\" Dee said.",
+    "\"It's a time problem.\"",
+    "\"Same thing. When you have more people wanting something than you can supply, the price is too low. Every trailer rental place in town figured that out about summer weekends.\"",
+    "Jay was nervous. His whole business had started with being the affordable option. \"What if they leave?\"",
+    "\"Your current clients? Don't touch their prices. Keep your promise to the people who believed in you first. New clients? New prices. And don't just raise numbers. Give people choices.\"",
+    "She drew three columns on her whiteboard: GOOD, BETTER, BEST.",
+    "Jay built them out with Claude's help, using what he'd learned clients actually valued:",
+    "Good — \"Website\": a modern one-page site, hosting, small updates. $600 setup, $99/month.",
+    "Better — \"Website + Never Miss a Call\": everything in Good, plus missed-call text-back and a monthly report of how many calls it caught. $900 setup, $249/month.",
+    "Best — \"Full Front Office\": everything in Better, plus QuoteBox, automatic review requests after jobs, and lead follow-up texts for people who requested quotes but didn't book. $1,500 setup, $399/month.",
+    "He looked at the columns. They felt like a lot of money. He said so.",
+    "\"Who's this for?\" Dee asked, pointing at Best.",
+    "\"A roofer doing a million a year who loses two jobs a month to slow follow-ups.\"",
+    "\"And two jobs for a roofer is worth?\"",
+    "\"Fifteen, twenty thousand dollars.\"",
+    "\"So four hundred a month is…\"",
+    "\"Nothing,\" Jay admitted. \"It's nothing to him.\"",
+    "\"Price on what it's worth to them, not what it costs you. Most new people undercharge because they price their hours instead of the problem.\"",
+    "The first contractor he offered the three tiers to, a painter, picked Better. The second, a roofer named Gloria, picked Best without hesitating, and asked if he could add one more thing — a text when a homeowner opened her quote. He said yes and added $50 to her monthly fee.",
+    "Something else happened, too. Because the tiers bundled things together, clients stuck around longer. It was a hassle to leave something that ran your website, your calls, your reviews, and your quotes all at once.",
+    "Jay also did something he'd been avoiding: he dropped a client. A guy who texted him at 11 PM every few days with \"quick changes,\" argued about every invoice, and paid late twice. Jay gave him thirty days' notice, handed over all his files and domain cleanly, and wished him well.",
+    "\"How do you feel?\" Dee asked.",
+    "\"Like I got three hours a week back,\" Jay said. \"And like I'm a little scared.\"",
+    "\"Both are normal. Bad clients cost more than they pay. The money comes back. The hours don't.\"",
+    "That month's scoreboard line: \"Apr — repeating $2,687 · gap $213 · hours/week 13.\"",
+    "Two hundred and thirteen dollars. Two more bricks."
    ],
-   "lesson": "Client work pays faster than products. Pick a niche, build a demo using their real business details, and show it in person. People buy the result they can see — not the technology. Add a monthly fee for updates to create recurring income.",
-   "goal": "Find 3 local businesses with an outdated or missing website (Google Maps is great for this). Write down their names and what one thing a better page would fix for them.",
-   "minutes": 4
+   "lesson": "When demand exceeds your time, raise prices for new clients (keep early clients' prices). Offer Good/Better/Best tiers that bundle what clients value. Price on the value of the problem solved, not your hours. Dropping a draining client often frees more than it costs.",
+   "goal": "In the notes under this goal, write a Good / Better / Best version of your offer with a price for each — and one sentence on who each tier is for.",
+   "minutes": 3
   },
   {
    "n": 12,
-   "title": "Systems, Not Hustle",
-   "skill": "Time & habits",
+   "title": "Twelve Hours a Week",
+   "skill": "Systems over hustle",
    "story": [
-    "Two months in, Jay was exhausted. Full days at the showroom. Evenings building. Weekends meeting shop owners. He'd made $1,100 on the side — and he'd also eaten cereal for dinner eleven nights in a row.",
-    "\"I can't keep this up,\" he admitted.",
-    "Dee nodded like she'd been waiting for this. \"Nobody can. Hustle is a sprint. You need a system — something that keeps working when you're tired.\"",
-    "She showed him her week, written on a whiteboard in the garage. Monday night: maintenance on trailers. Wednesday night: answer messages and bookings. Saturday morning: handoffs. Everything else: life.",
-    "\"I used to do all of it whenever it popped up. That's how you burn out. Now each kind of work has a home.\"",
-    "Jay built his own. Tuesday and Thursday nights, 8 to 10: build and fix. Saturday 10 to 1: client meetings. Sunday evening: one hour of money review — the floor, the cushion, the tax bucket, the log. And a rule: no screens after 11.",
-    "He also asked his AI apprentices to take over the repetitive stuff. A template for client proposals. An automatic thank-you email when someone paid. A checklist for launching a new site, so he didn't have to remember every step.",
-    "In two weeks, his side income didn't change much. But he slept seven hours a night again. He stopped forgetting things.",
-    "\"Here's what people miss,\" Dee said. \"The goal of building assets isn't to work more. It's to build things that work so you don't have to. Every system you make is a small asset.\""
+    "Gloria the roofer sent Jay a message at 9:30 PM on a Thursday: \"Can we add a gallery of finished roofs this week?\"",
+    "Jay was already at his laptop. He was always at his laptop. He'd been building something for someone every night for two weeks straight. He hadn't seen a movie in a month. His showroom manager had noticed he looked tired.",
+    "\"You're about to burn out,\" Dee said when he showed up to borrow her ladder and nearly fell asleep standing up.",
+    "\"I'm fine.\"",
+    "\"You're not fine. You're doing what everybody does right before they quit. Too many yes's, no system.\" She pointed at her garage wall, where a calendar hung with the same blocks every week. \"My trailers make money because they're not my whole life. Monday night: maintenance. Wednesday night: messages and bookings. Saturday morning: handoffs. Everything else is mine.\"",
+    "Jay built his own week:",
+    "Tuesday, 8–10 PM: client changes and new builds.\nThursday, 8–10 PM: QuoteBox work.\nSaturday, 9 AM–1 PM: client meetings and launches.\nSunday, 7–8 PM: money hour — scoreboard, invoices, tax bucket, next week's plan.\nMonday, 7:30–7:45 AM: the automation check.",
+    "That was about twelve hours. Everything else — client texts included — would wait for the right block unless it was an emergency. He told his clients: \"Change requests get done within 3 business days. If something is broken, text 'URGENT' and I'll handle it the same day.\"",
+    "Almost nobody texted URGENT. Most things, it turned out, could wait three days.",
+    "Then he went after the repeated work. He noticed he did the same five things for every new client, so he asked Claude to help him turn each into a reusable piece:",
+    "An intake form that collected business name, services, prices, hours, photos, and logo in one go — instead of fifteen back-and-forth texts.\nA launch checklist.\nA \"welcome\" email that explained the care plan, how to request changes, and what URGENT meant.\nA monthly report template that showed each client what their automations did that month — calls caught, reviews requested, quotes sent.\nA short FAQ page for QuoteBox users, so he stopped answering the same three questions by email.",
+    "The monthly report was the secret weapon. Every first of the month, every automation client got a short note: \"This month your missed-call texts caught 11 calls. Your review requests got 6 new reviews.\" It took Jay ten minutes to send them all. Clients loved it. It reminded them, every month, exactly why they were paying.",
+    "Within three weeks, his twelve hours did more than his old twenty. He started sleeping again. He went to a movie with his sister. He read actual books before bed instead of scrolling.",
+    "\"Here's what most people never get,\" Dee said. \"The point of building assets isn't to work all the time. It's to build things that work so you don't have to. Your checklists are assets. Your templates are assets. That monthly report? That's an asset that keeps clients from leaving.\""
    ],
-   "lesson": "Burnout kills side projects. Give each kind of work a fixed time slot, automate repeated tasks with templates and AI, and protect sleep. Systems are assets — they keep working when you're tired.",
-   "goal": "Write your week: pick 2 evenings (1–2 hours each) for building/learning and 1 short weekly money check-in. Put them in your calendar.",
-   "minutes": 4
+   "lesson": "Protect your energy with fixed weekly blocks (e.g., ~12 hours), set response times ('3 business days, URGENT same day'), and turn repeated work into templates: intake form, launch checklist, welcome email, monthly results report, FAQ. Systems are assets.",
+   "goal": "In the notes under this goal, write your weekly schedule: 2–3 time blocks for building, 1 for meetings, and a 1-hour weekly money check. Add them to your calendar.",
+   "minutes": 3
   },
   {
    "n": 13,
-   "title": "Slow Is Smooth",
-   "skill": "Investing mindset",
+   "title": "The Number Moves",
+   "skill": "Hitting the floor",
    "story": [
-    "In month four, Jay got a text from an old friend: \"Bro, this coin is going 10x. Get in now.\" A month later, the same friend asked to borrow rent money.",
-    "Jay told Dee about it. She was splitting firewood.",
-    "\"Fast money is loud,\" she said, setting a log on the block. \"Slow money is quiet. That's why nobody brags about it.\"",
-    "\"But how does slow money ever get big?\"",
-    "\"Compounding. You've heard the word. Most people don't feel it.\" She swung; the log split clean. \"My first trailer made $1,800 its first year. I didn't spend it. I bought a second trailer. Next year, two trailers. Then I bought a car hauler. Each asset pays for the next one. It's slow for a long time — and then it isn't.\"",
-    "She leaned on the axe. \"Same with your little businesses. Each client becomes a referral. Each product teaches you to build the next one faster. Each dollar in the cushion means you can say no to bad deals. It compounds.\"",
-    "Jay asked about investing — index funds, crypto, all of it.",
-    "\"I'm an electrician, not a financial advisor,\" Dee said. \"But I'll tell you what I've watched. The people who did best weren't the ones who guessed right once. They were the ones who kept a cushion, avoided debt that charged them 25 percent, spent less than they made, and kept putting money into things they understood for a long, long time. Boring wins. Learn before you leap — and never put in money you'll need for rent.\""
+    "July. Seven months since the porch.",
+    "The showroom had another slow month — $2,050. Summer always dipped when people were on vacation instead of shopping for dining tables.",
+    "Jay sat at Dee's kitchen table on the first of August with his scoreboard. He'd been doing it so long now that he barely needed to think.",
+    "Website and care plans: 13 clients, a mix of old prices and new tiers.\nAutomation clients: 7, including two on the Best tier.\nQuoteBox: 31 subscribers.",
+    "He added it up twice to be sure.",
+    "Total repeating: $3,140.",
+    "Plus the showroom's worst month: $2,050.",
+    "Total: $5,190.",
+    "Jay looked at the number for a long time. Then he turned the laptop around so Dee could see it.",
+    "Dee read it. She didn't cheer. She just nodded slowly, the way she did when a trailer's brake lights finally worked on the first try.",
+    "\"How do you feel?\"",
+    "\"Weird,\" Jay said. \"I thought it would feel like winning the lottery. It feels more like… finishing a long drive. Tired. Proud. A little like I want a nap.\"",
+    "\"That's how real progress feels,\" Dee said. \"Lottery money feels like fireworks and then it's gone. Built money feels like a floor under your feet. You stop noticing it, because it doesn't move.\"",
+    "They went through the rest of the numbers together.",
+    "His cushion was still $1,500 — untouched the entire time. His building money: he'd spent about $900 of the original $1,500 over seven months, mostly on monthly tools, a few paid services clients needed, and a small online ad test that taught him ads weren't worth it for his niche yet. His tax bucket had grown steadily. He'd visited a tax professional in the spring, who'd helped him set up quarterly payments and pointed out deductions he'd missed.",
+    "\"So what changes now?\" Dee asked.",
+    "Jay had been thinking about it. \"Three things. First, I'm not going to spend the extra. When the showroom has a good month, the side money goes to the cushion until it's six months of my bills, not three weeks. Then into things that build more.\"",
+    "\"Second?\"",
+    "\"I want to stop trading hours for the website work eventually. QuoteBox grows without me. I want more things like that.\"",
+    "\"And third?\"",
+    "He hesitated. \"I'm starting to think about whether I even need the showroom.\"",
+    "Dee raised her eyebrows. \"Careful.\"",
+    "\"I know. Not yet. Maybe not ever. But a year ago, I needed it to survive. Now it's a choice. That's different.\"",
+    "\"It's very different,\" Dee said. \"Here's my advice, for whatever an electrician's advice is worth. Don't make big jumps from a good month. Make them from a good year. Twelve lines on your scoreboard, not one. Keep the job while it helps you, and keep building the floor.\"",
+    "Jay wrote the line: \"Jul — repeating $3,140 · worst month total $5,190 · GOAL HIT · hours/week 12.\"",
+    "Then he did something he hadn't planned. He went home, opened his notes, and changed the goal at the top.",
+    "It had said: $5,000 in my worst month.",
+    "Now it said: $7,000 in my worst month. And six months of cushion."
    ],
-   "lesson": "Wealth usually compounds slowly: reinvest what your assets earn into the next asset. Fast 'get rich' tips are loud; steady habits are quiet. Understand what you put money into, keep your cushion, and never invest rent money. (Not financial advice.)",
-   "goal": "Write down one 'compounding loop' you could start: what would you reinvest your next $100 of side income into, and how would that thing earn more?",
-   "minutes": 4
+   "lesson": "Hitting the goal usually feels quiet, not explosive. When you get there: keep the cushion, send good-month extras to savings first, keep shifting from hours-based work to products, and make big life changes based on a good year — not one good month. Then raise the floor. (Not financial advice.)",
+   "goal": "In the notes under this goal, write your 90-day target: the repeating income you want 90 days from now, and the 3 weekly actions that would get you there.",
+   "minutes": 3
   },
   {
    "n": 14,
-   "title": "The Year Ahead",
-   "skill": "Goals",
+   "title": "What Comes Next",
+   "skill": "Season finale",
    "story": [
-    "Six months after that night on the porch, Jay sat on Dee's steps again. Same porch light. Different man.",
-    "His floor was covered three months over. His tax bucket was full and boring. The extension had 340 users, 41 of them paying. He had six website clients on monthly plans. His side income averaged about $1,200 a month — not life-changing yet, but steady, and growing.",
-    "Most importantly, slow months at the showroom didn't make his stomach drop anymore.",
-    "\"So what now?\" he asked. \"I feel like I should have a big plan.\"",
-    "Dee laughed. \"Big plans are fine. But here's how I'd do it. Pick one number for a year from now. Then work backward until you get to something you can do tomorrow.\"",
-    "Jay thought. \"$3,000 a month on the side, in a year.\"",
-    "\"Backward.\"",
-    "\"That's about 100 paying users at $5 plus 15 website clients at $40… plus maybe one bigger project.\"",
-    "\"Backward.\"",
-    "\"That means 8 new paying users a month… and one new client a month.\"",
-    "\"Backward.\"",
-    "\"That means showing my tools to 2 new people a week. And walking into 1 new business every week.\"",
-    "Dee nodded. \"There it is. A year-long dream is just a bunch of Tuesdays in a row.\"",
-    "Jay wrote it down on a card and stuck it on his fridge: 2 people + 1 shop a week.",
-    "Inside, his phone buzzed — a notification he'd set months ago. \"It's 11 PM. Time to close the feed.\" He smiled and put the phone face-down.",
-    "Tomorrow, there was work to do. Good work. His work.",
-    "— End of Season 1 —"
+    "Jay's first year ended the way it began: on Dee's porch, late at night, with the porch light on.",
+    "But this time he wasn't anxious. He was planning.",
+    "\"Gloria wants me to build the same setup for her sister's roofing company in another state,\" he said. \"And Tony thinks every plumber in his trade group would pay for QuoteBox if it handled emergency calls differently. And I've got four people waiting for websites.\"",
+    "\"That's a lot of yes's,\" Dee said. \"What's the problem?\"",
+    "\"I only have twelve hours a week. And I'm not giving up my Saturdays with my sister again.\"",
+    "Dee smiled. \"Welcome to the next problem. It's a good one. It's the problem of having more demand than you. Most people never get here.\"",
+    "\"So what do I do?\"",
+    "\"Same thing I did when I had more rental requests than trailers. You either raise prices, say no, or add capacity.\" She held up three fingers. \"You already raised prices. Saying no is fine, but it leaves money on the table. Adding capacity is the interesting one.\"",
+    "Jay had been thinking about it. There was a college student, Ana, who'd helped her uncle's bakery with their social media and was good at design. She'd asked Jay twice if he needed help.",
+    "\"What if I hired someone to build the websites from my template, and I just did the sales and the automations?\"",
+    "\"What if?\" Dee asked. \"Do the math.\"",
+    "He did, out loud. If Ana built sites for a flat fee per site, and he kept the setup difference plus the monthly care fee, each new website would cost him one sales conversation and a quick review instead of five hours. His twelve hours could go into automations and QuoteBox — the work that paid the most and grew the most.",
+    "\"That's a different business,\" Jay said slowly. \"That's not me doing everything. That's me building a little machine.\"",
+    "\"That's what businesses are,\" Dee said. \"Machines that people run. Your first year, you were the machine. This year, you build one.\"",
+    "Jay looked out at the street. A year ago he'd been on this same step, scrolling past strangers' kitchens at midnight, wondering how to survive February.",
+    "Now February was just a month.",
+    "\"Dee,\" he said, \"why'd you help me? You didn't have to.\"",
+    "She was quiet for a moment. \"Somebody did it for me. Thirty years ago, an old guy at the electrical supply house saw me sleeping in my truck between jobs. Showed me how to bid properly. Showed me how to save. Never asked for anything back except one thing.\"",
+    "\"What?\"",
+    "\"That I'd do it for somebody else someday.\" She stood up and clicked on her flashlight. \"So. Who are you going to do it for?\"",
+    "Jay thought of Ana. Of his sister. Of a kid at the showroom who'd asked him last week how he always seemed so calm about slow months.",
+    "\"I've got a couple of ideas,\" he said.",
+    "\"Good. Goodnight, Jay.\"",
+    "He turned off the porch light, put his phone face-down on the nightstand, and fell asleep before eleven.",
+    "— End of Season 1. Season 2: \"The Machine\" — hiring help, building a second app, and what happens when a big competitor notices QuoteBox. —"
    ],
-   "lesson": "Pick one number for a year from now, then work backward to weekly actions you control (e.g., '2 new people + 1 new shop per week'). Big goals are built from small, repeatable weeks.",
-   "goal": "Write a 1-year goal, then break it backward into one weekly action you control. Put that weekly action on your fridge or lock screen.",
-   "minutes": 4
+   "lesson": "When demand exceeds your time: raise prices, say no, or add capacity. Adding help (e.g., someone who builds from your templates) lets you spend your hours on the highest-value work — sales, automations, products. Your first year, you are the machine; next, you build one.",
+   "goal": "In the notes under this goal, write the one task you'd hand off first if you had help, and your new worst-month goal for next year.",
+   "minutes": 3
   }
  ],
  "books": [
@@ -1475,8 +1744,16 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(K + k)) ?? d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let data = get("data", null) || window.__NIGHT_DATA;
-  let viewing = null; // chapter number when re-reading an older one
+  let data = get("data", null); if (!data || (window.__NIGHT_DATA.version || 1) > (data.version || 1)) data = window.__NIGHT_DATA;
+  let viewing = null;
+  function migrate(d) {
+    if (!d) return;
+    if (get("ver", 0) !== (d.version || 1)) {
+      set("ver", d.version || 1); set("read", []); set("goalsDone", {});
+      set("goals", get("goals", []).filter((g) => !g.ch || g.done)); // keep your own goals + finished ones
+    }
+  }
+  migrate(data); // chapter number when re-reading an older one
 
   // A "night" runs 6 PM → 6 PM. Chapter 1 is available right away; one more unlocks each 6 PM.
   const UNLOCK_H = 18;
@@ -1512,7 +1789,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
       <div class="ntitle">${esc(c.title)}</div>
       <div class="nstory">${c.story.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       <div class="nlesson"><b>What Jay learned</b>${esc(c.lesson)}</div>
-      <label class="ngoal"><input type="checkbox" data-g="${c.n}" ${goalsDone[c.n] ? "checked" : ""}><span><b>Your goal for tomorrow</b>${esc(c.goal)}</span></label>
+      <div class="ngoalwrap"><label class="ngoal"><input type="checkbox" data-g="${c.n}" ${goalsDone[c.n] ? "checked" : ""}><span><b>Your goal for tomorrow</b>${esc(c.goal)}</span></label>
+      <textarea class="nnote" data-note="ch${c.n}" placeholder="Your notes for this goal…">${esc(get("notes", {})["ch" + c.n] || "")}</textarea></div>
       <button class="nbtn ${isRead ? "done" : ""}" id="nRead">${isRead ? "✓ Read" : "I read tonight's chapter"}</button>
       <div class="nnext">${finished ? "That's the end of Season 1. New chapters will appear here as they're added." : u < data.chapters.length ? `Chapter ${u + 1} unlocks ${nextUnlockText()}.` : ""}</div>`;
     $n("nRead").onclick = () => {
@@ -1528,7 +1806,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     const open = goals.filter((g) => !g.done), done = goals.filter((g) => g.done);
     $n("nGoals").innerHTML = (open.length ? open : []).concat(done.slice(-5).reverse()).map((g) => `
       <div class="gl ${g.done ? "done" : ""}"><input type="checkbox" data-id="${g.id}" ${g.done ? "checked" : ""}>
-      <span>${esc(g.text)}<small>${g.ch ? `From chapter ${g.ch}` : "Your goal"} · added ${g.added}${g.done ? ` · done ${g.done}` : ""}</small></span>
+      <span>${esc(g.text)}<small>${g.ch ? `From chapter ${g.ch}` : "Your goal"} · added ${g.added}${g.done ? ` · done ${g.done}` : ""}</small>
+      ${(() => { const nk = g.ch ? "ch" + g.ch : g.id, nv = get("notes", {})[nk] || ""; return g.done && !nv ? "" : `<textarea class="nnote" data-note="${nk}" placeholder="Notes…">${esc(nv)}</textarea>`; })()}</span>
       ${g.ch ? "" : `<button class="x" data-del="${g.id}" aria-label="Delete">×</button>`}</div>`).join("") ||
       `<p class="nmuted">Read tonight's chapter to get your first goal, or add your own below.</p>`;
     $n("nDoneCount").textContent = done.length ? `${done.length} goal${done.length === 1 ? "" : "s"} completed so far.` : "";
@@ -1537,10 +1816,15 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     $n("nArchive").innerHTML = data.chapters.map((x) => x.n <= u
       ? `<button class="arch" data-ch="${x.n}">${x.n}. ${esc(x.title)} <span>${read.includes(x.n) ? "✓ read" : "unread"}</span></button>`
       : `<button class="arch locked" disabled>${x.n}. 🔒 Unlocks in ${x.n - u} night${x.n - u === 1 ? "" : "s"}</button>`).join("");
-    $n("nCourses").innerHTML = data.courses.map((x) => `<div class="rec"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><div>${esc(x.why)}</div></div>`).join("");
     $n("nBooks").innerHTML = data.books.map((x) => `<div class="rec"><b>${esc(x.t)}</b> <span class="nmuted">— ${esc(x.a)}</span><div>${esc(x.why)}</div></div>`).join("");
   }
 
+  document.addEventListener("input", (e) => {
+    const t = e.target; if (!t.dataset || !t.dataset.note) return;
+    const nt = get("notes", {}); nt[t.dataset.note] = t.value; set("notes", nt);
+    document.querySelectorAll(`textarea[data-note="${t.dataset.note}"]`).forEach((o) => { if (o !== t) o.value = t.value; });
+    t.style.height = "auto"; t.style.height = t.scrollHeight + "px";
+  });
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.dataset && t.dataset.g) { const gd = get("goalsDone", {}); gd[t.dataset.g] = t.checked; set("goalsDone", gd);
@@ -1563,12 +1847,87 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   async function pull() {
     try {
       const r = await fetch(URL_ + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
-      const j = await r.json(); if (j && j.chapters && j.chapters.length >= (data ? data.chapters.length : 0)) { data = j; set("data", j); render(); }
+      const j = await r.json(); if (j && j.chapters && ((j.version || 1) > (data.version || 1) || j.chapters.length >= data.chapters.length)) { data = j; set("data", j); migrate(j); render(); }
     } catch (e) {}
   }
   window.__renderNight = render;
   render(); pull();
+  setTimeout(() => document.querySelectorAll("#tabNight textarea.nnote").forEach((t) => { if (t.value) { t.style.height = t.scrollHeight + "px"; } }), 50);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+})();
+</script>
+<script>(() => {
+  const K = "btc-tracker:plan:";
+  const $p = (id) => document.getElementById(id);
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(K + k)) ?? d; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const money = (n) => "$" + Math.round(n).toLocaleString();
+  const TYPES = { site: "Website", auto: "Automation", app: "App", other: "Other" };
+
+  const ROAD = [
+    { t: "Phase 1 · Set up", w: "Week 1–2", s: [
+      ["Write your numbers", "Worst-month job income, gap to $5K, and your $3K split (scoreboard above)."],
+      ["Build a reusable website template with AI", "One-page site: services + prices, hours, map, call and booking buttons. Mobile-first."],
+      ["Make 3 demo sites for real local businesses", "Use their public info. Label them 'concept' on your portfolio."],
+      ["Buy a domain + order business cards with a QR code", "Under ~$50 total."],
+      ["Write your one-page offer & agreement", "What's included, what's not, setup + monthly price, 50% upfront, client owns their domain."],
+      ["Set up invoicing with auto-billing + a Taxes savings bucket", "Never chase monthly payments."]] },
+    { t: "Phase 2 · First clients (websites)", w: "Weeks 3–8", s: [
+      ["Visit 5 businesses a week with a demo built for them", "Expect lots of no's — that's normal."],
+      ["Land 3 website clients", "e.g. $400–600 setup + $75–99/month care plan."],
+      ["Ask every client: 'What eats your time?'", "Write answers in the notes — they're your automation leads."]] },
+    { t: "Phase 3 · Automations", w: "Months 2–4", s: [
+      ["Build a missed-call text-back for a contractor", "AI writes the setup; a texting service sends the messages."],
+      ["Land 2 automation clients", "e.g. $400 setup + $150–250/month. Price against jobs it saves."],
+      ["Make a launch checklist + a 15-minute Monday check", "Catch problems before clients do."],
+      ["Send each automation client a monthly results note", "'Caught 11 calls, 6 new reviews' — reminds them why they pay."]] },
+    { t: "Phase 4 · Referrals & niche", w: "Months 3–5", s: [
+      ["Ask your happiest clients for referrals", "Reward: a free month for each referral that signs up."],
+      ["Pick a niche (e.g. contractors) and update your card + site", "Specific people refer specific people."],
+      ["Offer Good / Better / Best tiers to new clients", "Keep early clients' prices as promised."]] },
+    { t: "Phase 5 · Your own app", w: "Months 4–8", s: [
+      ["Turn something you've built 3+ times into an app", "e.g. a quote calculator contractors configure themselves."],
+      ["Let current clients test it free, fix what they find", ""],
+      ["Charge $10–30/month; launch ScrollCheck Pro too", "Products grow without your hours."]] },
+    { t: "Phase 6 · Hit the floor", w: "Months 6–12", s: [
+      ["Fill your week with fixed blocks (~12 hrs)", "Templates for intake, launch, welcome email, reports."],
+      ["Side income that repeats ≥ your gap", "Track it monthly on the scoreboard."],
+      ["Worst month total ≥ $5,000", "Then raise the goal — and grow your cushion toward 6 months of bills."]] },
+  ];
+
+  function render() {
+    const job = get("job", 2100), goal = get("goal", 5000), streams = get("streams", []), done = get("done", {});
+    $p("pJob").value = job; $p("pGoal").value = goal;
+    const side = streams.reduce((a, s) => a + (+s.amt || 0), 0), total = job + side, gap = Math.max(0, goal - total);
+    $p("pTotal").textContent = money(total);
+    $p("pGap").textContent = gap ? `${money(gap)} to go · need ${money(Math.max(0, goal - job))} side income` : "🎉 Goal hit in your worst month";
+    const max = Math.max(goal, total);
+    $p("pBarJob").style.width = (job / max) * 100 + "%"; $p("pBarSide").style.width = (side / max) * 100 + "%";
+    $p("pStreams").innerHTML = streams.map((s, i) => `<div class="stream"><span class="t">${TYPES[s.type] || "Other"}</span>${esc(s.name)}<b>${money(s.amt)}/mo</b><button data-rm="${i}" aria-label="Remove">×</button></div>`).join("")
+      || `<p class="pmuted small">No monthly side income yet. Add each client or app as it starts paying.</p>`;
+    const by = {}; streams.forEach((s) => (by[s.type] = (by[s.type] || 0) + (+s.amt || 0)));
+    $p("pMix").textContent = streams.length ? Object.entries(by).map(([k, v]) => `${TYPES[k]}: ${money(v)}`).join(" · ") : "";
+    let n = 0, nd = 0;
+    $p("pRoad").innerHTML = ROAD.map((ph, pi) => {
+      const steps = ph.s.map(([t, d], si) => { const id = pi + "-" + si; n++; if (done[id]) nd++;
+        return `<label class="pstep ${done[id] ? "done" : ""}"><input type="checkbox" data-step="${id}" ${done[id] ? "checked" : ""}><span>${esc(t)}${d ? `<small>${esc(d)}</small>` : ""}</span></label>`; }).join("");
+      const c = ph.s.filter((_, si) => done[pi + "-" + si]).length;
+      return `<div class="pphase"><div class="pph"><b>${esc(ph.t)}</b><span>${ph.w} · ${c}/${ph.s.length}</span></div>${steps}</div>`;
+    }).join("");
+  }
+  $p("pJob").onchange = (e) => { set("job", Math.max(0, +e.target.value || 0)); render(); };
+  $p("pGoal").onchange = (e) => { set("goal", Math.max(0, +e.target.value || 0)); render(); };
+  $p("pAddBtn").onclick = () => {
+    const name = $p("pName").value.trim(), amt = +$p("pAmt").value; if (!name || !(amt > 0)) return;
+    const s = get("streams", []); s.push({ name, amt, type: $p("pType").value, added: new Date().toLocaleDateString("en-CA") }); set("streams", s);
+    $p("pName").value = ""; $p("pAmt").value = ""; render();
+  };
+  $p("tabPlan").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (!b) return;
+    const s = get("streams", []); s.splice(+b.dataset.rm, 1); set("streams", s); render(); });
+  $p("tabPlan").addEventListener("change", (e) => { const id = e.target.dataset && e.target.dataset.step; if (!id) return;
+    const d = get("done", {}); d[id] = e.target.checked; set("done", d); render(); });
+  window.__renderPlan = render; render();
 })();
 </script>
 <script>(function () {
@@ -1958,14 +2317,14 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
 
   // Tabs
   function show(tab) {
-    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night";
+    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night"; const tp = $a("tabPlan"); if (tp) tp.hidden = tab !== "plan";
     document.body.classList.toggle("night-on", tab === "night"); if (tab === "night" && window.__renderNight) window.__renderNight();
     document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
     try { localStorage.setItem("btc-tracker:tab", tab); } catch (e) {}
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
-  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
+  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : location.hash === "#plan" ? "plan" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
   $a("aRefresh").onclick = refresh;
   render(); show(start);
   pull().then(({ added }) => { if (added) { toast = `${added} new idea${added > 1 ? "s" : ""} loaded.`; render(); } });
