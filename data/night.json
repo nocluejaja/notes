@@ -1,0 +1,360 @@
+{
+ "updated": "2026-12-17",
+ "season": 1,
+ "title": "Jay & the Quiet Money",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The Slow Month",
+   "skill": "Money basics",
+   "story": [
+    "Jay sold high-end furniture on commission, and December was the kind of month that made his stomach drop every time he opened his banking app. Last month: $4,800. This month, with ten days left: $1,900. Same rent. Same car payment. Same Jay.",
+    "He was eating cereal at 11 PM, thumb flicking through videos he wouldn't remember, when his neighbor Dee knocked. Dee was sixty-one, a retired electrician who somehow always had a new trailer parked in her driveway.",
+    "\"Your porch light's been on for three nights,\" she said. \"Either you're throwing a party or you can't sleep.\"",
+    "\"Can't sleep. Commission's dead this month.\"",
+    "Dee sat on the step. \"How much do you need a month? Not want. Need.\"",
+    "Jay opened his mouth and realized he didn't know. He knew roughly what came in. He had no idea what went out.",
+    "\"That's your first problem,\" Dee said. \"Not the slow month. Slow months are weather — they come no matter what. The problem is you're flying a plane without a fuel gauge.\"",
+    "She made him pull up his last 30 days of transactions right there on the step. Rent, car, phone, insurance: the bills that never move. Then food, gas, subscriptions, and a pile of $12 and $18 charges he didn't remember making.",
+    "\"Add up the bills that never move,\" Dee said. \"That number is your floor. Every month, you need to clear it. Everything above it is where you get to make choices.\"",
+    "Jay's floor was $2,350. Some months he cleared it by double. Some months, like this one, he didn't.",
+    "\"Now,\" Dee said, standing up and stretching, \"the people who get ahead with swingy income do one boring thing. They plan around their worst months, not their best ones. Goodnight, Jay.\"",
+    "He turned off the porch light. For the first time in a week, it felt like the problem had edges."
+   ],
+   "lesson": "Know your floor: the total of bills that never change. With commission or side-hustle income, plan your life around your worst month, not your best one.",
+   "goal": "Add up last month's fixed bills (rent, car, phone, insurance, debt minimums). Write your 'floor' number in your notes app.",
+   "minutes": 4
+  },
+  {
+   "n": 2,
+   "title": "The Cushion",
+   "skill": "Money basics",
+   "story": [
+    "The next evening, Jay found Dee in her garage, rewiring a trailer's brake lights.",
+    "\"I did it,\" he said. \"My floor is $2,350.\"",
+    "\"Good. Now — how many months of floor do you have sitting in savings?\"",
+    "Jay did the math in his head and winced. \"About three weeks.\"",
+    "Dee clicked the light on. It flickered, then held. \"Here's the thing nobody tells you about savings. It's not about getting rich. A cushion buys you time. And time is what lets you make good decisions instead of desperate ones.\"",
+    "She pointed at the trailer. \"When my first trailer broke an axle, I had four months of floor in the bank. I fixed it, kept renting it, and it's paid for itself eleven times since. My friend had the same trailer, same axle, no cushion. He sold it for half what he paid, just to make rent.\"",
+    "Jay thought about that. Same asset. Same problem. Different outcome — because one of them had time.",
+    "\"How much?\" he asked.",
+    "\"Common rule of thumb is three to six months of your floor. With commission income, lean toward the bigger end. But don't let the big number freeze you. Start with one month. Then two.\"",
+    "\"That's $2,350 before I even start.\"",
+    "\"So start with what you can. Put it somewhere separate. Give it a name. People who name their savings account spend it less.\" She grinned. \"Mine was called DO NOT TOUCH, DEE.\"",
+    "Jay went home and opened a second savings bucket in his bank app. He named it BUYS ME TIME and moved $50 into it. It felt small and stupid.",
+    "It also felt like the first brick of something."
+   ],
+   "lesson": "An emergency cushion is an asset: it buys you time, so you never have to make desperate money decisions. Many guides suggest 3–6 months of your fixed bills; with commission income, aim higher. Start with one month.",
+   "goal": "Open (or rename) a separate savings bucket with a name that means something to you, and move any amount into it — even $10.",
+   "minutes": 4
+  },
+  {
+   "n": 3,
+   "title": "What Pays You",
+   "skill": "Assets vs. liabilities",
+   "story": [
+    "Saturday morning, Dee handed Jay a coffee and a legal pad. \"Walk around your apartment,\" she said. \"Write down everything you own worth more than $100.\"",
+    "Jay came back twenty minutes later with a list: car, TV, gaming setup, a nice camera he used twice, a pressure washer from his old house, a road bike, and a laptop.",
+    "\"Now,\" Dee said, \"next to each one, write whether it puts money in your pocket or takes money out every month.\"",
+    "The car: takes out — payment, insurance, gas. The TV: takes out, a little, through the subscriptions it needs. The gaming setup, the bike: neutral, mostly.",
+    "\"The camera?\" Dee asked.",
+    "\"Just sits there.\"",
+    "\"The pressure washer?\"",
+    "\"Sits in my mom's garage.\"",
+    "Dee tapped the pad. \"So you own two things that could pay you, and they're both asleep. A camera rents. A pressure washer cleans driveways for $150 a pop. Neither one cares that it's December.\"",
+    "\"I'm not trying to start a driveway business, Dee.\"",
+    "\"You don't have to. I'm teaching you how to see. Most people sort stuff into 'nice' and 'not nice.' Rich people — the quiet kind — sort stuff into 'pays me' and 'costs me.' An asset is anything that puts money in your pocket. A liability takes it out. Your car is a liability you need. That's fine. The problem is when every single thing you own is a liability.\"",
+    "Jay looked at the list again. It looked different now. Like a map with some unexplored roads on it.",
+    "\"Here's the real secret,\" Dee added, sipping her coffee. \"The best asset you own isn't on that list. It's the thing between your ears. Skills pay you, too. And skills don't depreciate if you keep feeding them.\""
+   ],
+   "lesson": "Sort what you own into 'pays me' and 'costs me.' An asset puts money in your pocket; a liability takes it out. Skills are assets too — often your best one.",
+   "goal": "List 5 things you own worth $100+. Mark each one 'pays me', 'costs me', or 'asleep' (could pay you but doesn't yet).",
+   "minutes": 4
+  },
+  {
+   "n": 4,
+   "title": "The First Prompt",
+   "skill": "Using AI to build",
+   "story": [
+    "Sunday night, Jay couldn't sleep again. But instead of scrolling, he opened Claude on his laptop and typed: \"make me an app that makes money.\"",
+    "The answer was polite, long, and useless — a list of generic app ideas he could have found anywhere.",
+    "He told Dee about it the next day. She laughed so hard she had to set down her drill.",
+    "\"You asked a genie for 'money,'\" she said. \"Every genie story ends badly that way. These AI tools are more like a brilliant new apprentice. Brilliant, but they've never met you. They don't know your problem unless you tell them.\"",
+    "\"So what do I tell it?\"",
+    "\"Same thing I'd tell an apprentice. Who's this for. What's annoying them. What 'done' looks like.\"",
+    "Jay thought about the showroom. Every customer asked the same question: will this couch fit through my door and in my space? He and the other salespeople measured with tape and guessed.",
+    "That night he tried again:",
+    "\"I sell furniture. Customers constantly ask if a sofa will fit through their doorway and in their room. I want a simple web page where they enter their door width, hallway width, and room size, pick a sofa's dimensions, and it tells them yes/no with a short explanation. Keep it one page, works on a phone, no login. Explain how to open it when you're done.\"",
+    "This time, the answer was a working page. He opened it on his phone. He typed in his own doorway. It worked.",
+    "Jay stared at it. A real thing. Built in forty minutes, by a guy who sold couches.",
+    "\"Describe the problem, not the solution,\" Dee said the next morning, reading the prompt over his shoulder. \"That's the whole skill. Everything else is practice.\""
+   ],
+   "lesson": "AI tools build what you describe. Good prompts include: who it's for, the exact problem, what 'done' looks like, and limits (one page, works on phone, no login). Describe the problem, not just 'make me an app.'",
+   "goal": "Write a 4-line prompt about a real annoyance from your work or life: Who it's for · The problem · What 'done' looks like · Limits. Paste it into Claude, ChatGPT, or Gemini and see what comes back.",
+   "minutes": 4
+  },
+  {
+   "n": 5,
+   "title": "Three Apprentices",
+   "skill": "Using AI to build",
+   "story": [
+    "Jay got a little obsessed. Every night that week, he built something tiny: a commission calculator, a follow-up text generator, a page that turned his sales notes into a neat summary.",
+    "Some worked perfectly. Some broke in weird ways he didn't understand.",
+    "\"Why'd this one break?\" he asked Dee, holding up his phone.",
+    "\"No idea. I'm an electrician.\" She shrugged. \"But when I'm stuck on a wiring job, I call a second electrician. Different person, different eyes. They catch what I can't.\"",
+    "So Jay tried it. He took the broken code Claude had written, pasted it into ChatGPT, and asked: \"Here's code for a commission calculator. It shows NaN when I leave a field empty. What's wrong and how do I fix it?\" ChatGPT spotted the bug in seconds.",
+    "Then he went further. He asked Gemini to play a skeptical customer and poke holes in his couch-fit page. It pointed out that people don't know their doorway width off the top of their heads — they'd need a little diagram showing where to measure.",
+    "Jay hadn't thought of that at all.",
+    "He started thinking of them as three apprentices. One to build. One to check the work. One to argue with him. None of them was perfect. Each of them was faster than working alone.",
+    "\"There's a trap, though,\" Dee warned when he showed her. \"Don't let them think for you. They'll agree with bad ideas if you sound excited. Your job is to be the boss. You decide what's good. You test it with real people. The apprentices just swing the hammer.\""
+   ],
+   "lesson": "Use multiple AI tools as a team: one builds, a second reviews or debugs, a third plays a skeptical user. Paste the exact error and what you expected. You stay the boss — test with real people, not just AI praise.",
+   "goal": "Take something an AI built for you (or yesterday's prompt result) and ask a different AI: 'Act as a skeptical first-time user. What's confusing or broken?' Write down 2 things it found.",
+   "minutes": 4
+  },
+  {
+   "n": 6,
+   "title": "Finding the Itch",
+   "skill": "Product ideas",
+   "story": [
+    "\"I want to build something people actually pay for,\" Jay told Dee. \"But every idea I have already exists.\"",
+    "Dee was coiling an extension cord. \"Of course it exists. Hammers exist. People still buy new hammers.\"",
+    "\"So how do I pick?\"",
+    "\"You go where people complain.\" She handed him the cord. \"When I started renting trailers, I didn't guess what people needed. I stood at the hardware store and listened. 'The rental place closes at five.' 'They want a $500 deposit.' 'The trailer had a flat.' Complaints are a map to money.\"",
+    "That week, Jay changed how he used his phone at night. Instead of scrolling for entertainment, he scrolled for pain. He read Reddit threads in small-business forums. He read one-star reviews of popular apps. He read comments under videos where people asked \"is there an app that…\"",
+    "He kept a note called ITCHES. By Friday it had 23 entries. A few kept repeating:",
+    "\"I keep losing track of which customers I promised to follow up with.\"\n\"I wish I could see when I'm wasting time on my phone.\"\n\"Small shops say their booking pages look like they're from 2009.\"",
+    "\"Three repeats,\" Dee said, reading the list. \"Repeats mean it's not just one grumpy person. Now ask: who's already paying to fix it, and what do they hate about the current fix?\"",
+    "Jay realized one-star reviews were exactly that — people who cared enough to pay, then got disappointed. Each one was a blueprint for something better.",
+    "\"Good,\" Dee said. \"Now you're not guessing. You're listening.\""
+   ],
+   "lesson": "The best ideas come from repeated complaints. Look at one-star reviews of existing tools, forum threads, and 'is there an app that…' comments. A problem that shows up again and again is worth solving.",
+   "goal": "Start an 'Itches' note. Spend 15 minutes reading complaints (app one-star reviews, Reddit, comments) and write down 5 real problems people mention.",
+   "minutes": 4
+  },
+  {
+   "n": 7,
+   "title": "The Smallest Thing",
+   "skill": "Shipping",
+   "story": [
+    "Jay picked his itch: salespeople forgetting to follow up. He'd lost deals that way himself.",
+    "He started planning. It would have a dashboard, reminders, text templates, team leaderboards, a calendar sync, a mobile app, and AI-written messages.",
+    "Two weeks later, he had a folder of half-finished pieces and nothing that worked.",
+    "Dee listened to him explain it all. Then she walked him to her driveway, where her newest trailer sat.",
+    "\"You know what my first rental business was?\" she asked. \"One trailer. No website. A sign in my yard and a phone number. I didn't build a rental empire. I rented one trailer to one guy, and he brought it back, and I did it again.\"",
+    "\"That's different. That's a trailer.\"",
+    "\"It's exactly the same. What's the one-trailer version of your idea?\"",
+    "Jay thought. The whole point was: don't forget to follow up. The one-trailer version was… a list of names with dates, and a reminder when a date arrived.",
+    "\"That's barely anything,\" he said.",
+    "\"Perfect. Build that. If people use barely anything, then you build more. If they don't, you've lost a weekend instead of a year.\"",
+    "That night he described it to Claude as a Chrome extension: add a customer name, a note, and a follow-up date; get a desktop notification that morning. One screen. Nothing else.",
+    "It took one evening. He installed it on his work computer the next morning. Two days later, it reminded him about a couple who'd been \"thinking about\" a dining table. He texted them. They bought it that weekend.",
+    "Barely anything had just paid for itself."
+   ],
+   "lesson": "Build the smallest version that solves the core problem (an MVP — minimum viable product). If people use it, add more. If not, you lost a weekend, not a year.",
+   "goal": "Take one idea from your Itches list and write its 'one-trailer version' in one sentence: the smallest thing that would still help.",
+   "minutes": 4
+  },
+  {
+   "n": 8,
+   "title": "Showing People",
+   "skill": "Feedback",
+   "story": [
+    "Jay's follow-up extension worked — for him. But he was terrified to show anyone.",
+    "\"What if they think it's dumb?\" he asked.",
+    "\"Then you'll find out in five minutes instead of five months,\" Dee said. \"Free lesson.\"",
+    "He showed it to two coworkers at the showroom. The first one, Marcus, installed it on the spot. The second, Priya, frowned.",
+    "\"I don't sit at a computer,\" she said. \"I'm on my phone all day.\"",
+    "Jay's first instinct was to explain why she was wrong. Instead, he remembered Dee's rule: when someone tells you how they actually live, write it down. Don't argue with reality.",
+    "He asked her three questions he'd prepared:",
+    "\"What do you use now to remember follow-ups?\" — \"Sticky notes. And I forget half of them.\"\n\"What would make this worth using?\" — \"If it texted me.\"\n\"Would you pay for that?\" — \"If it got me one more sale a month? Obviously.\"",
+    "That last answer stuck with him. Not \"it's cool.\" Not \"nice job.\" A reason to pay, in her own words.",
+    "Marcus, meanwhile, used it for a week and came back with a complaint: \"I want to see all my follow-ups for the week on one screen.\" Another note.",
+    "Jay realized his job had changed. He wasn't just building anymore. He was collecting what people actually do and what they'd pay for. The building was the easy part now — his apprentices could do that. The listening was his part.",
+    "\"Compliments are cheap,\" Dee said when he told her. \"Complaints and purchases are the real data.\""
+   ],
+   "lesson": "Show your first version to real people early. Ask: What do you use now? What would make this worth using? Would you pay for it? Compliments are cheap — complaints and payments are real feedback.",
+   "goal": "Show something you made (or describe your idea) to 1 real person. Ask the three questions: What do you use now? What would make it worth using? Would you pay for it? Write down their exact words.",
+   "minutes": 4
+  },
+  {
+   "n": 9,
+   "title": "What Is It Worth?",
+   "skill": "Pricing",
+   "story": [
+    "Priya's words echoed in Jay's head: if it got me one more sale a month, obviously.",
+    "\"How do I decide what to charge?\" he asked Dee.",
+    "\"How do you price furniture?\"",
+    "\"The store sets it.\"",
+    "\"Okay. How would you price my trailer rentals?\"",
+    "Jay thought. \"What other people charge, I guess?\"",
+    "Dee shook her head. \"That's where most people start, and it's where most people stay broke. Start with what it's worth to them. My customer rents a trailer to move a couch instead of paying movers $400. I charge $60. That's a great deal for him and great money for me. Price sits between what it costs you and what it saves them.\"",
+    "Jay ran the numbers for Priya. One extra sale a month meant, for her, around $150 in commission. If his tool cost $5 a month, that was a ridiculous deal for her. Even $15 was.",
+    "\"So I should charge $15?\"",
+    "\"Maybe. But here's the trick: give people a free version that's genuinely useful, and a paid version for people who want more. Free gets people in the door. Paid is for the ones who're getting real value.\"",
+    "Jay sketched it out. Free: up to 10 follow-ups, desktop reminders. Pro: unlimited follow-ups, the weekly view Marcus wanted, phone text reminders Priya wanted.",
+    "He noticed something. The Pro features weren't random. They were exactly what real people had asked for. Nobody had to be convinced to want them.",
+    "\"That's the whole game,\" Dee said. \"Free solves the problem. Paid solves it better, for people who care most.\""
+   ],
+   "lesson": "Price on value, not just on what others charge: what does it save or earn the customer? A free tier gets people in; a paid tier should contain the exact upgrades real users asked for.",
+   "goal": "For your idea (or ScrollCheck), write a Free vs. Pro split: 3 things free, 3 things paid — and next to each paid feature, who asked for it or why it's worth paying for.",
+   "minutes": 4
+  },
+  {
+   "n": 10,
+   "title": "The First Dollar",
+   "skill": "Taxes & records",
+   "story": [
+    "Jay connected a payment system to his extension on a Thursday. On Saturday at 9:14 AM, his phone buzzed.",
+    "Payment received: $4.99.",
+    "It was from someone he'd never met, in Ohio. Priya had posted about it in a sales group, and a stranger had paid him. Jay screenshotted it. Then he screenshotted the screenshot, just to be sure.",
+    "He drove straight to Dee's house. She was proud, but practical.",
+    "\"Congrats. Now, where's the tax money going?\"",
+    "\"It's five dollars, Dee.\"",
+    "\"It's five dollars today. Get the habit right while it's small, and you'll never get the IRS letter that ruins people.\" She pulled out her phone and showed him a savings account called TAXES — DO NOT TOUCH, DEE. \"Every dollar my trailers make, a chunk goes straight in here. Nobody withholds taxes from side income. That's your job now.\"",
+    "She explained: side income counts as income even if no form shows up in the mail. If it's a real ongoing business, there's usually self-employment tax on the profit, too — on top of regular income tax. Lots of people set aside 25 to 30 percent of profit as a rough habit and pay estimated taxes during the year. A tax pro could tell him exactly what applied to him.",
+    "\"And keep records,\" Dee added. \"Every receipt. Software, your AI subscriptions, the developer fee. Those are business expenses — they lower what you owe.\"",
+    "Jay opened his bank app. He made a third bucket: TAXES. He moved $1.50 into it.",
+    "Then he made a spreadsheet: date, what came in, what went out, what for.",
+    "It felt less exciting than the $4.99. It also felt like what separates a hobby from a business."
+   ],
+   "lesson": "Side income is taxable even without a tax form. Set aside a share of profit (many use 25–30% as a habit), keep every receipt, and talk to a tax pro once. Records turn a hobby into a business. (General info, not tax advice.)",
+   "goal": "Create a simple money log (notes app or sheet) with columns: Date · In · Out · What for. If you have any side income, start a separate 'Taxes' savings bucket.",
+   "minutes": 4
+  },
+  {
+   "n": 11,
+   "title": "Selling to Shops",
+   "skill": "Client work",
+   "story": [
+    "The extension made $83 its first month. Jay loved it, but it wasn't paying rent yet.",
+    "\"Products are slow at first,\" Dee said. \"They grow while you sleep, but they start slow. Want faster money? Sell your skill to people who already have money and problems.\"",
+    "\"Like who?\"",
+    "\"Like the barbershop on Fifth with the website that says 'Coming Soon' since 2019.\"",
+    "Jay laughed. Then he stopped laughing, because she was right. His own itch list had said it: small shops' booking pages looked ancient.",
+    "That week, he picked three local businesses with bad websites: the barbershop, a taco truck, and a dog groomer. For each one, he asked Claude to build a clean, one-page site — their real name, their real menu or services, a booking button — using details from their public social media.",
+    "Then he walked into the barbershop with the demo on his phone.",
+    "\"I made this for you,\" he said. \"It's free to look at. If you want it live with your own domain, it's $400, and $40 a month if you want me to keep it updated.\"",
+    "The owner scrolled through it for a long time. \"That's my shop,\" he finally said. \"That looks like a real business.\"",
+    "He said yes. The taco truck said maybe. The groomer said no.",
+    "Jay was ecstatic. Dee wasn't surprised. \"You didn't sell a website,\" she said. \"You sold him seeing his business the way he wishes it looked. People buy the picture, not the code.\""
+   ],
+   "lesson": "Client work pays faster than products. Pick a niche, build a demo using their real business details, and show it in person. People buy the result they can see — not the technology. Add a monthly fee for updates to create recurring income.",
+   "goal": "Find 3 local businesses with an outdated or missing website (Google Maps is great for this). Write down their names and what one thing a better page would fix for them.",
+   "minutes": 4
+  },
+  {
+   "n": 12,
+   "title": "Systems, Not Hustle",
+   "skill": "Time & habits",
+   "story": [
+    "Two months in, Jay was exhausted. Full days at the showroom. Evenings building. Weekends meeting shop owners. He'd made $1,100 on the side — and he'd also eaten cereal for dinner eleven nights in a row.",
+    "\"I can't keep this up,\" he admitted.",
+    "Dee nodded like she'd been waiting for this. \"Nobody can. Hustle is a sprint. You need a system — something that keeps working when you're tired.\"",
+    "She showed him her week, written on a whiteboard in the garage. Monday night: maintenance on trailers. Wednesday night: answer messages and bookings. Saturday morning: handoffs. Everything else: life.",
+    "\"I used to do all of it whenever it popped up. That's how you burn out. Now each kind of work has a home.\"",
+    "Jay built his own. Tuesday and Thursday nights, 8 to 10: build and fix. Saturday 10 to 1: client meetings. Sunday evening: one hour of money review — the floor, the cushion, the tax bucket, the log. And a rule: no screens after 11.",
+    "He also asked his AI apprentices to take over the repetitive stuff. A template for client proposals. An automatic thank-you email when someone paid. A checklist for launching a new site, so he didn't have to remember every step.",
+    "In two weeks, his side income didn't change much. But he slept seven hours a night again. He stopped forgetting things.",
+    "\"Here's what people miss,\" Dee said. \"The goal of building assets isn't to work more. It's to build things that work so you don't have to. Every system you make is a small asset.\""
+   ],
+   "lesson": "Burnout kills side projects. Give each kind of work a fixed time slot, automate repeated tasks with templates and AI, and protect sleep. Systems are assets — they keep working when you're tired.",
+   "goal": "Write your week: pick 2 evenings (1–2 hours each) for building/learning and 1 short weekly money check-in. Put them in your calendar.",
+   "minutes": 4
+  },
+  {
+   "n": 13,
+   "title": "Slow Is Smooth",
+   "skill": "Investing mindset",
+   "story": [
+    "In month four, Jay got a text from an old friend: \"Bro, this coin is going 10x. Get in now.\" A month later, the same friend asked to borrow rent money.",
+    "Jay told Dee about it. She was splitting firewood.",
+    "\"Fast money is loud,\" she said, setting a log on the block. \"Slow money is quiet. That's why nobody brags about it.\"",
+    "\"But how does slow money ever get big?\"",
+    "\"Compounding. You've heard the word. Most people don't feel it.\" She swung; the log split clean. \"My first trailer made $1,800 its first year. I didn't spend it. I bought a second trailer. Next year, two trailers. Then I bought a car hauler. Each asset pays for the next one. It's slow for a long time — and then it isn't.\"",
+    "She leaned on the axe. \"Same with your little businesses. Each client becomes a referral. Each product teaches you to build the next one faster. Each dollar in the cushion means you can say no to bad deals. It compounds.\"",
+    "Jay asked about investing — index funds, crypto, all of it.",
+    "\"I'm an electrician, not a financial advisor,\" Dee said. \"But I'll tell you what I've watched. The people who did best weren't the ones who guessed right once. They were the ones who kept a cushion, avoided debt that charged them 25 percent, spent less than they made, and kept putting money into things they understood for a long, long time. Boring wins. Learn before you leap — and never put in money you'll need for rent.\""
+   ],
+   "lesson": "Wealth usually compounds slowly: reinvest what your assets earn into the next asset. Fast 'get rich' tips are loud; steady habits are quiet. Understand what you put money into, keep your cushion, and never invest rent money. (Not financial advice.)",
+   "goal": "Write down one 'compounding loop' you could start: what would you reinvest your next $100 of side income into, and how would that thing earn more?",
+   "minutes": 4
+  },
+  {
+   "n": 14,
+   "title": "The Year Ahead",
+   "skill": "Goals",
+   "story": [
+    "Six months after that night on the porch, Jay sat on Dee's steps again. Same porch light. Different man.",
+    "His floor was covered three months over. His tax bucket was full and boring. The extension had 340 users, 41 of them paying. He had six website clients on monthly plans. His side income averaged about $1,200 a month — not life-changing yet, but steady, and growing.",
+    "Most importantly, slow months at the showroom didn't make his stomach drop anymore.",
+    "\"So what now?\" he asked. \"I feel like I should have a big plan.\"",
+    "Dee laughed. \"Big plans are fine. But here's how I'd do it. Pick one number for a year from now. Then work backward until you get to something you can do tomorrow.\"",
+    "Jay thought. \"$3,000 a month on the side, in a year.\"",
+    "\"Backward.\"",
+    "\"That's about 100 paying users at $5 plus 15 website clients at $40… plus maybe one bigger project.\"",
+    "\"Backward.\"",
+    "\"That means 8 new paying users a month… and one new client a month.\"",
+    "\"Backward.\"",
+    "\"That means showing my tools to 2 new people a week. And walking into 1 new business every week.\"",
+    "Dee nodded. \"There it is. A year-long dream is just a bunch of Tuesdays in a row.\"",
+    "Jay wrote it down on a card and stuck it on his fridge: 2 people + 1 shop a week.",
+    "Inside, his phone buzzed — a notification he'd set months ago. \"It's 11 PM. Time to close the feed.\" He smiled and put the phone face-down.",
+    "Tomorrow, there was work to do. Good work. His work.",
+    "— End of Season 1 —"
+   ],
+   "lesson": "Pick one number for a year from now, then work backward to weekly actions you control (e.g., '2 new people + 1 new shop per week'). Big goals are built from small, repeatable weeks.",
+   "goal": "Write a 1-year goal, then break it backward into one weekly action you control. Put that weekly action on your fridge or lock screen.",
+   "minutes": 4
+  }
+ ],
+ "books": [
+  {
+   "t": "The Psychology of Money",
+   "a": "Morgan Housel",
+   "why": "Short chapters about how behavior — not intelligence — drives wealth. Perfect bedtime reading."
+  },
+  {
+   "t": "The Millionaire Next Door",
+   "a": "Thomas J. Stanley & William D. Danko",
+   "why": "Research on how quiet, everyday millionaires actually live and build wealth."
+  },
+  {
+   "t": "The $100 Startup",
+   "a": "Chris Guillebeau",
+   "why": "Real stories of people who started small businesses with very little money."
+  },
+  {
+   "t": "Atomic Habits",
+   "a": "James Clear",
+   "why": "How tiny daily actions compound — useful for replacing doomscrolling itself."
+  },
+  {
+   "t": "The Simple Path to Wealth",
+   "a": "JL Collins",
+   "why": "Plain-English intro to saving, avoiding debt and long-term investing basics."
+  },
+  {
+   "t": "Show Your Work!",
+   "a": "Austin Kleon",
+   "why": "A quick, visual read on sharing what you build so people find you."
+  }
+ ],
+ "courses": [
+  {
+   "t": "Claude Academy (Anthropic)",
+   "u": "https://academy.claude.com",
+   "why": "Free courses from first chat to building with the API. Start with AI Fluency or Claude 101."
+  },
+  {
+   "t": "OpenAI Academy",
+   "u": "https://academy.openai.com",
+   "why": "Free courses for ChatGPT, including a 'Build with AI' path. Sign in with your ChatGPT account."
+  },
+  {
+   "t": "Google AI Essentials (Gemini)",
+   "u": "https://grow.google/ai-essentials/",
+   "why": "Beginner course using Gemini. Hosted on Coursera — check pricing or financial aid there."
+  }
+ ]
+}
