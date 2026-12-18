@@ -294,7 +294,7 @@
   async function idea(q) {
     let d; try { d = { ideas: await getIdeas() }; } catch (e) { return none("the ideas list"); }
     const m = money(digits(q)), cap = [["b1", 50], ["b2", 300], ["b3", 500], ["b4", 1000], ["b5", 3000], ["b6", 1e9]], b = m ? (cap.find((x) => m <= x[1]) || cap[5])[0] : null, list = d.ideas.filter((x) => (b ? x.b === b : x.b === "b1" || x.b === "b2") && x.name !== idea.last);
-    const x = pick(list.length ? list : d.ideas); idea.last = x.name; return card(x);
+    const fresh = list.filter((x) => !seen.has(x.name)), x = pick(fresh.length ? fresh : list.length ? list : d.ideas); idea.last = x.name; seen.add(x.name); return card(x);
   }
   // Lists of ideas: "list out 15, budget 1-3k", "5 more", "under 500", "number 3".
   const TIERS = [["b1", 0, 50], ["b2", 50, 300], ["b3", 300, 500], ["b4", 500, 1000], ["b5", 1000, 3000], ["b6", 3000, 1e9]];
@@ -308,30 +308,42 @@
     m = l.match(new RegExp("(?:\\b(?:budget(?: is| of)?|with|for|around|about|got|have|spend)\\s*:?\\s*)" + AMT + "\\b(?!\\s*(?:ideas?|more|hustles?|options?))")) || l.match(/(\$)\s*(\d[\d,]*)\s*(k)?/) && l.match(new RegExp(AMT)) || l.match(new RegExp(AMT + "\\s*(?:bucks|dollars|budget)")) || l.match(/\b(\d+)\s*(k|grand)\b/);
     if (m) { const v = val(m[1], m[2]), t = TIERS.find((x) => v <= x[2]); return { lo: t[1], hi: v, text: m[0] }; } return null;
   }
-  let shelf = null; // the last list shown
+  let shelf = null, seen = new Set(); // the last list shown, and every idea shown so far
+  const remember = () => store(sessionStorage, LS + ":ideas", { last, seen: [...seen], shelf: shelf && { items: shelf.items.map((x) => x.name), rest: shelf.rest.map((x) => x.name), b: shelf.b, kind: shelf.kind ? shelf.kind[2] : null } });
+  let recalled = false;
+  async function recall() {
+    if (recalled) return; recalled = true; const m = store(sessionStorage, LS + ":ideas"); if (!m || !msgs.length) return; last = last || m.last; seen = new Set(m.seen || []);
+    if (m.shelf) { const all = await getIdeas(), by = (n) => all.find((x) => x.name === n); shelf = { items: m.shelf.items.map(by).filter(Boolean), rest: m.shelf.rest.map(by).filter(Boolean), b: m.shelf.b, kind: KINDS.find((k) => k[2] === m.shelf.kind) || null }; }
+  }
   const label = (b) => (b.hi >= 1e9 ? `over ${usd(b.lo)}` : b.lo ? `${usd(b.lo)}–${usd(b.hi).slice(1)}` : `under ${usd(b.hi)}`);
   const tiersIn = (b) => TIERS.filter((t) => (b.hi >= 1e9 ? t[1] >= b.lo * .99 : t[1] < b.hi && t[2] > b.lo)).map((t) => t[0]);
   const short = (x) => { const c = x.cost.split(/[(;:+]| — /)[0].trim(); return c.length > 60 ? c.slice(0, 57).replace(/\s\S*$/, "") + "…" : c; };
   async function ideaTurn(q, sure) { // null when this isn't about ideas
-    const l = digits(q).replace(/[’']/g, ""), topic = /\b(ideas?|hustles?|side (gigs?|jobs?|money|income)|business(es)?|gigs?|ways to (make|earn)|(make|earn) (extra |more |some )?(money|cash|income))\b/.test(l) || sure || /^\W*(?:list|give me|show me)(?: out| me)?\s+\d{1,2}\W*$/.test(l), here = last === "idea";
-    if (/\b(bought|my (buys?|plan|btc|bitcoin|bag|goal)|btc|bitcoin|signal|halving|price of|log|sats?)\b/.test(l)) return null; if (!topic && !here) return null;
+    const l = digits(q).replace(/[’']/g, ""), topic = /\b(ideas?|hustles?|side (gigs?|jobs?|money|income)|business(es)?|gigs?|ways to (make|earn)|(make|earn) (extra |more |some )?(money|cash|income))\b/.test(l) || sure || /^\W*(?:(?:can you|please|ok|yo|hey)\s+)*(?:list|give me|show me|name)(?: out| me)?\s+(?:like\s+)?\d{1,2}\b(?!\s*(?:%|dollars|bucks|k\b|weeks?|days?|years?|months?|events?|reasons?|facts?|closes))/.test(l) || (/\bbudget\b/.test(l) && /\b(list|show|give|options|start)\b/.test(l) && !!budget(l)), here = last === "idea";
+    if (/\b(bought|my (buys?|plan|btc|bitcoin|bag|goal)|btc|bitcoin|signal|halving|price of|log|sats?|events?|checks?|closes?|weeks|reasons?|facts?|jokes?|cycles?|chapters?|goals?)\b/.test(l)) return null; if (!topic && !here) return null;
     let m = here && shelf && (l.match(/^\W*(?:(?:tell me (?:more )?about|whats?|more on|explain|show me|open|pick|i like|lets do)\s+)?(?:the\s+)?(?:number|no\.?|#|idea|option)?\s*(\d{1,2})(?:st|nd|rd|th)?(?:\s+one)?\W*$/) || l.match(/\b(first|second|third|fourth|fifth|last) one\b/));
-    if (m) { const n = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, last: shelf.items.length }[m[1]] || +m[1], x = shelf.items[n - 1]; if (x) return { text: card(x), more: shelf.rest.length ? ["Show more ideas"] : ["Give me another idea"] }; if (!/\b(ideas?|more)\b/.test(l)) return { text: `The list only goes up to ${shelf.items.length}. Pick a number from it.`, more: [] }; }
+    if (m) { const n = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, last: shelf.items.length }[m[1]] || +m[1], x = shelf.items[n - 1]; if (x) return { text: card(x), more: ["Show more ideas"] }; if (!/\b(ideas?|more)\b/.test(l)) return { text: `The list only goes up to ${shelf.items.length}. Pick a number from it.`, more: [] }; }
     const b = budget(l), free = b ? l.replace(b.text, " ") : l, c = free.match(/\b(\d{1,2})\b/), kind = KINDS.find((k) => k[0].test(l)), more = /\b(more|next|other|others|different|else|another)\b/.test(l), cheap = /\b(cheap(er|est)?|low(er)? (cost|budget)|free|no money|broke)\b/.test(l), many = c || /\b(list|ideas|hustles|gigs|options|some|few|couple|bunch|all|every|businesses|jobs|ways)\b/.test(l);
     if (!topic && !b && !c && !kind && !more && !cheap && !/\b(list|all)\b/.test(l)) return null;
-    if (!many && !b && !kind && !cheap && !(more && shelf && shelf.rest.length)) return null; // a single idea: handled below
+    if (!many && !b && !kind && !cheap && !(more && shelf)) return null; // a single idea: handled below
     const all = await getIdeas(); let want = c ? Math.max(1, +c[1]) : /\b(all|every)\b/.test(l) ? 60 : /\bcouple\b/.test(l) ? 2 : 5;
-    if (more && shelf && shelf.rest.length && !b && !kind && !cheap) { const add = shelf.rest.splice(0, want), from = shelf.items.length; shelf.items.push(...add); return { text: `${add.length} more:\n` + add.map((x, i) => `${from + i + 1}. **${x.name}:** ${short(x)}`).join("\n"), more: [`Tell me about number ${from + 1}`, ...(shelf.rest.length ? ["Show more ideas"] : [])] }; }
+    if (more && shelf && !b && !kind && !cheap) {
+      let intro = ""; if (!shelf.rest.length) {
+        const order = TIERS.map((t) => t[0]), at = shelf.b ? order.indexOf(tiersIn(shelf.b)[0]) : 0, near = (x) => Math.abs(order.indexOf(x.b) - at);
+        shelf.rest = all.filter((x) => !seen.has(x.name)).sort((x, y) => near(x) - near(y)); if (!shelf.rest.length) { const n = seen.size; seen = new Set(); shelf = null; return { text: `That's all ${n} ideas on your Assets list. Ask for ideas again and I'll start over.`, more: ["Give me 5 ideas", "Give me 5 online ideas"] }; }
+        intro = shelf.b || shelf.kind ? `You've seen everything for ${[shelf.kind && shelf.kind[2], shelf.b && label(shelf.b)].filter(Boolean).join(", ")}. Here are ${Math.min(want, shelf.rest.length)} others:\n` : "";
+      }
+      const add = shelf.rest.splice(0, want), from = shelf.items.length; shelf.items.push(...add); add.forEach((x) => seen.add(x.name)); return { text: (intro || `${add.length} more:\n`) + add.map((x, i) => `${from + i + 1}. **${x.name}:** ${short(x)}`).join("\n"), more: [`Tell me about number ${from + 1}`, "Show more ideas"] }; }
     const use = b || (cheap ? { lo: 0, hi: 50 } : here && shelf && shelf.b && !topic ? shelf.b : null), k = kind || (here && shelf && !topic && !cheap && !b ? shelf.kind : null), pool = all.filter((x) => !k || k[1].test(x.name)), order = TIERS.map((t) => t[0]);
     const ids = use ? tiersIn(use) : order, hit = pool.filter((x) => ids.includes(x.b)), mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
     const low = use ? order.indexOf(ids[0]) : 0, cheaper = use ? pool.filter((x) => order.indexOf(x.b) < low).sort((x, y) => order.indexOf(y.b) - order.indexOf(x.b)) : [];
-    const main = mix(hit), got = main.slice(0, want), fill = c ? cheaper.slice(0, Math.max(0, want - got.length)) : [];
+    const main = mix(hit).sort((x, y) => seen.has(x.name) - seen.has(y.name)), got = main.slice(0, want), fill = c ? cheaper.slice(0, Math.max(0, want - got.length)) : [];
     if (!got.length && !fill.length) return { text: `I don't have any ${k ? k[2] + " " : ""}ideas ${use ? label(use) : "like that"} yet.`, more: ["Give me 5 ideas"] };
     if (!use && !k) got.sort((x, y) => order.indexOf(x.b) - order.indexOf(y.b));
-    const items = [...got, ...fill], line = (x, i) => `${i + 1}. **${x.name}:** ${short(x)}`; shelf = { items, rest: [...main.slice(want), ...(fill.length ? cheaper.slice(fill.length) : [])], b: use, kind: k };
+    [...got, ...fill].forEach((x) => seen.add(x.name)); const items = [...got, ...fill], line = (x, i) => `${i + 1}. **${x.name}:** ${short(x)}`; shelf = { items, rest: [...main.slice(want), ...(fill.length ? cheaper.slice(fill.length) : [])], b: use, kind: k };
     const what = (n) => `${k ? k[2] + " " : ""}${n === 1 ? "idea" : "ideas"}`; let text = got.length ? `${got.length === items.length && got.length < hit.length ? "Here are" : use || k ? "I have" : "Here are"} ${got.length} ${what(got.length)}${use ? " for " + label(use) : ""}:\n${got.map(line).join("\n")}` : `Nothing for ${label(use)}, but these cost less:`;
     if (fill.length) text += (got.length ? `\n**${fill.length} more that cost less to start:**` : "") + "\n" + fill.map((x, i) => line(x, got.length + i)).join("\n");
-    if (c && items.length < want) text += `\nThat's all I have that fits.`; return { text: text + "\nSay a number to hear more about it.", more: ["Tell me about number 1", ...(shelf.rest.length ? ["Show more ideas"] : [])] };
+    if (c && items.length < want) text += `\nThat's all I have that fits.`; return { text: text + "\nSay a number to hear more about it.", more: ["Tell me about number 1", "Show more ideas"] };
   }
   function nav(q) {
     const l = q.toLowerCase(), t = /\b(asset|hustle|idea)/.test(l) ? "assets" : /\b(night|bedtime|story|chapter)/.test(l) ? "night" : /\b(income|goal|5k)\b/.test(l) ? "plan" : /\b(dca|buy plan)\b/.test(l) ? "btc" : /\bplan\b/.test(l) ? "plan" : /\b(btc|bitcoin|main|home|chart|first|price)\b/.test(l) && !/\b(refresh|reload|update|latest|newest|sync)\b/.test(l) ? "btc" : null;
@@ -368,6 +380,7 @@
       if (p.kind !== "undo") pending = null;
     }
     if (forced === "undo") return { text: "There's nothing to undo.", more: [] };
+    await recall().catch(() => {});
     if (!forced) { const i = await ideaTurn(q).catch(() => null); if (i) { last = "idea"; return i; } }
     const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
     // "what is passive income": a plain definition. Words that also have a live number on the page go to the network instead.
@@ -419,13 +432,13 @@
     try { a = await answer(q, o.run); } catch (e) { console.error(e); a = { text: "I couldn't load. Check your connection, then try again.", more: [q] }; }
     bubble("ai", a.text, a.src); chips(a.more.filter((x) => x !== q)); down();
     if (mine.getBoundingClientRect().top < log.getBoundingClientRect().top) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; // long answer: start at its top
-    msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text, src: a.src }]; store(sessionStorage, LS, msgs); busy = false;
+    msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text, src: a.src }]; store(sessionStorage, LS, msgs); remember(); busy = false;
     if (speak || o.aloud) say(a.text);
   }
   $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); };
   $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
   $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
-  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = shelf = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
+  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = shelf = null; seen = new Set(); remember(); store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
   $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
   $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
   window.__ask = { classify: async (q) => classify(q, await loadNet()), answer };
