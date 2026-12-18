@@ -1,6 +1,7 @@
 // Ask: a small on-device assistant for BTC TRACKER. No server and no account.
 // A tiny neural network (data/chat-model.bin) works out what was asked; the answer is
-// then built from the page's own numbers, so it can't invent a price.
+// then built from the page's own numbers, so it can't invent a price. General questions
+// ("what is ice cream") are looked up on Wikipedia, which needs no key or account.
 (function () {
   const CSS = `
 #cbOpen{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:11;min-height:48px;padding:0 16px;border-radius:24px;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
@@ -12,7 +13,7 @@
 #cbLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 #cb .m{max-width:88%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
 #cb .m.user{align-self:flex-end;background:var(--btc);color:#111;white-space:pre-wrap}#cb .m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
-#cb .m p{margin:0 0 8px}#cb .m p:last-child,#cb .m ul:last-child{margin-bottom:0}#cb .m ul{margin:0 0 8px;padding-left:18px}
+#cb .m p{margin:0 0 8px}#cb .m p:last-child,#cb .m ul:last-child{margin-bottom:0}#cb .m ul{margin:0 0 8px;padding-left:18px}#cb .m .src{display:inline-block;padding:6px 0 2px;font-size:13px}
 .cbChips{display:flex;flex-wrap:wrap;gap:8px}.cbChips button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500;text-align:left}
 #cbForm{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--line)}
 #cbIn{flex:1;min-width:0;margin:0;padding:10px;font-size:16px;resize:none;border-radius:10px}
@@ -48,13 +49,13 @@
     });
   }
   const log = $("cbLog"), down = () => { log.scrollTop = log.scrollHeight; };
-  function bubble(cls, text) { const d = document.createElement("div"); d.className = "m " + cls; cls === "ai" ? fill(d, text) : (d.textContent = text); log.append(d); return d; }
+  function bubble(cls, text, src) { const d = document.createElement("div"); d.className = "m " + cls; cls === "ai" ? fill(d, text) : (d.textContent = text); if (src && /^https:\/\/en\.wikipedia\.org\//.test(src.url)) { const a = document.createElement("a"); a.href = src.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Wikipedia: " + src.title; a.className = "src"; d.append(a); } log.append(d); return d; }
   function chips(list) { // each item is a question, or [label, action]
     if (!list.length) return; const c = document.createElement("div"); c.className = "cbChips";
     list.forEach((q) => { const b = document.createElement("button"); b.type = "button"; b.textContent = Array.isArray(q) ? q[0] : q; b.onclick = () => (Array.isArray(q) ? send(q[0], { run: q[1] }) : send(q)); c.append(b); });
     log.append(c);
   }
-  function draw() { log.textContent = ""; msgs.forEach((m) => bubble(m.who, m.text)); if (!msgs.length) { bubble("ai", "Hey. Ask me about BTC, your buys, your plan or your goals."); chips(ASK); } down(); }
+  function draw() { log.textContent = ""; msgs.forEach((m) => bubble(m.who, m.text, m.src)); if (!msgs.length) { bubble("ai", "Hey. Ask me about BTC, your buys, your plan or your goals."); chips(ASK); } down(); }
 
   // ---------- The neural network ----------
   let net = null, netWait = null;
@@ -161,7 +162,7 @@
     [/\bbear/, "A **bear market** is a long stretch of falling prices. In BTC's last two, the price fell about 80% over roughly a year."], [/\bbull (trap)/, "A **bull trap** is a short bounce that looks like a recovery, then falls again."], [/\bbull/, "A **bull market** is a long stretch of rising prices."],
     [/\bdead cat/, "A **dead cat bounce** is a quick jump in the middle of a bigger fall. It looks like a recovery but doesn't last."], [/\bath\b|all time high/, "**ATH** means all-time high, the highest price ever."],
     [/\bdrawdown/, "A **drawdown** is how far the price has fallen from its last top. $100 down to $60 is a 40% drawdown."], [/\bhodl/, "**HODL** started as a typo for \"hold\". It means keeping your BTC through the ups and downs."],
-    [/\b(satoshi nakamoto|who (is|was) satoshi|who (made|created|invented))/, "**Satoshi Nakamoto** is the name used by whoever created Bitcoin in 2008. Nobody knows for sure who it was."], [/\b(satoshis?|sats?)\b/, "A **satoshi**, or sat, is the smallest piece of a bitcoin. There are 100 million in one BTC."],
+    [/\b(satoshi nakamoto|who (is|was) satoshi|who (made|created|invented) (btc|bitcoin|it|crypto)\b)/, "**Satoshi Nakamoto** is the name used by whoever created Bitcoin in 2008. Nobody knows for sure who it was."], [/\b(satoshis?|sats?)\b/, "A **satoshi**, or sat, is the smallest piece of a bitcoin. There are 100 million in one BTC."],
     [/\b(seed phrase|recovery phrase)/, "A **seed phrase** is 12 or 24 words that unlock a wallet. Anyone who has it can take the coins. Never type it into a website or share it, with anyone."], [/\bprivate key/, "A **private key** is the secret code that lets you spend your coins. Whoever has it controls them."],
     [/\b(cold (storage|wallet)|hardware wallet|ledger)/, "**Cold storage** keeps your keys offline, often on a small device called a hardware wallet. It's harder to hack, but if you lose the recovery words, the coins are gone."], [/\bwallets?\b/, "A **wallet** holds the keys to your coins. Hot wallets are online and easy. Cold wallets are offline and safer."],
     [/\b(mining|miners?|hash ?rate)/, "**Mining** is how new BTC is made. Computers race to add the next block of transactions, and the winner gets paid in BTC. Hash rate is how much computing power is racing."], [/\b(blockchain|node|fork|mempool)/, "A **blockchain** is a shared list of every transaction, copied across thousands of computers so no one person can change it."],
@@ -218,20 +219,66 @@
     simple(s) { if (!s.price || isNaN(s.value) || isNaN(s.trend)) return none("the numbers"); const h = hold(s), f = s.market && s.market.fng; return `BTC is **${usd(s.price)}**.\n- It looks **${s.value >= 70 ? "cheap" : s.value >= 40 ? "about normal" : "expensive"}** next to past cycles.\n- The price has been **${s.trend >= 60 ? "climbing" : s.trend >= 40 ? "steadying" : "falling"}** lately.` + (f ? `\n- People feel **${f.label.toLowerCase()}**.` : "") + `\n- The tracker says **${s.signal.label}**.` + (h.n ? `\n- Your buys are ${h.btc * s.price >= h.spent ? "up" : "down"} ${share(h.btc * s.price / h.spent - 1)}.` : ""); },
     goal() { const t = $("pTotal"), g = $("pGap"), n = document.querySelectorAll("#pStreams .stream").length; return t ? `In your worst month you'd bring in **${t.textContent}**. ${g.textContent}.\nYou have ${n || "no"} side income ${n === 1 ? "source" : "sources"} saved. You can change these on the Plan tab.` : none("your income plan"); },
     night() { const x = (q) => { const e = document.querySelector("#nChapter " + q); return e ? e.textContent.trim() : ""; }, open = [...document.querySelectorAll("#nGoals .gl:not(.done)")].map((e) => e.textContent.replace(/[×✕]/g, "").trim()).filter(Boolean).slice(0, 3), goal = document.querySelector("#nChapter .ngoal span"); return x(".ntitle") ? `Tonight's chapter is **${x(".ntitle")}**. ${x(".nmeta")}.\n${$("nStreak").textContent}.` + (goal ? `\n**Goal for tomorrow:** ${goal.textContent.replace("Your goal for tomorrow", "").trim()}` : "") + (open.length ? `\n**Still open:**\n${open.map((g) => "- " + g).join("\n")}` : "") : none("tonight's chapter"); },
-    define(s, q) { const t = TERMS.find((x) => x[0].test(q.toLowerCase())); return t ? t[1] : "I don't have that word yet. I know terms like DCA, halving, ETF, realized price, limit order and cold storage."; },
     worry(s) { const h = hold(s); return "That sounds rough, and lots of people feel it when prices fall. You don't have to decide anything today.\n- Close the chart for a while. Checking more won't change it.\n- If you put in money you need for rent or bills, take care of those first.\n- Talk it over with someone you trust." + (h.n && s.price && h.btc * s.price < h.spent ? `\nFor the facts: you're down ${usd(h.spent - h.btc * s.price)} on paper right now.` : "") + "\nIf it keeps weighing on you, talking to a counselor can really help."; },
     joke: () => pick(JOKES),
     hello: (s) => pick(["Hey.", "Yo.", "What's good."]) + (s.price ? ` BTC is at **${usd(s.price)}**.` : "") + " What do you want to know?",
     thanks: () => pick(["Anytime.", "Got you.", "No problem."]), bye: () => pick(["Later.", "Take it easy.", "Night. I'll be here."]),
-    who: () => "I'm a small AI built into your tracker. I'm not ChatGPT. A tiny neural network on this device works out what you're asking, and I answer from your tracker's numbers.\nWhat you type stays on this device. If you use the mic, your browser may send the audio to Apple or Google to turn it into text.\nIn testing I was right about 9 times out of 10, so double-check anything important.",
-    help: () => "You can ask me about:\n- The price, signal, scores and past cycles\n- Why it moved, coming events, ETF flows, fear and greed\n- Your buys, your plan and feedback on both\n- Math, like \"what if BTC hits 100k\"\n- Your $5K goal, tonight's chapter or a side hustle idea\n- What a word means\nI can also save a buy (\"I bought $50 at 47k\") or open a tab.",
-    time: () => `It's ${new Date().toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}.`,
-    other: (s, q) => (OTHERCOIN.test(q.toLowerCase()) ? "I only track Bitcoin, so I don't have that one." : "That's outside what I know. I only cover your tracker: BTC, your buys, your plan and your goals.")
+    who: () => "I'm a small AI built into your tracker. I'm not ChatGPT. A tiny neural network on this device works out what you're asking, and I answer from your tracker's numbers.\nWhat you type stays on this device, with two exceptions. General questions get looked up on Wikipedia, and if you use the mic, your browser may send the audio to Apple or Google to turn it into text.\nIn testing I understood about 9 out of 10 questions, so double-check anything important.",
+    help: () => "You can ask me about:\n- The price, signal, scores and past cycles\n- Why it moved, coming events, ETF flows, fear and greed\n- Your buys, your plan and feedback on both\n- Math, like \"what if BTC hits 100k\"\n- Your $5K goal, tonight's chapter or a side hustle idea\n- What a word means, or quick facts like \"how tall is the Eiffel Tower\"\nI can also save a buy (\"I bought $50 at 47k\") or open a tab.",
+    time: () => `It's ${new Date().toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}.`
   };
+  // ---------- Looking things up ----------
+  const subject = (q) => q.toLowerCase().replace(/’/g, "'").replace(/[?!.,]+/g, " ").replace(/^\s*(?:(?:hey|yo|ok|okay|so|um|and|please|alexa|bro|but)\s+)*/, "")
+    .replace(/^(?:can|could|will) (?:you|u) /, "").replace(/^do (?:you|u) know (?=what|who|where|when|about)/, "").replace(/^(?:do (?:you|u) know about|tell me (?:all )?about|teach me about|explain|define|look ?up|search(?: for)?|google|info on|whats up with)\s+/, "")
+    .replace(/^(?:what|who|where|when|which)(?:'?s| is| are| was| were| does| do| did)?\s+/, "").replace(/\s+(?:mean|means|stand for|exactly|anyway|rn|right now|bro|please|pls|to me)\s*$/, "").replace(/^(?:a|an|the|some)\s+/, "").replace(/\s+/g, " ").trim();
+  const FACT = /^\W*(?:(?:hey|yo|ok|okay|so|um|and|please|alexa|bro)\s+)*(?:do (?:you|u) know |can (?:you|u) )?(?:what|who|where|when|which|why|how (?:tall|old|big|far|many|long|deep|fast|high|heavy|hot|cold|large|wide|do(?:es)?(?! i\b)|did|is|are)\b|tell me about|define|explain|look ?up|search|google|teach me)/i;
+  const CANT = /^\W*(?:(?:can|could) (?:you|u) |please |go )?(?:play|call|text|message|email|send|set|turn|remind|order|book|buy me|draw|translate|navigate|take a|start|stop|pause|skip|sing|roll|flip)\b|\b(?:weather|forecast for|umbrella|(?:rain|snow)(?:ing)? (?:today|tonight|tomorrow|this week|on)|going to rain|gonna rain|is it (?:raining|snowing|cold|hot)|traffic|near me|nearest|closest|who won|who'?s winning|score of|final score|playing (?:tonight|next)|next game|tickets?)\b/i;
+  async function wiki(params) {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 7000);
+    try {
+      const u = "https://en.wikipedia.org/w/api.php?" + new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", redirects: "1", prop: "extracts|pageprops", exintro: "1", explaintext: "1", exlimit: "3", ppprop: "disambiguation", ...params });
+      const pages = ((await (await fetch(u, { signal: stop.signal })).json()).query || {}).pages || [];
+      return pages.filter((x) => x.extract && !(x.pageprops && "disambiguation" in x.pageprops)).sort((a, b) => (a.index || 0) - (b.index || 0));
+    } finally { clearTimeout(t); }
+  }
+  const sentences = (x) => (x.replace(/\s*\([^()]*(?:[\u0250-\u02af\u02c8]|\b[A-Z]{2,}-|French:|Latin:|pronounced)[^()]*\)/g, "").replace(/\s+/g, " ").match(/.+?[.!?]["”']?(?=\s+["“(]?[A-Z0-9]|$)/g) || [x]).reduce((a, t) => { if (a.length && /(?:\b(?:[A-Z]|Dr|Mr|Mrs|Ms|St|Jr|Sr|Inc|vs|No|U\.S|c|ca|approx))\.$/.test(a[a.length - 1])) a[a.length - 1] += t; else a.push(t.trim()); return a; }, []);
+  const ASIDE = new Set("what whats who whos where when which why how does do did is are was were the a an of in on to for and or it its that this many much long about you me tell can have has with from".split(" "));
+  async function lookup(q) {
+    const sub = subject(q), how = /\b(how|when|where|why)\b/i.test(q), bare = !FACT.test(q); if (sub.length < 2) return null;
+    let page = null, pages = how ? [] : await wiki({ titles: sub }); page = pages[0];
+    const keys = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !ASIDE.has(w) && w.length > 2);
+    if (!page && !bare) { pages = await wiki({ generator: "search", gsrsearch: how ? keys.join(" ") : sub, gsrlimit: "3" }); page = pages.find((x) => keys.some((k) => x.title.toLowerCase().includes(k.replace(/s$/, "")))); }
+    if (!page) return null;
+    const all = sentences(page.extract), title = page.title.toLowerCase(), extra = keys.filter((k) => !title.includes(k.replace(/s$/, "")));
+    const hint = /\bwhen\b|\bhow old\b/i.test(q) ? /\b(1\d{3}|20\d\d)\b/ : /\bhow (tall|high|big|long|deep|far|fast|heavy|wide|large)\b/i.test(q) ? /\d[\d,.]*\s*(?:m|metres?|meters?|ft|feet|km|mi|miles?|kg|lb|mph)\b/ : /\bhow many\b/i.test(q) ? /\d/ : null;
+    let best = 0, at = 0; if (how && (extra.length || hint)) all.slice(0, 14).forEach((t, i) => { const l = t.toLowerCase(), n = extra.filter((k) => l.includes(k)).length * 2 + (hint && hint.test(t) ? 2 : 0); if (n > best) { best = n; at = i; } });
+    const show = at > 0 ? [all[at]] : all.slice(0, 2), src = { title: page.title, url: "https://en.wikipedia.org/?curid=" + page.pageid };
+    reading = { rest: at > 0 ? all.filter((t, i) => i !== at) : all.slice(2), src };
+    return { text: show.join(" ").slice(0, 600), src, more: reading.rest.length ? ["Tell me more"] : [] };
+  }
+  let reading = null, ideas = null;
+  const getIdeas = async () => (ideas = ideas || (await (await fetch("data/ideas.json")).json()).ideas);
+  const card = (x) => `**${x.name}**\n${x.pays}\n- **To start:** ${x.cost}\n- **Money:** ${x.money}\n- **Risk:** ${x.risk}\nThe Assets tab has the steps.`;
+  const ALSO = [[/\bfreelanc|\bweb ?(?:design|sites?|dev)/, /^Websites/, "**Freelancing** is doing paid jobs for clients instead of working for one boss. You pick the work and set the price, but the money isn't steady and you handle your own taxes. The closest idea on your list:\n"], [/\b(?:car ?wash|detailing|detail cars)/, /detailing/], [/\bvending/, /^Used vending/], [/\bturo\b/, /^Car on Turo/], [/\b(?:flip|flipping|resell|reselling|thrift)/, /^Thrift/], [/\betsy|printables/, /^Etsy/], [/\b(?:dog ?walk|pet ?sit|rover)/, /^Pet/], [/\b(?:lawn|mowing|mow|landscap)/, /^Lawn mowing/], [/\bpressure ?wash|power ?wash/, /^Pressure/], [/\bairbnb|bounce house/, /^Bounce/], [/\bnotary/, /notary/], [/\b3d print/, /^3D/], [/\bfood truck|food trailer/, /^Food/], [/\bsaas\b/, /SaaS/], [/\bautomation|ai agency/, /^AI auto/], [/\batms?\b/, /^ATM/], [/\bmoving help|\bmovers?\b/, /^Moving/], [/\bjunk removal/, /^Junk/], [/\b(?:t ?shirts?|custom shirts|merch)/, /shirts/]];
+  async function ideaFor(q) { const a = ALSO.find((x) => x[0].test(q.toLowerCase())); if (!a) return null; const x = (await getIdeas()).find((i) => a[1].test(i.name)); return x ? (a[2] || "") + card(x) : null; }
+  function term(q) { // the glossary, unless the word is only a small part of what was asked ("gas station")
+    const sub = subject(q).replace(/\b(people|crypto|trading|traders?|when|say|by|of|in|a|the|work|even|how|does|is|called)\b/g, " ").replace(/\s+/g, " ").trim() || q.toLowerCase(), t = TERMS.find((x) => x[0].test(q.toLowerCase())); if (!t) return null;
+    const hit = q.toLowerCase().match(t[0])[0]; return { text: t[1], strong: hit.length >= sub.length * .5 || /\b(btc|bitcoin|difference|order)\b/.test(q.toLowerCase()) };
+  }
+  async function general(q, weak) {
+    const own = await ideaFor(q).catch(() => null); if (own) return { text: own, more: ["Give me another idea"] };
+    if (CANT.test(q)) return { text: "I can't do that from here. I can look up facts, but I can't see live weather or scores, or control your phone.", more: ASK.slice(0, 3) };
+    const price = OTHERCOIN.test(q.toLowerCase()) && /\b(at|price|worth|cost|trading|buy|sell|stock|share|above|below|up|down|how much)\b/i.test(q); if (price) return { text: "I only track Bitcoin's price, so I don't have that one.", more: ["What's the price?"] };
+    if (FACT.test(q) || q.trim().split(/\s+/).length <= 4) {
+      try { const f = await lookup(q); if (f) { last = "wiki"; return f; } } catch (e) { if (weak) return { text: weak, more: [] }; return { text: "I couldn't reach Wikipedia. Check your connection, then try again.", more: [q] }; }
+    }
+    if (weak) return { text: weak, more: [] };
+    return { text: "I don't have a good answer for that. I'm best with your tracker and quick facts, like \"what is freelancing\" or \"how tall is the Eiffel Tower\".", more: ASK.slice(0, 3) };
+  }
   async function idea(q) {
-    let d; try { d = await (await fetch("data/ideas.json")).json(); } catch (e) { return none("the ideas list"); }
+    let d; try { d = { ideas: await getIdeas() }; } catch (e) { return none("the ideas list"); }
     const m = money(digits(q)), cap = [["b1", 50], ["b2", 300], ["b3", 500], ["b4", 1000], ["b5", 3000], ["b6", 1e9]], b = m ? (cap.find((x) => m <= x[1]) || cap[5])[0] : null, list = d.ideas.filter((x) => (b ? x.b === b : x.b === "b1" || x.b === "b2") && x.name !== idea.last);
-    const x = pick(list.length ? list : d.ideas); idea.last = x.name; return `**${x.name}**\n${x.pays}\n- **To start:** ${x.cost}\n- **Money:** ${x.money}\n- **Risk:** ${x.risk}\nThe Assets tab has the steps.`;
+    const x = pick(list.length ? list : d.ideas); idea.last = x.name; return card(x);
   }
   function nav(q) {
     const l = q.toLowerCase(), t = /\b(asset|hustle|idea)/.test(l) ? "assets" : /\b(night|bedtime|story|chapter)/.test(l) ? "night" : /\b(income|goal|5k)\b/.test(l) ? "plan" : /\b(dca|buy plan)\b/.test(l) ? "btc" : /\bplan\b/.test(l) ? "plan" : /\b(btc|bitcoin|main|home|chart|first|price)\b/.test(l) && !/\b(refresh|reload|update|latest|newest|sync)\b/.test(l) ? "btc" : null;
@@ -271,13 +318,17 @@
     const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
     let t = forced || CANON.get(low.trim()), rank = null;
     if (!t) { rank = classify(q, await loadNet()); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
+    if (rank && t !== "other" && t !== "define" && rank[0][1] < .6 && !/\b(btc|bitcoin|my|signal|buy|sell|market|price|plan|cycle|it)\b/.test(low) && (FACT.test(q) || (await ideaFor(q).catch(() => null)))) { const g = await general(q); if (g.src || /^\*\*/.test(g.text)) return g; }
+    if (t === "define") { const d = term(q); if (d && d.strong) return { text: d.text, more: [QUESTION.signal] }; return general(q, d && d.text); }
+    if (t === "other") return general(q);
     if (rank && rank[0][1] < .4) { const opts = rank.filter((r) => QUESTION[r[0]]).slice(0, 3).map((r) => QUESTION[r[0]]); return { text: "I'm not sure what you meant. Was it one of these?", more: opts }; }
     if (t === "repeat") { const p = [...msgs].reverse().find((x) => x.who === "ai"); return { text: p ? p.text : "I haven't said anything yet.", more: [] }; }
+    if (t === "more" && last === "wiki" && reading) { const a = reading.rest.splice(0, 3); return a.length ? { text: a.join(" ").slice(0, 800), src: reading.src, more: reading.rest.length ? ["Tell me more"] : [] } : { text: "That's all I have. Tap the link for the full page.", src: reading.src, more: [] }; }
     if (t === "more") { t = last ? NEXT[last] || "simple" : "simple"; }
     if (t === "nav") return nav(q); if (t === "logbuy") return logbuy(q, s);
-    if (!["hello", "thanks", "bye", "who", "help", "time", "other", "define"].includes(t)) last = t;
+    if (!["hello", "thanks", "bye", "who", "help", "time"].includes(t)) last = t;
     if (t === "idea") return { text: await idea(q), more: ["Give me another idea", QUESTION.goal] };
-    return { text: SAY[t](s, q), more: t === "other" || t === "hello" ? ASK.slice(0, 3) : t === "help" ? [QUESTION.simple, QUESTION.feedback, QUESTION.idea] : moreFor(t) };
+    return { text: SAY[t](s, q), more: t === "hello" ? ASK.slice(0, 3) : t === "help" ? [QUESTION.simple, QUESTION.feedback, QUESTION.idea] : moreFor(t) };
   }
 
   // ---------- Voice ----------
@@ -289,7 +340,7 @@
   }
   function voiceButton() { const b = $("cbVoice"); b.hidden = !canSpeak; b.textContent = speak ? "🔊" : "🔈"; b.setAttribute("aria-pressed", speak); }
   $("cbVoice").onclick = () => { speak = !speak; store(localStorage, LS + ":speak", speak); if (!speak && canSpeak) speechSynthesis.cancel(); voiceButton(); foot(speak ? "Answers will be read out loud." : ""); };
-  const foot = (t) => { $("cbFoot").textContent = t || "Runs on this device. Can be wrong. Not financial advice."; };
+  const foot = (t) => { $("cbFoot").textContent = t || "Runs on this device. General facts come from Wikipedia. Can be wrong. Not financial advice."; };
   if (Rec) {
     $("cbMic").hidden = false;
     $("cbMic").onclick = () => {
@@ -307,15 +358,15 @@
     if (!msgs.length) log.textContent = ""; log.querySelectorAll(".cbChips").forEach((e) => e.remove());
     const mine = bubble("user", q); down(); let a;
     try { a = await answer(q, o.run); } catch (e) { console.error(e); a = { text: "I couldn't load. Check your connection, then try again.", more: [q] }; }
-    bubble("ai", a.text); chips(a.more.filter((x) => x !== q)); down();
+    bubble("ai", a.text, a.src); chips(a.more.filter((x) => x !== q)); down();
     if (mine.getBoundingClientRect().top < log.getBoundingClientRect().top) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; // long answer: start at its top
-    msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text }]; store(sessionStorage, LS, msgs); busy = false;
+    msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text, src: a.src }]; store(sessionStorage, LS, msgs); busy = false;
     if (speak || o.aloud) say(a.text);
   }
   $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); };
   $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
   $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
-  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
+  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
   $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
   $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
   window.__ask = { classify: async (q) => classify(q, await loadNet()), answer };
