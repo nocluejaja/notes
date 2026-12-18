@@ -422,6 +422,71 @@
     if (!/\b(business(es)?|hustles?|start|open|get into|profitable|legit|scam|worth|money|idea)\b/.test(l)) return null;
     try { return (await wikiTake(sub)) || { text: `I don't know enough about **${sub}** to have an opinion. I can weigh any idea on my list, or anything with a Wikipedia page.`, more: ["Give me 5 ideas", "What's the best idea under $100?"] }; } catch (e) { return { text: "I couldn't reach Wikipedia to read up on that. Check your connection, then try again.", more: [q] }; }
   }
+  // ---------- Talking about one idea: "what is honey 22", "how do I start it", "do I need a license" ----------
+  const flatten = (t) => " " + (t.toLowerCase().replace(/[’']/g, "").match(/[a-z0-9]+/g) || []).join(" ") + " ";
+  const OFFIDEA = /\b(btc|bitcoin|crypto|signal|halving|my (buys?|plan|btc|bag|goal|habits)|bought|events?|price of|fear|etfs?|nasdaq|fed|forecast|trend)\b/;
+  function unnumber(q) { // swap a list number for the idea it points to
+    if (last !== "idea" || !shelf || /^\W*\d{1,2}\W*$/.test(q)) return q; const l = q.toLowerCase();
+    if (OFFIDEA.test(l) || /\b(more|ideas|hustles|list|give|top|next|others?|another|under|over|below|budget|around|between|bucks|dollars|percent|hours?|days?|weeks?|months?|years?|people|jobs?)\b|[$%]/.test(l)) return q;
+    const says = (ideas || []).some((x) => flatten(q).includes(flatten(x.name)) && (shelf.items.includes(x) || x.name.length > 4));
+    return q.replace(/(?:\b(?:number|no\.?|idea|option)\s*|#\s*)?\b(\d{1,2})(?:st|nd|rd|th)?\b(?:\s+one\b)?/gi, (m, n) => { if (says) return ""; const x = shelf.items[n - 1]; if (!x) return m; const name = flatten(x.name).trim(); return words(x.name).some((w) => words(q).includes(w)) ? "" : name; });
+  }
+  const ASPECT = [["cost", /\b(how much (is|does|do|would|will|to|money (do|would|does))|costs?|price|expensive|afford|startup|investment)\b/], ["earn", /\b(how much .*(make|earn|profit|charge)|earn(ings?)?|profit(able)?|income|(make|making) (money|bank)|(can|could|do|would) (i|you|u) make|charge|pay(s|ing)? (well|off)|break ?even)\b/], ["start", /\b(how (do|would|can|should|to) ?(i|you|u)? ?(start|begin|do|get (into|started)|set)|steps?|get started|where do i (start|begin)|what do i do first|walk me through)\b/],
+    ["risk", /\b(risks?|risky|dangerous|danger|safe|go wrong|downsides?|catch|problems?|worst)\b/], ["license", /\b(licen[sc]es?|permits?|legal|illegal|allowed|laws?|rules|certified|certification|llc)\b/], ["tax", /\b(tax(es)?|irs)\b/], ["insurance", /\b(insurance|insured|liable|liability)\b/], ["car", /\b(need|have|without|require)\b.*\b(car|truck|van|vehicle|drive)\b/], ["home", /\b((from|at) home|at my house|in my (garage|kitchen|apartment|room))\b/], ["season", /\b(season(al)?|winter|summer|year round|what time of year|right now|christmas)\b/], ["customers", /\b(customers?|clients?|advertise|marketing|find people|who (pays|buys|would pay))\b/]];
+  const FILL = new Set("what whats is are it this that one the a an of to for on in with about tell me more explain show open pick do does did i you u can could would should need have how much many hey yo ok please so and or like mean means exactly even thing idea number would be will my get also then actually lol bro compare someone person who".split(" ").flatMap((w) => [w, stem(w)]));
+  function aspects(x, keys) {
+    const t = (c) => x.tags.includes(c), src = [], f = (c) => { const y = facts.find((z) => z.tag === c); if (y && !src.includes(y)) src.push(y); return y ? `${y.text} (${y.name})` : ""; }, out = [];
+    const say = {
+      cost: () => `**To start:** ${x.est ? `about ${x.cost}. That's my estimate, so check prices near you.` : x.cost + "."}`,
+      earn: () => `**Money:** ${x.est ? `${x.pays} I don't have real earnings numbers for it.` : x.money}${x.hi <= 3000 ? ` As an example, if you cleared $50 a job, it would take ${Math.ceil(x.hi / 50)} job${x.hi > 50 ? "s" : ""} to earn back ${usd(x.hi)}.` : ""}`,
+      start: () => x.steps ? `**How to start:**\n${x.steps.map((y, i) => `${i + 1}. **${y[0]}:** ${y[1]}`).join("\n")}` : `**First step:** ${x.first}\nThen do it for two or three people, write down your hours and costs, and set your price from that.`,
+      risk: () => `**Main risk:** ${x.risk}`,
+      license: () => { const c = ["d", "f", "z", "u", "x", "l"].find(t); return c ? `**Rules:** ${f(c)}${c === "l" ? "" : " Check your city and state too."}` : `**Rules:** I don't know of a special license for this one, but I can't see your local rules. ${f("l")}`; },
+      tax: () => `**Taxes:** ${f("tax")}`, insurance: () => `**Insurance:** ${f("p")}`,
+      car: () => `**Getting around:** ${t("t") ? "You'd want a truck or trailer." : t("v") ? "You'd want a car, since you go to the customer." : "You can likely do this one without a car."}`,
+      home: () => `**From home:** ${t("h") || t("o") ? "Yes, you can do most of it from home." : "Not really. The work happens somewhere else."}`,
+      season: () => `**Season:** ${t("w") ? "It's mostly a winter or holiday thing." : t("s") ? "It's mostly a warm-weather thing." : "It isn't tied to a season."}`,
+      customers: () => `**Customers:** ${t("b") ? "Businesses pay for this one, so walk in or call a few." : "Start with people you know, then local groups."} ${x.pays}`
+    };
+    keys.forEach((k) => out.push(say[k]())); picked = x;
+    const next = [["start", "How do I start it?"], ["risk", "What's the risk?"], ["license", "Do I need a license?"], ["earn", "How much could it make?"]].filter((y) => !keys.includes(y[0])).slice(0, 2).map((y) => y[1]);
+    return { text: `**${x.name}**\n${out.join("\n")}`, src: cite(src), more: [...next, "What do you think of it?"] };
+  }
+  async function about(q) { // null when this isn't about one idea
+    const l = digits(q).toLowerCase().replace(/[’']/g, ""); const here = last === "idea", all = await getIdeas(), fl = flatten(l);
+    let keys = ASPECT.filter((a) => a[1].test(l)).map((a) => a[0]); if (keys.includes("earn")) keys = keys.filter((k) => k !== "cost" || /\b(cost|start)/.test(l));
+    const named = all.filter((x) => { const n = flatten(x.name); return fl.includes(n) && (here || n.trim().includes(" ")); }).sort((x, y) => y.name.length - x.name.length); let x = named[0]; if (OFFIDEA.test(l) && !x) return null;
+    if (/\b(compare|difference between|versus|vs|or|better)\b/.test(l) && named.length > 1) return rank3(named.slice(0, 3), null, "Comparing those,");
+    if (/\b(ideas|hustles|list|more ideas|others?|another)\b/.test(l) && !x) return null;
+    const rest = words(fl).filter((w) => !FILL.has(w) && !/^\d+$/.test(w)), left = rest.filter((w) => !keys.length || !/^(cost|much|pric|expensiv|afford|startup|invest|earn|profit|profitabl|incom|charg|pay|wel|off|break|even|step|first|begin|walk|through|risk|risky|danger|dangerou|saf|go|wrong|downsid|catch|problem|worst|licen|license|licens|licenc|licence|permit|legal|illegal|allow|law|rul|certifi|certification|llc|tax|ir|insur|insurance|insuranc|liabl|liability|car|truck|van|vehicl|driv|requir|without|hom|hous|garag|kitchen|apartm|apartment|room|season|seasonal|wint|sum|year|round|tim|right|now|christma|custom|client|advertis|market|find|who|buy|bank|set)$/.test(w));
+    if (!x && here && shelf && left.length) { const hit = shelf.items.map((i) => [i, left.filter((w) => words(i.name).includes(w)).length]).filter((y) => y[1] === left.length); if (hit.length === 1 || (hit.length && keys.length)) x = hit[0][0]; }
+    if (!x && keys.length && left.length >= (here ? 1 : 2)) { const i = await findIdea(left.join(" ")); if (i && left.every((w) => words(i.name).includes(w))) x = i; }
+    if (!x && here && picked && keys.length && !left.length) x = picked;
+    if (!x) return null; if (keys.length) return aspects(x, keys.slice(0, 3));
+    const own = words(x.name), odd = left.filter((w) => !own.includes(w)); picked = x;
+    if (!here && odd.length) return null;
+    return { text: (odd.length ? "I'm not sure about that part, but here's what I have.\n" : "") + card(x), more: ["How do I start it?", "What do you think of it?", "Show more ideas"] };
+  }
+  async function fits(q) { // "I like cooking", "something with bikes", "I have a garage": search inside every idea
+    const l = q.toLowerCase().replace(/[’']/g, ""), m = l.match(/\b(?:something|anything|ideas?|hustles?|business(?:es)?|one|ones|jobs?) (?:with|for|about|involving|using|around|where i|that uses?)\s+(.+)|\bi(?:m| am)? (?:like|love|enjoy|have|own|got|know|know how to|into|good at|really good at|really like|really into)\s+(.+)|\b(?:good|great) at\s+(.+)/); if (!m || OFFIDEA.test(l) || budget(digits(l)) || /\b(i have (a )?(question|no)|i like (it|that|this)|i love (you|it|that))\b/.test(l)) return null;
+    if (last !== "idea" && !/\b(ideas?|hustles?|business(es)?|gigs?|money|earn|side)\b/.test(l)) return null;
+    const want = [...new Set(words(m[1] || m[2] || m[3]))].filter((w) => !FILL.has(w) && !/^(lot|few|old|new|extra|spar|free|tim|can|use|using|work|lov|lik|me|give|idea|there|any)$/.test(w)); if (!want.length) return null;
+    const all = await getIdeas(), body = all.map((x) => [x, new Set(words(x.name)), new Set(words(`${x.pays} ${x.first || ""}`))]), df = (w) => body.filter((y) => y[1].has(w) || y[2].has(w)).length;
+    let ws = want.map((w) => [w, 1]); if (!want.some(df)) { const n = await loadNet().catch(() => null); if (n) want.forEach((w) => near(n, m[1] || m[2] || m[3]).forEach(([v, c]) => ws.push([v, c]))); }
+    const hit = body.map(([x, a, b]) => [x, ws.reduce((t, [w, c]) => t + (a.has(w) ? 2 * c : b.has(w) ? c : 0) / Math.sqrt(1 + df(w)), 0)]).filter((y) => y[1] > 0).sort((y, z) => z[1] - y[1] || weigh(z[0]).raw - weigh(y[0]).raw).map((y) => y[0]); if (!hit.length) return null;
+    const items = hit.slice(0, 5); items.forEach((x) => seen.add(x.name)); shelf = { items, rest: hit.slice(5), b: null, kind: null };
+    return { text: `${items.length === 1 ? "This one fits" : "These fit"} that best:\n${items.map((x, i) => `${i + 1}. **${x.name}:** ${short(x)}`).join("\n")}\nSay a number to hear more, or ask me which one is best.`, more: items.length > 1 ? ["Which one is best?", "Show more ideas"] : ["Tell me about number 1"] };
+  }
+  function near(n, text) { // words with a close meaning, from the word vectors already on the device
+    const out = [], len = (r) => { let t = 0; for (let d = 0; d < n.dim; d++) t += n.emb[r * n.dim + d] ** 2; return Math.sqrt(t) || 1; };
+    norm(text).filter((w) => n.ix.has(w) && !STOP.has(w) && !FILL.has(w)).forEach((w) => { const a = n.ix.get(w), la = len(a), top = []; n.ix.forEach((r, v) => { if (r === a) return; let t = 0; for (let d = 0; d < n.dim; d++) t += n.emb[a * n.dim + d] * n.emb[r * n.dim + d]; top.push([stem(v), t / la / len(r)]); }); top.sort((x, y) => y[1] - x[1]).slice(0, 12).forEach((x) => x[1] > .6 && out.push(x)); }); return out;
+  }
+  function sums(q) { // "15% of 400", "12 x 30", "200 / 8"
+    const l = q.toLowerCase().replace(/,(?=\d{3})/g, "").replace(/\$/g, ""), out = (n) => Number(n.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 });
+    let m = l.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*(?:of|off)\s*(\d+(?:\.\d+)?)(k?)\W*$/); if (m) { const v = +m[2] * (m[3] ? 1000 : 1), part = v * m[1] / 100; return / off /.test(l) ? `${m[1]}% off ${out(v)} is **${out(v - part)}**.` : `${m[1]}% of ${out(v)} is **${out(part)}**.`; }
+    m = l.match(/^\W*(?:whats|what's|what is|how much is|calculate|solve)?\s*(\d+(?:\.\d+)?)\s*(\+|-|\*|x|×|\/|÷|plus|minus|times|divided by)\s*(\d+(?:\.\d+)?)\s*[=?]?\s*$/); if (!m) return null;
+    const a = +m[1], b = +m[3], o = m[2]; if (/^(\/|÷|div)/.test(o) && !b) return "You can't divide by zero."; return `That's **${out(/^(\+|plus)/.test(o) ? a + b : /^(-|minus)/.test(o) ? a - b : /^(\/|÷|div)/.test(o) ? a / b : a * b)}**.`;
+  }
   function nav(q) {
     const l = q.toLowerCase(), t = /\b(asset|hustle|idea)/.test(l) ? "assets" : /\b(night|bedtime|story|chapter)/.test(l) ? "night" : /\b(income|goal|5k)\b/.test(l) ? "plan" : /\b(dca|buy plan)\b/.test(l) ? "btc" : /\bplan\b/.test(l) ? "plan" : /\b(btc|bitcoin|main|home|chart|first|price)\b/.test(l) && !/\b(refresh|reload|update|latest|newest|sync)\b/.test(l) ? "btc" : null;
     if (!t) { files = null; $("refresh").click(); return { text: "Refreshing the numbers now.", more: ["What's the price?"] }; }
@@ -458,7 +523,9 @@
     }
     if (forced === "undo") return { text: "There's nothing to undo.", more: [] };
     await recall().catch(() => {});
-    if (!forced) { const o = await opinion(q).catch(() => null); if (o) { last = "idea"; return o; } const i = await ideaTurn(q).catch(() => null); if (i) { last = "idea"; return i; } }
+    if (!forced) { const n = sums(q); if (n) return { text: n, more: [] }; }
+    const said = q; if (!forced) q = unnumber(q);
+    if (!forced) { const ab = await about(q).catch(() => null); if (ab && (/ out of 10:/.test(ab.text) || !/\b(think|thoughts|opinion|worth|good|should i|better|best)\b/i.test(q))) { last = "idea"; return ab; } const o = await opinion(q).catch(() => null); if (o) { last = "idea"; return o; } const ft = await fits(q).catch(() => null); if (ft) { last = "idea"; return ft; } q = said; const i = await ideaTurn(q).catch(() => null); if (i) { last = "idea"; return i; } }
     const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
     // "what is passive income": a plain definition. Words that also have a live number on the page go to the network instead.
     const w = subject(q), g = /^\W*(?:what(?:'?s| is| are)|define|explain|what does)\b(?! (?:the|my)\b)/.test(low) && TERMS.find((x) => x[0].test(w) && w.match(x[0])[0].length >= w.length * .8);
