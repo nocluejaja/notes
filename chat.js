@@ -13,7 +13,7 @@
 #cbLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 #cb .m{max-width:88%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
 #cb .m.user{align-self:flex-end;background:var(--btc);color:#111;white-space:pre-wrap}#cb .m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
-#cb .m p{margin:0 0 8px}#cb .m p:last-child,#cb .m ul:last-child{margin-bottom:0}#cb .m ul{margin:0 0 8px;padding-left:18px}#cb .m .src{display:inline-block;padding:6px 0 2px;font-size:13px}
+#cb .m p{margin:0 0 8px}#cb .m p:last-child,#cb .m ul:last-child{margin-bottom:0}#cb .m ul{margin:0 0 8px;padding-left:18px}#cb .m ol{margin:0 0 8px;padding-left:26px}#cb .m li{margin:2px 0}#cb .m ol:last-child{margin-bottom:0}#cb .m .src{display:inline-block;padding:6px 0 2px;font-size:13px}
 .cbChips{display:flex;flex-wrap:wrap;gap:8px}.cbChips button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500;text-align:left}
 #cbForm{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--line)}
 #cbIn{flex:1;min-width:0;margin:0;padding:10px;font-size:16px;resize:none;border-radius:10px}
@@ -44,7 +44,9 @@
   function fill(el, text) {
     let ul = null;
     text.split("\n").forEach((line) => {
-      if (line.startsWith("- ")) { if (!ul) { ul = document.createElement("ul"); el.append(ul); } const n = document.createElement("li"); inline(n, line.slice(2)); ul.append(n); return; }
+      const num = line.match(/^(\d+)\. (.*)/);
+      if (num) { if (!ul || ul.tagName !== "OL") { ul = document.createElement("ol"); ul.start = +num[1]; el.append(ul); } const n = document.createElement("li"); inline(n, num[2]); ul.append(n); return; }
+      if (line.startsWith("- ")) { if (!ul || ul.tagName !== "UL") { ul = document.createElement("ul"); el.append(ul); } const n = document.createElement("li"); inline(n, line.slice(2)); ul.append(n); return; }
       ul = null; if (!line.trim()) return; const p = document.createElement("p"); inline(p, line); el.append(p);
     });
   }
@@ -294,6 +296,43 @@
     const m = money(digits(q)), cap = [["b1", 50], ["b2", 300], ["b3", 500], ["b4", 1000], ["b5", 3000], ["b6", 1e9]], b = m ? (cap.find((x) => m <= x[1]) || cap[5])[0] : null, list = d.ideas.filter((x) => (b ? x.b === b : x.b === "b1" || x.b === "b2") && x.name !== idea.last);
     const x = pick(list.length ? list : d.ideas); idea.last = x.name; return card(x);
   }
+  // Lists of ideas: "list out 15, budget 1-3k", "5 more", "under 500", "number 3".
+  const TIERS = [["b1", 0, 50], ["b2", 50, 300], ["b3", 300, 500], ["b4", 500, 1000], ["b5", 1000, 3000], ["b6", 3000, 1e9]];
+  const KINDS = [[/\b(online|from home|remote|apps?|software|tech|computer|laptop)\b/, /Websites|AI auto|Chrome|iPhone app|Shopify|SaaS|Etsy/, "online"], [/\b(rentals?|rent(ing)? (stuff|things) out)\b/, /rental|Turo|Rent out/i, "rental"], [/\b(passive|hands.?off)\b/, /vending|ATM|claw|candy|gumball|Rent out|trailer rental/i, "more hands-off"], [/\b(winter|snow|christmas|holidays?)\b/, /Snow|Holiday/, "winter"], [/\b(flip|flipping|resell)\b/, /flip/i, "flipping"]];
+  const AMT = "\\$?\\s*(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k|grand|thousand)?";
+  function budget(l) {
+    const val = (n, k) => parseFloat(n.replace(/,/g, "")) * (k ? 1000 : 1); let m = l.match(new RegExp(AMT + "\\s*(?:-|–|to|and)\\s*" + AMT + "\\b"));
+    if (m) { const hi = val(m[3], m[4]); let lo = val(m[1], m[2] || (m[4] && parseFloat(m[1]) < 100 ? "k" : "")); if (hi >= 50) return { lo: Math.min(lo, hi), hi: Math.max(lo, hi), text: m[0] }; }
+    m = l.match(new RegExp("\\b(?:under|below|less than|up to|max|at most|no more than)\\s*(?:of\\s*)?" + AMT + "\\b")); if (m) return { lo: 0, hi: val(m[1], m[2]), text: m[0] };
+    m = l.match(new RegExp("\\b(?:over|above|more than|at least)\\s*" + AMT + "\\b")); if (m && val(m[1], m[2]) >= 50) return { lo: val(m[1], m[2]), hi: 1e9, text: m[0] };
+    m = l.match(new RegExp("(?:\\b(?:budget(?: is| of)?|with|for|around|about|got|have|spend)\\s*:?\\s*)" + AMT + "\\b(?!\\s*(?:ideas?|more|hustles?|options?))")) || l.match(/(\$)\s*(\d[\d,]*)\s*(k)?/) && l.match(new RegExp(AMT)) || l.match(new RegExp(AMT + "\\s*(?:bucks|dollars|budget)")) || l.match(/\b(\d+)\s*(k|grand)\b/);
+    if (m) { const v = val(m[1], m[2]), t = TIERS.find((x) => v <= x[2]); return { lo: t[1], hi: v, text: m[0] }; } return null;
+  }
+  let shelf = null; // the last list shown
+  const label = (b) => (b.hi >= 1e9 ? `over ${usd(b.lo)}` : b.lo ? `${usd(b.lo)}–${usd(b.hi).slice(1)}` : `under ${usd(b.hi)}`);
+  const tiersIn = (b) => TIERS.filter((t) => (b.hi >= 1e9 ? t[1] >= b.lo * .99 : t[1] < b.hi && t[2] > b.lo)).map((t) => t[0]);
+  const short = (x) => { const c = x.cost.split(/[(;:+]| — /)[0].trim(); return c.length > 60 ? c.slice(0, 57).replace(/\s\S*$/, "") + "…" : c; };
+  async function ideaTurn(q, sure) { // null when this isn't about ideas
+    const l = digits(q).replace(/[’']/g, ""), topic = /\b(ideas?|hustles?|side (gigs?|jobs?|money|income)|business(es)?|gigs?|ways to (make|earn)|(make|earn) (extra |more |some )?(money|cash|income))\b/.test(l) || sure || /^\W*(?:list|give me|show me)(?: out| me)?\s+\d{1,2}\W*$/.test(l), here = last === "idea";
+    if (/\b(bought|my (buys?|plan|btc|bitcoin|bag|goal)|btc|bitcoin|signal|halving|price of|log|sats?)\b/.test(l)) return null; if (!topic && !here) return null;
+    let m = here && shelf && (l.match(/^\W*(?:(?:tell me (?:more )?about|whats?|more on|explain|show me|open|pick|i like|lets do)\s+)?(?:the\s+)?(?:number|no\.?|#|idea|option)?\s*(\d{1,2})(?:st|nd|rd|th)?(?:\s+one)?\W*$/) || l.match(/\b(first|second|third|fourth|fifth|last) one\b/));
+    if (m) { const n = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, last: shelf.items.length }[m[1]] || +m[1], x = shelf.items[n - 1]; if (x) return { text: card(x), more: shelf.rest.length ? ["Show more ideas"] : ["Give me another idea"] }; if (!/\b(ideas?|more)\b/.test(l)) return { text: `The list only goes up to ${shelf.items.length}. Pick a number from it.`, more: [] }; }
+    const b = budget(l), free = b ? l.replace(b.text, " ") : l, c = free.match(/\b(\d{1,2})\b/), kind = KINDS.find((k) => k[0].test(l)), more = /\b(more|next|other|others|different|else|another)\b/.test(l), cheap = /\b(cheap(er|est)?|low(er)? (cost|budget)|free|no money|broke)\b/.test(l), many = c || /\b(list|ideas|hustles|gigs|options|some|few|couple|bunch|all|every|businesses|jobs|ways)\b/.test(l);
+    if (!topic && !b && !c && !kind && !more && !cheap && !/\b(list|all)\b/.test(l)) return null;
+    if (!many && !b && !kind && !cheap && !(more && shelf && shelf.rest.length)) return null; // a single idea: handled below
+    const all = await getIdeas(); let want = c ? Math.max(1, +c[1]) : /\b(all|every)\b/.test(l) ? 60 : /\bcouple\b/.test(l) ? 2 : 5;
+    if (more && shelf && shelf.rest.length && !b && !kind && !cheap) { const add = shelf.rest.splice(0, want), from = shelf.items.length; shelf.items.push(...add); return { text: `${add.length} more:\n` + add.map((x, i) => `${from + i + 1}. **${x.name}:** ${short(x)}`).join("\n"), more: [`Tell me about number ${from + 1}`, ...(shelf.rest.length ? ["Show more ideas"] : [])] }; }
+    const use = b || (cheap ? { lo: 0, hi: 50 } : here && shelf && shelf.b && !topic ? shelf.b : null), k = kind || (here && shelf && !topic && !cheap && !b ? shelf.kind : null), pool = all.filter((x) => !k || k[1].test(x.name)), order = TIERS.map((t) => t[0]);
+    const ids = use ? tiersIn(use) : order, hit = pool.filter((x) => ids.includes(x.b)), mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+    const low = use ? order.indexOf(ids[0]) : 0, cheaper = use ? pool.filter((x) => order.indexOf(x.b) < low).sort((x, y) => order.indexOf(y.b) - order.indexOf(x.b)) : [];
+    const main = mix(hit), got = main.slice(0, want), fill = c ? cheaper.slice(0, Math.max(0, want - got.length)) : [];
+    if (!got.length && !fill.length) return { text: `I don't have any ${k ? k[2] + " " : ""}ideas ${use ? label(use) : "like that"} yet.`, more: ["Give me 5 ideas"] };
+    if (!use && !k) got.sort((x, y) => order.indexOf(x.b) - order.indexOf(y.b));
+    const items = [...got, ...fill], line = (x, i) => `${i + 1}. **${x.name}:** ${short(x)}`; shelf = { items, rest: [...main.slice(want), ...(fill.length ? cheaper.slice(fill.length) : [])], b: use, kind: k };
+    const what = (n) => `${k ? k[2] + " " : ""}${n === 1 ? "idea" : "ideas"}`; let text = got.length ? `${got.length === items.length && got.length < hit.length ? "Here are" : use || k ? "I have" : "Here are"} ${got.length} ${what(got.length)}${use ? " for " + label(use) : ""}:\n${got.map(line).join("\n")}` : `Nothing for ${label(use)}, but these cost less:`;
+    if (fill.length) text += (got.length ? `\n**${fill.length} more that cost less to start:**` : "") + "\n" + fill.map((x, i) => line(x, got.length + i)).join("\n");
+    if (c && items.length < want) text += `\nThat's all I have that fits.`; return { text: text + "\nSay a number to hear more about it.", more: ["Tell me about number 1", ...(shelf.rest.length ? ["Show more ideas"] : [])] };
+  }
   function nav(q) {
     const l = q.toLowerCase(), t = /\b(asset|hustle|idea)/.test(l) ? "assets" : /\b(night|bedtime|story|chapter)/.test(l) ? "night" : /\b(income|goal|5k)\b/.test(l) ? "plan" : /\b(dca|buy plan)\b/.test(l) ? "btc" : /\bplan\b/.test(l) ? "plan" : /\b(btc|bitcoin|main|home|chart|first|price)\b/.test(l) && !/\b(refresh|reload|update|latest|newest|sync)\b/.test(l) ? "btc" : null;
     if (!t) { files = null; $("refresh").click(); return { text: "Refreshing the numbers now.", more: ["What's the price?"] }; }
@@ -329,12 +368,14 @@
       if (p.kind !== "undo") pending = null;
     }
     if (forced === "undo") return { text: "There's nothing to undo.", more: [] };
+    if (!forced) { const i = await ideaTurn(q).catch(() => null); if (i) { last = "idea"; return i; } }
     const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
     // "what is passive income": a plain definition. Words that also have a live number on the page go to the network instead.
     const w = subject(q), g = /^\W*(?:what(?:'?s| is| are)|define|explain|what does)\b(?! (?:the|my)\b)/.test(low) && TERMS.find((x) => x[0].test(w) && w.match(x[0])[0].length >= w.length * .8);
     if (!forced && g && !/fear|greed|realized|average|funding|support|btc|bitcoin|volume|halv|etf|nasdaq/.test(w)) return { text: g[1], more: [QUESTION.simple] };
     let t = forced || CANON.get(low.trim()), rank = null;
     if (!t) { rank = classify(q, await loadNet()); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
+    if (rank && t === "logbuy" && (!/\b(bought|buys?|buying|purchas\w*|log|logged|record|save|add|mark|put|grabbed|picked up|scooped|copped|threw|dropped|spent|got|track|note|enter|made|btc|bitcoins?|sats?|dca)\b/.test(low) || /\b(list|ideas?|budget|hustles?)\b/.test(low))) { rank.shift(); t = rank[0][0]; rank[0][1] = Math.min(rank[0][1], .39); }
     if (rank && t !== "other" && t !== "define" && rank[0][1] < .6 && !/\b(btc|bitcoin|my|signal|buy|sell|market|price|plan|cycle|it)\b/.test(low) && (FACT.test(q) || (await ideaFor(q).catch(() => null)))) { const g = await general(q); if (g.src || /^\*\*/.test(g.text)) return g; }
     if (t === "define") { const d = term(q); if (d && d.strong) return { text: d.text, more: [QUESTION.signal] }; return general(q, d && d.text); }
     if (t === "other") return general(q);
@@ -344,6 +385,7 @@
     if (t === "more") { t = last ? NEXT[last] || "simple" : "simple"; }
     if (t === "nav") return nav(q); if (t === "logbuy") return logbuy(q, s);
     if (!["hello", "thanks", "bye", "who", "help", "time"].includes(t)) last = t;
+    if (t === "idea" && budget(digits(q))) { const i = await ideaTurn(q, true).catch(() => null); if (i) return i; }
     if (t === "idea") return { text: await idea(q), more: ["Give me another idea", QUESTION.goal] };
     return { text: SAY[t](s, q), more: t === "hello" ? ASK.slice(0, 3) : t === "help" ? [QUESTION.simple, QUESTION.feedback, QUESTION.idea] : moreFor(t) };
   }
@@ -383,7 +425,7 @@
   $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); };
   $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
   $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
-  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
+  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = shelf = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
   $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
   $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
   window.__ask = { classify: async (q) => classify(q, await loadNet()), answer };
