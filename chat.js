@@ -254,9 +254,14 @@
   const ASIDE = new Set("what whats who whos where when which why how does do did is are was were the a an of in on to for and or it its that this many much long about you me tell can have has with from".split(" "));
   async function lookup(q) {
     const sub = subject(q), how = /\b(how|when|where|why)\b/i.test(q), bare = !FACT.test(q); if (sub.length < 2) return null;
-    let page = null, pages = how ? [] : await wiki({ titles: sub }); page = pages[0];
-    const keys = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !ASIDE.has(w) && w.length > 2);
-    if (!page && !bare) { pages = await wiki({ generator: "search", gsrsearch: how ? keys.join(" ") : sub, gsrlimit: "3" }); page = pages.find((x) => keys.some((k) => x.title.toLowerCase().includes(k.replace(/s$/, "")))); }
+    // "how tall is the eiffel tower" -> "eiffel tower": look up the thing itself, then find the sentence that answers.
+    const why = /\bwhy\b/i.test(q), thing = sub.replace(/^how (?:\w+ )??(?:is|are|was|were|does|do|did|has|have)\s+(?:a |an |the )?/, "").replace(/^how (?:\w+ )?/, "").replace(/^(?:created|invented|made|founded|built|wrote|painted|discovered|started|owns|runs)\s+(?:the )?/, "").replace(/\s+(?:born|die|died|invented|built|made|founded|start|started|end|ended|happen|happened|come out|created|weigh|cost|live|tall|old|big|work)$/, "").trim() || sub;
+    const keys = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !ASIDE.has(w) && w.length > 2), flat = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let page = null, pages = why ? [] : await wiki({ titles: thing }); page = pages[0];
+    if (!page && !bare) { // search, but only trust a page whose name matches what was asked
+      const fit = (x) => { const w = (flat(x.title).match(/[a-z0-9]+/g) || []).filter((y) => !ASIDE.has(y)); return w.filter((y) => keys.some((k) => y === k || y.replace(/s$/, "") === k.replace(/s$/, ""))).length / (w.length || 1); };
+      pages = (await wiki({ generator: "search", gsrsearch: why ? q : thing, gsrlimit: "5", exlimit: "5" })).map((x) => [x, fit(x)]).sort((x, y) => y[1] - x[1]); page = pages[0] && pages[0][1] >= (why ? .3 : .5) ? pages[0][0] : null;
+    }
     if (!page) return null;
     const all = sentences(page.extract), title = page.title.toLowerCase(), extra = keys.filter((k) => !title.includes(k.replace(/s$/, "")));
     const hint = /\bwhen\b|\bhow old\b/i.test(q) ? /\b(1\d{3}|20\d\d)\b/ : /\bhow (tall|high|big|long|deep|far|fast|heavy|wide|large)\b/i.test(q) ? /\d[\d,.]*\s*(?:m|metres?|meters?|ft|feet|km|mi|miles?|kg|lb|mph)\b/ : /\bhow many\b/i.test(q) ? /\d/ : null;
