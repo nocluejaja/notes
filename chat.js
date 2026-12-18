@@ -1,0 +1,322 @@
+// Ask: a small on-device assistant for BTC TRACKER. No server and no account.
+// A tiny neural network (data/chat-model.bin) works out what was asked; the answer is
+// then built from the page's own numbers, so it can't invent a price.
+(function () {
+  const CSS = `
+#cbOpen{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:11;min-height:48px;padding:0 16px;border-radius:24px;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+#cb{width:min(560px,100%);max-width:none;height:min(86dvh,760px);max-height:none;margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+#cb[open]{display:flex;flex-direction:column}#cb::backdrop{background:rgba(0,0,0,.6)}#cb [hidden]{display:none!important}
+#cb .cbTop{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}#cb .cbTop b{flex:1;font-size:16px}
+#cb .cbTop button{min-width:44px;min-height:44px;padding:0 10px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500}
+#cb .cbTop button[aria-pressed=true]{border-color:var(--btc);color:var(--btc)}
+#cbLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#cb .m{max-width:88%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
+#cb .m.user{align-self:flex-end;background:var(--btc);color:#111;white-space:pre-wrap}#cb .m.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+#cb .m p{margin:0 0 8px}#cb .m p:last-child,#cb .m ul:last-child{margin-bottom:0}#cb .m ul{margin:0 0 8px;padding-left:18px}
+.cbChips{display:flex;flex-wrap:wrap;gap:8px}.cbChips button{min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500;text-align:left}
+#cbForm{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid var(--line)}
+#cbIn{flex:1;min-width:0;margin:0;padding:10px;font-size:16px;resize:none;border-radius:10px}
+#cbForm button{min-width:48px;min-height:44px;border-radius:10px}#cbMic{background:var(--card);border:1px solid var(--line);font-size:18px}
+#cbMic.on{background:#ef4444;border-color:#ef4444}
+#cb .cbFoot{margin:0;padding:2px 12px max(10px,env(safe-area-inset-bottom));color:var(--muted);font-size:12px}
+#cb button:focus-visible,#cbOpen:focus-visible,#cb textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
+  const HTML = `<button id="cbOpen" type="button">💬 Ask</button>
+<dialog id="cb" aria-labelledby="cbTitle">
+  <div class="cbTop"><b id="cbTitle">Ask your tracker</b><button id="cbVoice" type="button" aria-label="Read answers out loud" aria-pressed="false">🔈</button><button id="cbNew" type="button">Clear</button><button id="cbX" type="button" aria-label="Close chat">✕</button></div>
+  <div id="cbLog" role="log" aria-live="polite"></div>
+  <form id="cbForm"><button id="cbMic" type="button" aria-label="Ask by voice" hidden>🎤</button><textarea id="cbIn" rows="1" maxlength="400" aria-label="Your question" placeholder="Ask a question"></textarea><button type="submit">Send</button></form>
+  <p class="cbFoot" id="cbFoot"></p>
+</dialog>`;
+  document.head.append(Object.assign(document.createElement("style"), { textContent: CSS }));
+  document.body.insertAdjacentHTML("beforeend", HTML);
+
+  const $ = (id) => document.getElementById(id), LS = "btc-tracker:chat";
+  const RAW = "https://raw.githubusercontent.com/nocluejaja/notes/main/alerts/";
+  const ASK = ["What does the signal mean right now?", "Give me feedback on my buys", "Why did BTC drop?", "What if BTC hits 100k?"];
+  const store = (s, k, v) => { try { if (v === undefined) return JSON.parse(s.getItem(k) || "null"); s.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+  let msgs = store(sessionStorage, LS) || [], busy = false, speak = !!store(localStorage, LS + ":speak"), last = null, pending = null;
+
+  // ---------- Screen ----------
+  function inline(el, text) { // text nodes only, so nothing typed or loaded can run as code
+    text.split(/(\*\*[^*]+\*\*)/).forEach((t) => { if (/^\*\*[^*]+\*\*$/.test(t)) { const b = document.createElement("b"); b.textContent = t.slice(2, -2); el.append(b); } else el.append(t); });
+  }
+  function fill(el, text) {
+    let ul = null;
+    text.split("\n").forEach((line) => {
+      if (line.startsWith("- ")) { if (!ul) { ul = document.createElement("ul"); el.append(ul); } const n = document.createElement("li"); inline(n, line.slice(2)); ul.append(n); return; }
+      ul = null; if (!line.trim()) return; const p = document.createElement("p"); inline(p, line); el.append(p);
+    });
+  }
+  const log = $("cbLog"), down = () => { log.scrollTop = log.scrollHeight; };
+  function bubble(cls, text) { const d = document.createElement("div"); d.className = "m " + cls; cls === "ai" ? fill(d, text) : (d.textContent = text); log.append(d); return d; }
+  function chips(list) { // each item is a question, or [label, action]
+    if (!list.length) return; const c = document.createElement("div"); c.className = "cbChips";
+    list.forEach((q) => { const b = document.createElement("button"); b.type = "button"; b.textContent = Array.isArray(q) ? q[0] : q; b.onclick = () => (Array.isArray(q) ? send(q[0], { run: q[1] }) : send(q)); c.append(b); });
+    log.append(c);
+  }
+  function draw() { log.textContent = ""; msgs.forEach((m) => bubble(m.who, m.text)); if (!msgs.length) { bubble("ai", "Hey. Ask me about BTC, your buys, your plan or your goals."); chips(ASK); } down(); }
+
+  // ---------- The neural network ----------
+  let net = null, netWait = null;
+  function loadNet() {
+    return (netWait = netWait || fetch("data/chat-model.bin?v=1").then((r) => { if (!r.ok) throw new Error("model " + r.status); return r.arrayBuffer(); }).then((buf) => {
+      const n = new DataView(buf).getUint32(0, true), m = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+      let at = 4 + n; const take = (len) => { const a = new Int8Array(buf, at, len); at += len; return a; };
+      m.ix = new Map(m.words.split(" ").map((w, i) => [w, i])); m.emb = take(m.ix.size * m.dim); m.size = m.nf + 2 * m.dim + 1;
+      m.nets = m.scales.map((s, i) => ({ a: take(m.size * m.hidden), b: take(m.hidden * m.labels.length), s, bias: m.bias[i] }));
+      return (net = m);
+    }).catch((e) => { netWait = null; throw e; }));
+  }
+  const STOP = new Set("the a an is are was were of to in on at for and or it its my me i you do does did so just that this".split(" "));
+  const norm = (s) => s.toLowerCase().replace(/’/g, "'").replace(/'/g, "").replace(/\$?\d[\d,.]*k?\b/g, " num ").replace(/[^a-z% ]/g, " ").split(" ").filter(Boolean).map((w) => (w === "bitcoin" || w === "bitcoins" ? "btc" : w)).slice(0, 24);
+  const fnv = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; return h; };
+  function vector(s, m) {
+    const w = norm(s), v = new Float32Array(m.size), add = (t, x) => { v[fnv(t) % 3072 % m.nf] += x; };
+    w.forEach((x) => { add("w:" + x, 1); const y = "<" + x + ">"; if (x.length > 3) { for (let i = 0; i < y.length - 2; i++) add("c:" + y.slice(i, i + 3), .35); for (let i = 0; i < y.length - 3; i++) add("d:" + y.slice(i, i + 4), .35); } });
+    const z = ["<", ...w, ">"]; for (let i = 0; i + 1 < z.length; i++) add("b:" + z[i] + " " + z[i + 1], 1);
+    let n = 0; for (let i = 0; i < m.nf; i++) n += v[i] * v[i]; n = Math.sqrt(n) || 1; for (let i = 0; i < m.nf; i++) v[i] /= n;
+    const mean = (list, at) => { const ids = list.filter((x) => m.ix.has(x)).map((x) => m.ix.get(x)); if (!ids.length) return; const a = new Float32Array(m.dim); ids.forEach((r) => { for (let d = 0; d < m.dim; d++) a[d] += m.emb[r * m.dim + d] / 127 / ids.length; }); const q = Math.sqrt(a.reduce((p, x) => p + x * x, 0)) + 1e-6; for (let d = 0; d < m.dim; d++) v[at + d] = a[d] / q * .8; };
+    mean(w, m.nf); mean(w.filter((x) => !STOP.has(x)), m.nf + m.dim); v[m.size - 1] = Math.min(w.length, 12) / 12 * .5; return v;
+  }
+  function classify(s, m) {
+    const v = vector(s, m), on = []; v.forEach((x, i) => { if (x) on.push(i); }); const L = m.labels.length, sum = new Float64Array(L);
+    m.nets.forEach((k) => {
+      const h = new Float64Array(m.hidden), o = new Float64Array(L);
+      for (let j = 0; j < m.hidden; j++) { let x = k.bias[j]; for (const i of on) x += v[i] * k.a[i * m.hidden + j] * k.s[0]; h[j] = Math.max(0, x); }
+      let top = -1e9; for (let c = 0; c < L; c++) { let x = k.bias[m.hidden + c]; for (let j = 0; j < m.hidden; j++) x += h[j] * k.b[j * L + c] * k.s[1]; o[c] = x; top = Math.max(top, x); }
+      let t = 0; for (let c = 0; c < L; c++) { o[c] = Math.exp(o[c] - top); t += o[c]; } for (let c = 0; c < L; c++) sum[c] += o[c] / t / m.nets.length;
+    });
+    return [...sum].map((p, i) => [m.labels[i], p]).sort((a, b) => b[1] - a[1]);
+  }
+
+  // ---------- The page's numbers ----------
+  let files = null, filesAt = 0;
+  async function snapshot() {
+    const t = (id) => ($(id) ? $(id).textContent.trim().replace(/\s+/g, " ") : "");
+    const s = await chrome.storage.local.get(["price", "priceAt", "ma365", "cycle", "journal", "buys", "plan"]);
+    if (!files || Date.now() - filesAt > 10 * 60e3) {
+      const get = (f) => fetch(RAW + f, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [market, research, backtest, state] = await Promise.all(["market.json", "research.json", "backtest.json", "state.json"].map(get));
+      files = { market, research, backtest, state }; filesAt = market ? Date.now() : 0;
+    }
+    const open = s.journal && (s.journal.entries || []).find((e) => !e.graded);
+    let cycle = s.cycle || null; const seen = files.state && files.state.cycle; // the hourly checker can catch a low this device missed
+    if (cycle && seen && seen.peakDate === cycle.peakDate && seen.low < cycle.low) cycle = { ...cycle, low: seen.low, lowDate: seen.lowDate };
+    return {
+      price: s.price || null, priceAt: s.priceAt, ma365: s.ma365, cycle, buys: s.buys || [], plan: s.plan || null, ...files,
+      signal: { label: t("sigLabel"), text: t("sigText"), checks: [...document.querySelectorAll("#sigChecks li.y, #sigChecks li.n")].map((li) => ({ ok: li.classList.contains("y"), what: [...li.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim() })) },
+      value: parseInt(t("vScore"), 10), trend: parseInt(t("tScore"), 10), combo: t("combo"),
+      days: { halving: t("dHalving"), top: t("dPeak"), next: t("dNext") }, forecast: open || null, record: t("track")
+    };
+  }
+
+  // ---------- Helpers ----------
+  const usd = (n) => "$" + (Math.abs(n) >= 100 || Number.isInteger(n) ? Math.round(n).toLocaleString("en-US") : n.toFixed(2));
+  const pc = (x, dp = 0) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(dp) + "%", share = (x) => Math.round(Math.abs(x) * 100) + "%";
+  const day = (x) => new Date(String(x).length === 10 ? x + "T12:00:00" : x).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const none = (what) => `I can't see ${what} right now. Check your connection, then ask again.`;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const NUM = { five: 5, ten: 10, fifteen: 15, twenty: 20, "twenty five": 25, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, "seventy five": 75, eighty: 80, ninety: 90, "a hundred": 100, "one hundred": 100, "two hundred": 200, "three hundred": 300, "five hundred": 500, "a thousand": 1000, "one thousand": 1000 };
+  const digits = (q) => Object.keys(NUM).sort((a, b) => b.length - a.length).reduce((s, w) => s.replace(new RegExp("\\b" + w + "\\b(?= ?(dollars?|bucks?|worth|of|k|in|%|percent|$))", "g"), NUM[w]), q.toLowerCase());
+  const money = (str) => { const m = str.match(/\$?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|m|mil|million|thousand)?\b/i); if (!m) return null; const n = parseFloat(m[1].replace(/,/g, "")); return n * (/^m/i.test(m[2] || "") ? 1e6 : m[2] ? 1e3 : 1); };
+  const hold = (s) => { const spent = s.buys.reduce((a, x) => a + x.usd, 0), btc = s.buys.reduce((a, x) => a + x.usd / x.price, 0); return { n: s.buys.length, spent, btc, avg: spent / btc }; };
+  const sigRow = (s) => s.backtest && s.backtest.bySignal.find((r) => r.label === s.signal.label);
+  function pace(s) {
+    const p = s.plan; if (!p || !p.budget) return null;
+    const regular = p.budget * (1 - (p.reserve || 0) / 100), weekly = regular / p.weeks, week = Math.max(0, Math.min(p.weeks, Math.floor((Date.now() - Date.parse(p.start + "T00:00:00")) / 6048e5) + 1));
+    const spent = s.buys.filter((b) => b.date >= p.start).reduce((a, b) => a + b.usd, 0);
+    return { weekly, week, weeks: p.weeks, spent, left: Math.max(0, p.budget - spent), budget: p.budget, reserve: p.budget - regular, diff: spent - Math.min(regular, weekly * week) };
+  }
+
+  // Questions with numbers in them are worked out directly.
+  function maths(q, s) {
+    const p = s.price, low = digits(q), h = hold(s); let m;
+    m = low.match(/(\d+(?:\.\d+)?)\s*(?:%|percent) of \$?(\d[\d,.]*\s*k?)/); if (m) return `${m[1]}% of ${money(m[2]).toLocaleString("en-US")} is **${(m[1] / 100 * money(m[2])).toLocaleString("en-US", { maximumFractionDigits: 2 })}**.`;
+    m = low.match(/^(?:what'?s|what is|how much is)?\s*(\d[\d,.]*)\s*(\+|-|x|\*|\/|plus|minus|times|divided by)\s*(\d[\d,.]*)\W*$/);
+    if (m) { const a = money(m[1]), b = money(m[3]), o = m[2], r = /\+|plus/.test(o) ? a + b : /-|minus/.test(o) ? a - b : /x|\*|times/.test(o) ? a * b : a / b; return isFinite(r) ? `That's **${r.toLocaleString("en-US", { maximumFractionDigits: 4 })}**.` : "You can't divide by zero."; }
+    if (!p) return null;
+    m = low.match(/\b(?:hits?|reach(?:es)?|goes? (?:up |down |back )?to|gets? to|falls? to|drops? to|crash(?:es)? to)\s+(\$?\s*\d[\d,.]*\s*(?:k|m|mil|million|thousand)?)\b/);
+    const to = m && money(m[1]), put = low.match(/\b(?:buy|bought|put(?: in)?|invest|with|spend|had)\s+(?:like\s+)?(\$?\s*\d[\d,.]*\s*(?:k|thousand)?)(?!\s*(?:btc|bitcoin|%|percent))\b/), amt = put && money(put[1]);
+    if (to && to >= 1000 && (/\b(if|when|what|worth|were|how much)\b/.test(low) && !/\b(will|think|gonna|do we|could|can|when will|going to)\b/.test(low))) {
+      const out = [`BTC at **${usd(to)}** would be **${pc(to / p - 1)}** from today's ${usd(p)}.`];
+      if (amt) out.push(`${usd(amt)} bought today would be worth about **${usd(amt * to / p)}**, before fees.`);
+      else if (h.n) out.push(`Your ${h.btc.toFixed(6)} BTC would be worth **${usd(h.btc * to)}**, which is ${pc(h.btc * to / h.spent - 1)} on the ${usd(h.spent)} you put in.`);
+      return out.join("\n") + "\nThat's just math, not a forecast.";
+    }
+    m = low.match(/(\d*\.?\d+)\s*(?:btc|bitcoins?)\b/); if (m && parseFloat(m[1]) < 1000 && /\b(worth|how much is|whats?|what's)\b/.test(low) && !/\b(bought|log|add|mark|save)\b/.test(low)) return `${m[1]} BTC is worth about **${usd(parseFloat(m[1]) * p)}** at ${usd(p)}.`;
+    m = low.match(/\bif\b.*\b(?:drops?|falls?|down|up|rises?|gains?|goes)\s+(?:another\s+|up\s+|down\s+)*(?:by\s+)?(\d+(?:\.\d+)?)\s*(?:%|percent)/);
+    if (m) { const up = /\b(up|rises?|gains?)\b/.test(low), x = p * (1 + (up ? 1 : -1) * m[1] / 100); return `${m[1]}% ${up ? "up" : "down"} from ${usd(p)} is **${usd(x)}**.` + (h.n ? ` Your BTC would be worth ${usd(h.btc * x)}.` : ""); }
+    m = low.match(/how (?:much|many) (?:btc|bitcoins?)\s+(?:is|for|can i (?:get|buy) (?:for|with)|do i get (?:for|with)|would i get (?:for|with))\s+(\$?\s*\d[\d,.]*\s*k?)/); if (m && money(m[1])) return `${usd(money(m[1]))} buys about **${(money(m[1]) / p).toFixed(6)} BTC** at ${usd(p)}, before fees.`;
+    return null;
+  }
+
+  const TERMS = [
+    [/\b(dca|dollar cost)/, "**DCA** means dollar-cost averaging: buying the same amount on a schedule, like $50 a week, instead of all at once. It spreads out your price so one bad day matters less."],
+    [/\blimit (order|buy|sell)/, "A **limit order** tells the exchange to buy or sell only at the price you pick. If the price never gets there, nothing happens."], [/\bmarket order/, "A **market order** buys or sells right now at whatever the price is."],
+    [/\bhalvi?(ng|ening)/, "A **halving** cuts the new BTC paid to miners in half. It happens about every four years, so new coins come out more slowly."],
+    [/\brealized (price|value|cap)/, "**Realized price** is roughly the average price everyone paid for their BTC. When the price is below it, the average holder is losing money. Past lows formed near it."],
+    [/\b(fear|greed)/, "**Fear and greed** is a 0 to 100 score of market mood. Near 0 means people are scared, near 100 means they're greedy."], [/\bspot\b(?!.*etf)/, "**Spot** means buying the real coin at today's price, not a bet on its future price."],
+    [/\betfs?\b/, "A **Bitcoin ETF** is a fund you can buy like a stock. It holds BTC for you. Money flowing in means funds are buying, and money flowing out means they're selling."],
+    [/\b(moving average|wma|200 (day|week)|365 day)/, "A **moving average** is the average price over a set time, like 200 weeks. It smooths out the noise so you can see the direction."],
+    [/\bbear/, "A **bear market** is a long stretch of falling prices. In BTC's last two, the price fell about 80% over roughly a year."], [/\bbull (trap)/, "A **bull trap** is a short bounce that looks like a recovery, then falls again."], [/\bbull/, "A **bull market** is a long stretch of rising prices."],
+    [/\bdead cat/, "A **dead cat bounce** is a quick jump in the middle of a bigger fall. It looks like a recovery but doesn't last."], [/\bath\b|all time high/, "**ATH** means all-time high, the highest price ever."],
+    [/\bdrawdown/, "A **drawdown** is how far the price has fallen from its last top. $100 down to $60 is a 40% drawdown."], [/\bhodl/, "**HODL** started as a typo for \"hold\". It means keeping your BTC through the ups and downs."],
+    [/\b(satoshi nakamoto|who (is|was) satoshi|who (made|created|invented))/, "**Satoshi Nakamoto** is the name used by whoever created Bitcoin in 2008. Nobody knows for sure who it was."], [/\b(satoshis?|sats?)\b/, "A **satoshi**, or sat, is the smallest piece of a bitcoin. There are 100 million in one BTC."],
+    [/\b(seed phrase|recovery phrase)/, "A **seed phrase** is 12 or 24 words that unlock a wallet. Anyone who has it can take the coins. Never type it into a website or share it, with anyone."], [/\bprivate key/, "A **private key** is the secret code that lets you spend your coins. Whoever has it controls them."],
+    [/\b(cold (storage|wallet)|hardware wallet|ledger)/, "**Cold storage** keeps your keys offline, often on a small device called a hardware wallet. It's harder to hack, but if you lose the recovery words, the coins are gone."], [/\bwallets?\b/, "A **wallet** holds the keys to your coins. Hot wallets are online and easy. Cold wallets are offline and safer."],
+    [/\b(mining|miners?|hash ?rate)/, "**Mining** is how new BTC is made. Computers race to add the next block of transactions, and the winner gets paid in BTC. Hash rate is how much computing power is racing."], [/\b(blockchain|node|fork|mempool)/, "A **blockchain** is a shared list of every transaction, copied across thousands of computers so no one person can change it."],
+    [/\b(leverage|margin|liquidat)/, "**Leverage** is trading with borrowed money. A small move against you can wipe out everything you put in. That wipeout is called a liquidation."], [/\b(funding|perps?|perpetual)/, "**Funding** is a small fee between traders betting up and down. Positive means the up side is paying, so more people are leaning that way."],
+    [/\b(going short|shorting|a short|short squeeze|shorts)/, "**Shorting** is betting the price will fall. A short squeeze is when those people are forced to buy back, which pushes the price up fast."], [/\bstable ?coins?/, "A **stablecoin** is a coin meant to stay at $1, like USDC. It can still fail, so it isn't the same as cash in a bank."],
+    [/\b(altcoins?|alts|meme ?coins?)/, "**Altcoins** are every coin that isn't Bitcoin. Most are riskier, and many go to zero."], [/\b(ethereum|eth)\b/, "**Ethereum** is the second biggest coin. It runs apps, while Bitcoin is mainly money. I don't track its price."], [/\b(nfts?|defi|staking|apy)\b/, "That's from the wider crypto world: apps, tokens and ways to earn on coins. They carry extra risk. I only track Bitcoin."],
+    [/\b(cpi|inflation)/, "**CPI** measures how fast prices are rising. A high number can push interest rates up, which often hurts BTC. A low one often helps."], [/\b(fomc|the fed|federal reserve|fed)\b/, "**The Fed** is the US central bank. It sets interest rates. Higher rates usually pull money away from risky things like BTC, and lower rates do the opposite."],
+    [/\b(quantitative|qe|qt)\b/, "**Quantitative easing** is when the Fed adds money to the system by buying bonds. Tightening is the reverse."], [/\brecession/, "A **recession** is when the economy shrinks for a while and people lose jobs."],
+    [/\bmarket cap/, "**Market cap** is the price times the number of coins. It's the total value of everything out there."], [/\b(volatil)/, "**Volatility** is how much the price jumps around. BTC moves a lot more than most stocks."], [/\b(liquidity)/, "**Liquidity** is how easily something can be bought or sold without moving the price."],
+    [/\b(support)\b/, "**Support** is a price where buyers have stepped in before. It can break."], [/\bresistance/, "**Resistance** is a price where sellers have stepped in before, so the price struggles to get past it."], [/\b(cost basis)/, "**Cost basis** is what you paid for something. It's used to work out your profit and your taxes."], [/\broi\b/, "**ROI** is your profit as a percent of what you put in."],
+    [/\b(whales?)\b/, "A **whale** is someone holding a huge amount of BTC. Their trades can move the price."], [/\b(fomo)\b/, "**FOMO** is fear of missing out. It makes people buy after a big jump, which is often a bad time."], [/\b(fud)\b/, "**FUD** means fear, uncertainty and doubt: scary talk, true or not."], [/\b(rekt)\b/, "**Rekt** means someone lost a lot of money."], [/\bdiamond hands/, "**Diamond hands** means not selling, no matter how bad it gets."],
+    [/\b(oversold|overbought)/, "**Oversold** means the price fell fast and may be due for a bounce. **Overbought** is the opposite. Neither one is a promise."], [/\b(backtest)/, "A **backtest** runs today's rules on old prices to see how they would have done. Good past results don't guarantee anything."], [/\b(correction)/, "A **correction** is a drop of around 10% or more after a climb."], [/\b(candles?)\b/, "A **candle** shows where a price opened, closed, and how far it moved in between. Green closed up, red closed down."],
+    [/\b(compound interest)/, "**Compound interest** is earning interest on your interest. It starts slow, then snowballs. It works against you on debt."], [/\b(exchange)\b/, "An **exchange** is a site or app where you buy and sell coins, like Coinbase."], [/\b(volume)\b/, "**Volume** is how much was bought and sold in a period."], [/\b(fees?|gas)\b/, "**Fees** are what you pay to trade or send coins. Check them before small buys, because they eat a bigger share."],
+    [/\b(btc|bitcoins?)\b/, "**Bitcoin** is digital money that no bank or government runs. Only 21 million will ever exist. Its price moves a lot, both ways."]
+  ];
+  const JOKES = ["Why did the bitcoin go to therapy? Too many ups and downs.", "I told my friend I was buying the dip. He brought chips.", "What's a bitcoin holder's favorite exercise? Holding.", "I asked my wallet how it was feeling. It said, \"A little light.\"", "Why don't candles ever win arguments? They always end up red.", "My savings and my sleep schedule have one thing in common. Both crashed.", "How does a bear pay for dinner? He doesn't. He waits for it to get cheaper.", "I'm great at timing the market. I buy right before it finds out."];
+  const OTHERCOIN = /\b(eth|ethereum|sol|solana|xrp|ripple|doge|dogecoin|shiba|cardano|ada|bnb|nvidia|nvda|tesla|tsla|apple stock|amazon|google|microsoft|amd|palantir|gold|silver|oil)\b/;
+
+  const SAY = {
+    price(s) { if (!s.price) return none("the price"); const c = s.cycle; return `BTC is **${usd(s.price)}**` + (c ? `, down ${share(s.price / c.peak - 1)} from the ${usd(c.peak)} top.` : ".") + (Date.now() - s.priceAt > 36e5 ? ` That's from ${new Date(s.priceAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}, so it may be old.` : ""); },
+    signal(s) { const c = s.signal.checks, n = c.filter((x) => x.ok).length; return `The signal is **${s.signal.label}**. ${s.signal.text}` + (c.length ? `\n**${n} of ${c.length} checks** pass:\n` + c.map((x) => `- ${x.ok ? "✓" : "✗"} ${x.what}`).join("\n") : ""); },
+    change(s) { const no = s.signal.checks.filter((x) => !x.ok).map((x) => "- " + x.what); return `A **buy zone** needs a value score of 70 or more and a trend score of 40 or more.\n- Value is **${s.value}** ${s.value >= 70 ? "✓" : "✗"}\n- Trend is **${s.trend}** ${s.trend >= 40 ? "✓" : "✗"}` + (no.length ? `\nThese checks still fail:\n${no.join("\n")}` : "\nEvery check passes."); },
+    should(s) { const r = sigRow(s), p = pace(s); return `That's your call, and I'm not a financial advisor. Here's what the tracker shows. The signal is **${s.signal.label}**: ${s.signal.text}` + (r && r.med12 != null ? `\nAfter past days like this, BTC's middle result was **${pc(r.med12)}** a year later, after first dipping about ${share(r.medDrop12)}. That comes from only a few cycles, so it's thin evidence.` : "") + (p ? `\nYour own plan says about ${usd(p.weekly)} a week.` : "") + "\nOnly use money you can leave alone for a long time."; },
+    compare(s) { const c = s.cycle; if (!c) return none("the cycle numbers"); return "From top to bottom:\n" + CYCLES.map(enrich).map((x) => `- **${x.bottomDate.slice(0, 4)}:** ${usd(x.peak)} to ${usd(x.bottom)}, down ${share(x.drawdown)} in ${x.peakToBottom} days`).join("\n") + `\n- **Now:** ${usd(c.peak)} to a low of ${usd(c.low)} so far, down ${share(c.low / c.peak - 1)}. It's been ${s.days.top} days since the top.\nThat's only two past cycles, so treat it as context, not a rule.`; },
+    top(s) { const c = s.cycle; return c && s.price ? `The top was **${usd(c.peak)}** on ${day(c.peakDate)}. The low so far is **${usd(c.low)}** on ${day(c.lowDate)}.\nBTC is now down ${share(s.price / c.peak - 1)} from the top and ${s.price >= c.low ? "up" : "down"} ${share(s.price / c.low - 1)} from that low. Nobody can tell yet if that was the bottom.` : none("the top and low"); },
+    events(s) { const e = ((s.market && s.market.events) || []).filter((x) => Date.parse(x.date) > Date.now()).slice(0, 4); return e.length ? "Coming up:\n" + e.map((x) => `- **${day(x.date)}:** ${x.name}`).join("\n") + "\nBTC often moves more than usual around these." : none("any upcoming events"); },
+    mood(s) { const f = s.market && s.market.fng; return f ? `Fear and greed is **${f.value} out of 100**, which is ${f.label}. The reading before was ${f.prev}. Low means scared, high means greedy.` : none("the fear and greed reading"); },
+    etf(s) { const e = s.market && s.market.etf; if (!e) return none("the ETF numbers"); const w = (n) => `${usd(Math.round(Math.abs(n)))}M ${n >= 0 ? "in" : "out"}`; return `Bitcoin ETFs had **${w(e.sum5)}** over the last 5 trading days.\n` + e.days.map((x) => `- ${day(x.date)}: ${w(x.total)}`).join("\n"); },
+    research(s) { const r = s.research; return r ? `I can't see live news. The latest note is from **${day(r.date)}**: ${r.summary}` : none("the Sunday research"); },
+    forecast(s) { const f = s.forecast, r = s.research; return "Nobody can know that. Here are the tracker's ranges." + (f ? `\n- **Until ${day(f.dueAt)}:** ${usd(f.low)} to ${usd(f.high)}, leaning ${f.direction}` : "") + (r ? `\n- **Sunday research from ${day(r.date)}:** ${usd(r.low)} to ${usd(r.high)}, leaning ${r.lean}` : "") + (s.record ? `\n${s.record}` : ""); },
+    backtest(s) { const b = s.backtest; if (!b) return none("the backtest"); const r = sigRow(s); return (r && r.med12 != null ? `After past days with today's signal, the middle result was **${pc(r.med12)}** a year later, after first dipping about ${share(r.medDrop12)}.\n` : "") + "Every signal, a year later:\n" + b.bySignal.filter((x) => x.med12 != null).map((x) => `- **${x.label}:** ${pc(x.med12)}`).join("\n") + `\n- Any day: ${pc(b.all.med12)}\nThose days bunch together in a few cycles, so it's weaker proof than it looks.`; },
+    halving: (s) => `The last halving was ${s.cycle ? day(s.cycle.halving) : "in April 2024"}, ${s.days.halving} days ago. The next one is about **${s.days.next} days** away. Earlier ones were in 2012, 2016 and 2020.`,
+    scores: (s) => `**Value is ${s.value} out of 100.** Higher means cheaper than in past cycles.\n**Trend is ${s.trend} out of 100.** Higher means the price is climbing.\n${s.combo}`,
+    average(s) { const p = s.price, r = []; if (!p) return none("the price"); const add = (n, v) => v && r.push(`- **${n}:** ${usd(v)}. The price is ${share(p / v - 1)} ${p >= v ? "above" : "below"} it`); add("365-day average", s.ma365); add("200-week average", s.market && s.market.ma200w); add("Realized price, estimated", typeof REALIZED_PRICE === "number" ? REALIZED_PRICE : 0); return `BTC is ${usd(p)}.\n` + r.join("\n") + (s.cycle ? `\nThe cycle low, ${usd(s.cycle.low)}, is the nearest level where buyers stepped in.` : "") + "\nI don't track the 50-day or 200-day line by number."; },
+    weekly(s) { const w = s.market && s.market.weekly; return w ? "Last weekly closes:\n" + w.weeks.slice(-5).map((x) => `- Week of ${day(x.week)}: ${usd(x.close)}, ${pc(x.chg, 1)}`).join("\n") + `\nThat's ${w.streak} ${w.dir} ${w.streak === 1 ? "week so far" : "weeks in a row"}.` : none("the weekly closes"); },
+    tech(s) { const t = s.market && s.market.tech, f = s.market && s.market.funding; return t ? `The Nasdaq is ${pc(t.ndxWeek, 1)} over the last week. Its 30-day link with BTC is **${t.corr30.toFixed(2)}**. 1 means they move together and 0 means no link.` + (f ? `\nFunding averaged ${(f.avg7d * 100).toFixed(4)}% over 7 days. ${Math.abs(f.avg7d) < 5e-5 ? "That's near zero, so traders aren't leaning hard either way." : f.avg7d > 0 ? "Longs are paying shorts." : "Shorts are paying longs."}` : "") : none("the stock market data"); },
+    buys(s) { const h = hold(s); if (!h.n) return "You haven't logged any buys yet. Tell me something like **\"I bought $50 at 47k\"** and I'll save it."; const v = h.btc * s.price, b = s.buys[s.buys.length - 1]; return `You've put in **${usd(h.spent)}** over ${h.n} ${h.n === 1 ? "buy" : "buys"} and hold **${h.btc.toFixed(6)} BTC**. Your average price is ${usd(h.avg)}.` + (s.price ? `\nIt's worth **${usd(v)}** now, so you're ${v >= h.spent ? "up" : "down"} **${usd(Math.abs(v - h.spent))}**, or ${share(v / h.spent - 1)}.` : "") + `\nYour last buy was ${usd(b.usd)} on ${day(b.date)}.`; },
+    plan(s) { const p = pace(s), m = s.market; if (!p) return "You don't have a buy plan yet. Tap **Set up / edit plan** on the BTC tab, then pick a budget and how many weeks to spread it over."; return `Your plan is **${usd(p.budget)}**, about **${usd(p.weekly)} a week**. You're in week ${p.week} of ${p.weeks}.\n` + (Math.abs(p.diff) < 1 ? "You're right on track." : p.diff < 0 ? `You're behind by **${usd(-p.diff)}**.` : `You're ahead by **${usd(p.diff)}**.`) + ` ${usd(p.left)} of the budget is left` + (p.reserve ? `, including ${usd(p.reserve)} for limit orders.` : ".") + (m && m.buyDay ? `\nYour reminder day is ${m.buyDay.weekday}.` : ""); },
+    feedback(s) {
+      const h = hold(s), p = pace(s); if (!h.n && !p) return "I need something to look at first. Tell me about a buy, like **\"I bought $50 at 47k\"**, or set up a buy plan on the BTC tab.";
+      const good = [], work = [], b = s.buys; let pts = 7;
+      if (p) { const off = p.diff / Math.max(p.weekly, 1); if (Math.abs(off) <= 1) { good.push("You're within a week of your own plan. That's the hard part."); pts += 2; } else if (off > 1) { work.push(`You're ${usd(p.diff)} ahead of your plan, about ${Math.round(off)} weeks' worth. Going faster leaves less for later if the price drops more.`); pts -= off > 4 ? 3 : 2; } else { work.push(`You're ${usd(-p.diff)} behind your plan, about ${Math.round(-off)} weeks' worth. Either catch up slowly or lower the plan to what you can really do.`); pts -= off < -4 ? 3 : 2; } }
+      else { work.push("You're buying without a plan. A set amount each week takes the guessing out."); pts -= 2; }
+      if (h.n >= 2) {
+        const mean = b.reduce((a, x) => a + x.price, 0) / h.n, big = Math.max(...b.map((x) => x.usd)) / h.spent;
+        if (h.avg < mean * .995) { good.push(`You put more in when the price was lower. Your average is ${usd(h.avg)}, better than the ${usd(mean)} you'd get from equal buys.`); pts += 1; } else if (h.avg > mean * 1.01) { work.push(`Your bigger buys were at higher prices. Your average is ${usd(h.avg)}, against ${usd(mean)} with equal buys.`); pts -= 1; }
+        if (h.n >= 3 && big > .5) { work.push(`One buy is ${share(big)} of everything you've put in. Smaller, even buys depend less on one day's price.`); pts -= 1; } else if (h.n >= 4) good.push("Your buys are spread out instead of one big bet.");
+        const chase = b.filter((x, i) => i && x.price > b[i - 1].price * 1.1).length; if (chase) { work.push(`${chase} of your buys came after the price had jumped over 10% from your last one. That can be chasing.`); pts -= 1; }
+      } else if (h.n === 1) work.push("You only have one buy logged, so there isn't a pattern to judge yet.");
+      if (h.n && s.cycle) good.push(`You bought at an average ${share(h.avg / s.cycle.peak - 1)} below the top, not near it.`);
+      if (h.n && s.price) { const v = h.btc * s.price / h.spent - 1; (v >= 0 ? good : work).push(v >= 0 ? `You're up ${share(v)} so far.` : `You're down ${share(v)} so far. A few weeks is too short to judge a plan by.`); }
+      return `I'd give your habits **${Math.max(1, Math.min(10, pts))} out of 10**.` + (good.length ? `\n**Going well**\n${good.map((x) => "- " + x).join("\n")}` : "") + (work.length ? `\n**Watch out for**\n${work.map((x) => "- " + x).join("\n")}` : "") + "\nThat grades how you're buying, not whether BTC is a good investment.";
+    },
+    simple(s) { if (!s.price || isNaN(s.value) || isNaN(s.trend)) return none("the numbers"); const h = hold(s), f = s.market && s.market.fng; return `BTC is **${usd(s.price)}**.\n- It looks **${s.value >= 70 ? "cheap" : s.value >= 40 ? "about normal" : "expensive"}** next to past cycles.\n- The price has been **${s.trend >= 60 ? "climbing" : s.trend >= 40 ? "steadying" : "falling"}** lately.` + (f ? `\n- People feel **${f.label.toLowerCase()}**.` : "") + `\n- The tracker says **${s.signal.label}**.` + (h.n ? `\n- Your buys are ${h.btc * s.price >= h.spent ? "up" : "down"} ${share(h.btc * s.price / h.spent - 1)}.` : ""); },
+    goal() { const t = $("pTotal"), g = $("pGap"), n = document.querySelectorAll("#pStreams .stream").length; return t ? `In your worst month you'd bring in **${t.textContent}**. ${g.textContent}.\nYou have ${n || "no"} side income ${n === 1 ? "source" : "sources"} saved. You can change these on the Plan tab.` : none("your income plan"); },
+    night() { const x = (q) => { const e = document.querySelector("#nChapter " + q); return e ? e.textContent.trim() : ""; }, open = [...document.querySelectorAll("#nGoals .gl:not(.done)")].map((e) => e.textContent.replace(/[×✕]/g, "").trim()).filter(Boolean).slice(0, 3), goal = document.querySelector("#nChapter .ngoal span"); return x(".ntitle") ? `Tonight's chapter is **${x(".ntitle")}**. ${x(".nmeta")}.\n${$("nStreak").textContent}.` + (goal ? `\n**Goal for tomorrow:** ${goal.textContent.replace("Your goal for tomorrow", "").trim()}` : "") + (open.length ? `\n**Still open:**\n${open.map((g) => "- " + g).join("\n")}` : "") : none("tonight's chapter"); },
+    define(s, q) { const t = TERMS.find((x) => x[0].test(q.toLowerCase())); return t ? t[1] : "I don't have that word yet. I know terms like DCA, halving, ETF, realized price, limit order and cold storage."; },
+    worry(s) { const h = hold(s); return "That sounds rough, and lots of people feel it when prices fall. You don't have to decide anything today.\n- Close the chart for a while. Checking more won't change it.\n- If you put in money you need for rent or bills, take care of those first.\n- Talk it over with someone you trust." + (h.n && s.price && h.btc * s.price < h.spent ? `\nFor the facts: you're down ${usd(h.spent - h.btc * s.price)} on paper right now.` : "") + "\nIf it keeps weighing on you, talking to a counselor can really help."; },
+    joke: () => pick(JOKES),
+    hello: (s) => pick(["Hey.", "Yo.", "What's good."]) + (s.price ? ` BTC is at **${usd(s.price)}**.` : "") + " What do you want to know?",
+    thanks: () => pick(["Anytime.", "Got you.", "No problem."]), bye: () => pick(["Later.", "Take it easy.", "Night. I'll be here."]),
+    who: () => "I'm a small AI built into your tracker. I'm not ChatGPT. A tiny neural network on this device works out what you're asking, and I answer from your tracker's numbers.\nWhat you type stays on this device. If you use the mic, your browser may send the audio to Apple or Google to turn it into text.\nIn testing I was right about 9 times out of 10, so double-check anything important.",
+    help: () => "You can ask me about:\n- The price, signal, scores and past cycles\n- Why it moved, coming events, ETF flows, fear and greed\n- Your buys, your plan and feedback on both\n- Math, like \"what if BTC hits 100k\"\n- Your $5K goal, tonight's chapter or a side hustle idea\n- What a word means\nI can also save a buy (\"I bought $50 at 47k\") or open a tab.",
+    time: () => `It's ${new Date().toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}.`,
+    other: (s, q) => (OTHERCOIN.test(q.toLowerCase()) ? "I only track Bitcoin, so I don't have that one." : "That's outside what I know. I only cover your tracker: BTC, your buys, your plan and your goals.")
+  };
+  async function idea(q) {
+    let d; try { d = await (await fetch("data/ideas.json")).json(); } catch (e) { return none("the ideas list"); }
+    const m = money(digits(q)), cap = [["b1", 50], ["b2", 300], ["b3", 500], ["b4", 1000], ["b5", 3000], ["b6", 1e9]], b = m ? (cap.find((x) => m <= x[1]) || cap[5])[0] : null, list = d.ideas.filter((x) => (b ? x.b === b : x.b === "b1" || x.b === "b2") && x.name !== idea.last);
+    const x = pick(list.length ? list : d.ideas); idea.last = x.name; return `**${x.name}**\n${x.pays}\n- **To start:** ${x.cost}\n- **Money:** ${x.money}\n- **Risk:** ${x.risk}\nThe Assets tab has the steps.`;
+  }
+  function nav(q) {
+    const l = q.toLowerCase(), t = /\b(asset|hustle|idea)/.test(l) ? "assets" : /\b(night|bedtime|story|chapter)/.test(l) ? "night" : /\b(income|goal|5k)\b/.test(l) ? "plan" : /\b(dca|buy plan)\b/.test(l) ? "btc" : /\bplan\b/.test(l) ? "plan" : /\b(btc|bitcoin|main|home|chart|first|price)\b/.test(l) && !/\b(refresh|reload|update|latest|newest|sync)\b/.test(l) ? "btc" : null;
+    if (!t) { files = null; $("refresh").click(); return { text: "Refreshing the numbers now.", more: ["What's the price?"] }; }
+    const b = document.querySelector(`#tabbar [data-tab=${t}]`); b.click(); const name = { btc: "BTC", assets: "Assets", plan: "Plan", night: "Night" }[t]; setTimeout(() => $("cb").close(), 700); return { text: `Opening the ${name} tab.`, more: [] };
+  }
+  function logbuy(q, s) {
+    const l = digits(q); let price = null, usdIn = null, m = l.match(/(?:\bat|@)\s*(\$?\s*\d[\d,.]*\s*(?:k|thousand)?)\b/); if (m) { price = money(m[1]); if (price < 1000 && price >= 10) price *= 1000; }
+    const rest = m ? l.replace(m[0], " ") : l, sats = rest.match(/(\d[\d,]*)\s*sats?\b/), coin = rest.match(/(\d*\.\d+|\d+)\s*(?:btc|bitcoins?)\b/); price = price || s.price;
+    if (!price) return { text: none("the price"), more: [] };
+    if (sats) usdIn = parseFloat(sats[1].replace(/,/g, "")) / 1e8 * price; else if (coin && parseFloat(coin[1]) < 10 && !/\$\s*\d|dollar|buck/.test(rest)) usdIn = parseFloat(coin[1]) * price; else usdIn = money(rest);
+    if (!usdIn) { pending = { kind: "amount", price }; return { text: "How much did you spend? You can say something like **$50**.", more: [] }; }
+    const when = new Date(Date.now() - (/\byesterday\b/.test(l) ? 864e5 : 0)).toLocaleDateString("en-CA"), buy = { date: when, usd: Math.round(usdIn * 100) / 100, price: Math.round(price * 100) / 100 };
+    pending = { kind: "confirm", buy }; return { text: `Save this buy? **${usd(buy.usd)}** at **${usd(buy.price)}** on ${day(when)}. That's ${(buy.usd / buy.price).toFixed(6)} BTC.` + (m ? "" : "\nI used today's price. If yours was different, tell me again with \"at\" and the price."), more: [["Yes, save it", "yes"], ["No", "no"]] };
+  }
+  async function saveBuy(buy) { const { buys = [] } = await chrome.storage.local.get("buys"); buys.push(buy); buys.sort((a, b) => a.date.localeCompare(b.date)); await chrome.storage.local.set({ buys }); $("refresh").click(); }
+  async function undoBuy(buy) { const { buys = [] } = await chrome.storage.local.get("buys"), i = buys.findIndex((b) => b.date === buy.date && b.usd === buy.usd && b.price === buy.price); if (i >= 0) buys.splice(i, 1); await chrome.storage.local.set({ buys }); $("refresh").click(); return i >= 0; }
+
+  // What each topic leads to when someone says "why" or "tell me more", and the follow-ups offered.
+  const NEXT = { price: "top", signal: "change", change: "scores", should: "backtest", compare: "top", top: "compare", events: "mood", mood: "etf", etf: "research", research: "etf", forecast: "signal", backtest: "compare", halving: "compare", scores: "average", average: "weekly", weekly: "research", tech: "research", buys: "feedback", plan: "feedback", feedback: "plan", simple: "signal", goal: "idea", idea: "idea", night: "goal", worry: "simple", joke: "joke" };
+  const QUESTION = { price: "What's the price?", signal: "What does the signal mean?", change: "What has to change for a buy zone?", should: "Should I buy now?", compare: "How does this compare with past cycles?", top: "Where are the top and low?", events: "What events are coming up?", mood: "How scared is the market?", etf: "How are ETF flows?", research: "Why did BTC move?", forecast: "Where is BTC going?", backtest: "Has this signal worked before?", halving: "When is the next halving?", scores: "Is BTC cheap or expensive?", average: "Where are the averages and support?", weekly: "How did the last weeks close?", tech: "Is BTC following stocks?", buys: "How are my buys doing?", plan: "How is my plan going?", feedback: "Give me feedback on my buys", simple: "Give me a quick summary", goal: "How close am I to my $5K goal?", night: "What's tonight's chapter?", idea: "Give me a side hustle idea", nav: "Refresh the numbers", logbuy: "Log a buy", define: "What does DCA mean?", worry: "I'm stressed about my money", joke: "Tell me a joke", who: "Who are you?", help: "What can you do?", time: "What day is it?" };
+  const CANON = new Map(Object.entries(QUESTION).map(([k, v]) => [v.toLowerCase(), k])); ASK.forEach((q, i) => CANON.set(q.toLowerCase(), ["signal", "feedback", "research", "maths"][i]));
+  const moreFor = (t) => { const a = NEXT[t], b = a && NEXT[a]; return [a, b].filter((x, i, l) => x && x !== t && l.indexOf(x) === i).map((x) => QUESTION[x]); };
+
+  async function answer(q, forced) {
+    const low = q.toLowerCase().replace(/’/g, "'"), s = await snapshot();
+    if (/\b(kill myself|killing myself|end my life|end it all|suicid|want to die|don'?t want to (be here|live)|hurt myself|better off dead)\b/.test(low)) { pending = null; return { text: "I'm really glad you said that. You matter a lot more than any number on this page.\nAre you safe right now? If you might act on this, please call or text **988** now. It's the Suicide & Crisis Lifeline in the US, free, any time. If you're in danger, call **911**.\nIf someone you trust is close by, tell them what you just told me and stay with them.", more: [] }; }
+    if (pending) {
+      const p = pending, yes = forced === "yes" || /^(y|ye|yes|yeah|yep|yup|sure|ok|okay|save it|do it|correct|right)\b/.test(low), no = forced === "no" || /^(n|no|nah|nope|cancel|stop|never ?mind|wrong|don'?t)\b/.test(low);
+      if (p.kind === "confirm" && yes) { pending = { kind: "undo", buy: p.buy }; await saveBuy(p.buy); last = "buys"; return { text: `Saved: ${usd(p.buy.usd)} at ${usd(p.buy.price)}. It's only on this device.`, more: [["Undo that", "undo"], "How are my buys doing?"] }; }
+      if (p.kind === "undo" && (forced === "undo" || /^undo\b/.test(low))) { pending = null; return { text: (await undoBuy(p.buy)) ? "Removed it." : "I couldn't find that buy to remove.", more: ["How are my buys doing?"] }; }
+      if (p.kind !== "undo" && no) { pending = null; return { text: "Okay, I didn't save anything.", more: [] }; }
+      if (p.kind === "amount" && /\d/.test(digits(q))) { pending = null; return logbuy(digits(q) + (p.price !== s.price ? " at " + p.price : ""), s); }
+      if (p.kind !== "undo") pending = null;
+    }
+    if (forced === "undo") return { text: "There's nothing to undo.", more: [] };
+    const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
+    let t = forced || CANON.get(low.trim()), rank = null;
+    if (!t) { rank = classify(q, await loadNet()); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
+    if (rank && rank[0][1] < .4) { const opts = rank.filter((r) => QUESTION[r[0]]).slice(0, 3).map((r) => QUESTION[r[0]]); return { text: "I'm not sure what you meant. Was it one of these?", more: opts }; }
+    if (t === "repeat") { const p = [...msgs].reverse().find((x) => x.who === "ai"); return { text: p ? p.text : "I haven't said anything yet.", more: [] }; }
+    if (t === "more") { t = last ? NEXT[last] || "simple" : "simple"; }
+    if (t === "nav") return nav(q); if (t === "logbuy") return logbuy(q, s);
+    if (!["hello", "thanks", "bye", "who", "help", "time", "other", "define"].includes(t)) last = t;
+    if (t === "idea") return { text: await idea(q), more: ["Give me another idea", QUESTION.goal] };
+    return { text: SAY[t](s, q), more: t === "other" || t === "hello" ? ASK.slice(0, 3) : t === "help" ? [QUESTION.simple, QUESTION.feedback, QUESTION.idea] : moreFor(t) };
+  }
+
+  // ---------- Voice ----------
+  const canSpeak = "speechSynthesis" in window, Rec = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
+  function say(text) {
+    if (!canSpeak) return; speechSynthesis.cancel();
+    const clean = text.replace(/\*\*/g, "").replace(/^- ✓ /gm, "Passing: ").replace(/^- ✗ /gm, "Not yet: ").replace(/^- /gm, "").replace(/−(?=\d)/g, "minus ").replace(/\+(?=\d)/g, "up ").replace(/\bBTC\b/g, "bitcoin").replace(/\$([\d,]+)M\b/g, "$1 million dollars").replace(/~/g, "about ").replace(/([^.!?:,\n])\n/g, "$1. ").replace(/\n/g, " ");
+    const u = new SpeechSynthesisUtterance(clean); u.lang = "en-US"; u.rate = 1.05; speechSynthesis.speak(u);
+  }
+  function voiceButton() { const b = $("cbVoice"); b.hidden = !canSpeak; b.textContent = speak ? "🔊" : "🔈"; b.setAttribute("aria-pressed", speak); }
+  $("cbVoice").onclick = () => { speak = !speak; store(localStorage, LS + ":speak", speak); if (!speak && canSpeak) speechSynthesis.cancel(); voiceButton(); foot(speak ? "Answers will be read out loud." : ""); };
+  const foot = (t) => { $("cbFoot").textContent = t || "Runs on this device. Can be wrong. Not financial advice."; };
+  if (Rec) {
+    $("cbMic").hidden = false;
+    $("cbMic").onclick = () => {
+      if (rec) { rec.stop(); return; } if (canSpeak) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance("")); } // the empty line lets iPhones speak the answer later
+      const r = (rec = new Rec()); r.lang = "en-US"; r.interimResults = true; let heard = "", failed = "";
+      r.onresult = (e) => { heard = [...e.results].map((x) => x[0].transcript).join(""); $("cbIn").value = heard; };
+      r.onerror = (e) => { failed = e.error; };
+      r.onend = () => { rec = null; $("cbMic").classList.remove("on"); $("cbMic").setAttribute("aria-label", "Ask by voice"); foot(failed === "not-allowed" || failed === "service-not-allowed" ? "The mic is blocked. Allow it in your browser settings, or type instead." : heard ? "" : "I didn't hear anything. Tap the mic and try again."); if (heard.trim()) { $("cbIn").value = ""; send(heard, { aloud: true }); } };
+      try { r.start(); $("cbMic").classList.add("on"); $("cbMic").setAttribute("aria-label", "Stop listening"); foot("Listening…"); } catch (e) { rec = null; foot("The mic didn't start. Type your question instead."); }
+    };
+  }
+
+  async function send(q, o = {}) {
+    q = q.trim(); if (!q || busy) return; busy = true;
+    if (!msgs.length) log.textContent = ""; log.querySelectorAll(".cbChips").forEach((e) => e.remove());
+    const mine = bubble("user", q); down(); let a;
+    try { a = await answer(q, o.run); } catch (e) { console.error(e); a = { text: "I couldn't load. Check your connection, then try again.", more: [q] }; }
+    bubble("ai", a.text); chips(a.more.filter((x) => x !== q)); down();
+    if (mine.getBoundingClientRect().top < log.getBoundingClientRect().top) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; // long answer: start at its top
+    msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text }]; store(sessionStorage, LS, msgs); busy = false;
+    if (speak || o.aloud) say(a.text);
+  }
+  $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); };
+  $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
+  $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
+  $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = null; store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
+  $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
+  $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
+  window.__ask = { classify: async (q) => classify(q, await loadNet()), answer };
+})();
