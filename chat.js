@@ -325,6 +325,9 @@
     }
     if (forced === "undo") return { text: "There's nothing to undo.", more: [] };
     const m = maths(q, s); if (m) { last = "buys"; return { text: m, more: [QUESTION.buys, QUESTION.signal] }; }
+    // "what is passive income": a plain definition. Words that also have a live number on the page go to the network instead.
+    const w = subject(q), g = /^\W*(?:what(?:'?s| is| are)|define|explain|what does)\b(?! (?:the|my)\b)/.test(low) && TERMS.find((x) => x[0].test(w) && w.match(x[0])[0].length >= w.length * .8);
+    if (!forced && g && !/fear|greed|realized|average|funding|support|btc|bitcoin|volume|halv|etf|nasdaq/.test(w)) return { text: g[1], more: [QUESTION.simple] };
     let t = forced || CANON.get(low.trim()), rank = null;
     if (!t) { rank = classify(q, await loadNet()); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
     if (rank && t !== "other" && t !== "define" && rank[0][1] < .6 && !/\b(btc|bitcoin|my|signal|buy|sell|market|price|plan|cycle|it)\b/.test(low) && (FACT.test(q) || (await ideaFor(q).catch(() => null)))) { const g = await general(q); if (g.src || /^\*\*/.test(g.text)) return g; }
