@@ -427,7 +427,7 @@
   const OFFIDEA = /\b(btc|bitcoin|crypto|signal|halving|my (buys?|plan|btc|bag|goal|habits)|bought|events?|price of|fear|etfs?|nasdaq|fed|forecast|trend)\b/;
   function unnumber(q) { // swap a list number for the idea it points to
     if (last !== "idea" || !shelf || /^\W*\d{1,2}\W*$/.test(q)) return q; const l = q.toLowerCase();
-    if (OFFIDEA.test(l) || /\b(more|ideas|hustles|list|give|top|next|others?|another|under|over|below|budget|around|between|bucks|dollars|percent|hours?|days?|weeks?|months?|years?|people|jobs?)\b|[$%]/.test(l)) return q;
+    if (OFFIDEA.test(l) || /\b(more|ideas|hustles|list|give|top|next|others?|another|under|over|below|budget|around|between|bucks|dollars|percent|hours?|days?|weeks?|months?|years?|people|jobs?)\b|[$%]|\d\s*(k|grand)\b|\d\s*(-|–)\s*\d/.test(l)) return q;
     const says = (ideas || []).some((x) => flatten(q).includes(flatten(x.name)) && (shelf.items.includes(x) || x.name.length > 4));
     return q.replace(/(?:\b(?:number|no\.?|idea|option)\s*|#\s*)?\b(\d{1,2})(?:st|nd|rd|th)?\b(?:\s+one\b)?/gi, (m, n) => { if (says) return ""; const x = shelf.items[n - 1]; if (!x) return m; const name = flatten(x.name).trim(); return words(x.name).some((w) => words(q).includes(w)) ? "" : name; });
   }
