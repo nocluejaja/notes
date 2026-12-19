@@ -92,6 +92,36 @@
     return [...sum].map((p, i) => [m.labels[i], p]).sort((a, b) => b[1] - a[1]);
   }
 
+  // ---------- The bigger brain: understands what a sentence means, not just its words ----------
+  // It is a 10 MB download kept on the device. If the page dies twice while starting it, it stays off and the small one answers.
+  const BK = LS + ":brain"; let brain = null, brainWait = null, jobs = new Map(), jobId = 0;
+  function loadBrain() {
+    if (brainWait) return brainWait; const was = store(localStorage, BK); const tries = (was && was.starting) || 0; if (tries >= 2 || !window.Worker || !window.WebAssembly) return (brainWait = Promise.resolve(null));
+    store(localStorage, BK, { starting: tries + 1 }); addEventListener("pagehide", () => { if (!brain) store(localStorage, BK, {}); }); // closing the page is not a crash
+    return (brainWait = new Promise((done) => {
+      const stop = () => { store(localStorage, BK, {}); brain = null; jobs.forEach((f) => f(null)); jobs.clear(); done(null); }; let w;
+      try { w = new Worker("data/brain/worker.js?v=1", { type: "module" }); } catch (e) { return stop(); }
+      w.onerror = stop; w.onmessage = async (m) => {
+        const d = m.data; if (d.id) { const f = jobs.get(d.id); jobs.delete(d.id); return f && f(d.v || null); } if (d.failed) return stop(); if (!d.ready) return;
+        store(localStorage, BK, { ok: 1 });
+        try {
+          const buf = await (await fetch("data/brain/head.bin?v=1")).arrayBuffer(), n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let at = 4 + n;
+          h.w = new Int8Array(buf, at, h.labels.length * h.dim); at += h.w.length; h.v = new Int8Array(buf, at, h.names.length * h.dim);
+          h.embed = (text) => new Promise((ok) => { const id = ++jobId; jobs.set(id, ok); w.postMessage({ id, text }); setTimeout(() => { if (jobs.delete(id)) ok(null); }, 1500); }); brain = h; done(h);
+        } catch (e) { stop(); }
+      };
+    }));
+  }
+  const mul = (v, m, r, d, k) => { let t = 0; for (let i = 0; i < d; i++) t += v[i] * m[r * d + i]; return t * k; };
+  async function understand(q) { // both brains vote; the small one alone until the bigger one is ready
+    const base = classify(q, await loadNet()), v = brain && (await brain.embed(q)); if (!v) return base;
+    const z = brain.labels.map((l, i) => mul(v, brain.w, i, brain.dim, brain.ws) + brain.bias[i]), top = Math.max(...z), e = z.map((x) => Math.exp(x - top)), sum = e.reduce((a, x) => a + x, 0), by = new Map(brain.labels.map((l, i) => [l, e[i] / sum]));
+    return base.map(([l, p]) => [l, (p + (by.get(l) || 0)) / 2]).sort((a, b) => b[1] - a[1]);
+  }
+  async function alike(text) { // how close each idea is to what was said
+    const v = brain && (await brain.embed(text)); return v ? new Map(brain.names.map((n, i) => [n, mul(v, brain.v, i, brain.dim, brain.vs)])) : null;
+  }
+
   // ---------- The page's numbers ----------
   let files = null, filesAt = 0;
   async function snapshot() {
@@ -453,6 +483,7 @@
     return { text: `**${x.name}**\n${out.join("\n")}`, src: cite(src), more: [...next, "What do you think of it?"] };
   }
   async function about(q) { // null when this isn't about one idea
+    if (/^\W*i(?:[’']?m| am)? (really )?(have|own|got|like|love|enjoy|into|good)\b/i.test(q) && !/\?/.test(q)) return null; // telling me about yourself
     const l = digits(q).toLowerCase().replace(/[’']/g, ""); const here = last === "idea", all = await getIdeas(), fl = flatten(l);
     let keys = ASPECT.filter((a) => a[1].test(l)).map((a) => a[0]); if (keys.includes("earn")) keys = keys.filter((k) => k !== "cost" || /\b(cost|start)/.test(l));
     const named = all.filter((x) => { const n = flatten(x.name); return fl.includes(n) && (here || n.trim().includes(" ")); }).sort((x, y) => y.name.length - x.name.length); let x = named[0]; if (OFFIDEA.test(l) && !x) return null;
@@ -468,12 +499,13 @@
     return { text: (odd.length ? "I'm not sure about that part, but here's what I have.\n" : "") + card(x), more: ["How do I start it?", "What do you think of it?", "Show more ideas"] };
   }
   async function fits(q) { // "I like cooking", "something with bikes", "I have a garage": search inside every idea
-    const l = q.toLowerCase().replace(/[’']/g, ""), m = l.match(/\b(?:something|anything|ideas?|hustles?|business(?:es)?|one|ones|jobs?) (?:with|for|about|involving|using|around|where i|that uses?)\s+(.+)|\bi(?:m| am)? (?:like|love|enjoy|have|own|got|know|know how to|into|good at|really good at|really like|really into)\s+(.+)|\b(?:good|great) at\s+(.+)/); if (!m || OFFIDEA.test(l) || budget(digits(l)) || /\b(i have (a )?(question|no)|i like (it|that|this)|i love (you|it|that))\b/.test(l)) return null;
-    if (last !== "idea" && !/\b(ideas?|hustles?|business(es)?|gigs?|money|earn|side)\b/.test(l)) return null;
-    const want = [...new Set(words(m[1] || m[2] || m[3]))].filter((w) => !FILL.has(w) && !/^(lot|few|old|new|extra|spar|free|tim|can|use|using|work|lov|lik|me|give|idea|there|any)$/.test(w)); if (!want.length) return null;
+    const l = q.toLowerCase().replace(/[’']/g, ""), m = l.match(/\b(?:something|anything|ideas?|hustles?|business(?:es)?|one|ones|jobs?) (?:with|for|about|involving|using|around|where i|that uses?)\s+(.+)|\bi(?:m| am)? (?:like|love|enjoy|have|own|got|know|know how to|into|good at|good with|really good at|really good with|really like|really into)\s+(.+)|\b(?:good|great) (?:at|with)\s+(.+)/); if (!m || OFFIDEA.test(l) || budget(digits(l)) || /\b(i have (a )?(question|no)|i like (it|that|this)|i love (you|it|that))\b/.test(l)) return null;
+    if (last !== "idea" && !/\b(ideas?|hustles?|business(es)?|gigs?|money|earn|side)\b|^\W*(something|anything) (with|for|about|involving|using)\b|\bgood (at|with)\b/.test(l)) return null;
+    const want = [...new Set(words(m[1] || m[2] || m[3]))].filter((w) => !FILL.has(w) && !/^(lot|few|old|new|extra|spar|free|tim|can|use|using|work|lov|lik|me|give|idea|there|any)$/.test(w)); if (!want.length && !(brain && /\b(old|people|seniors?)\b/.test(l))) return null;
     const all = await getIdeas(), body = all.map((x) => [x, new Set(words(x.name)), new Set(words(`${x.pays} ${x.first || ""}`))]), df = (w) => body.filter((y) => y[1].has(w) || y[2].has(w)).length;
-    let ws = want.map((w) => [w, 1]); if (!want.some(df)) { const n = await loadNet().catch(() => null); if (n) want.forEach((w) => near(n, m[1] || m[2] || m[3]).forEach(([v, c]) => ws.push([v, c]))); }
-    const hit = body.map(([x, a, b]) => [x, ws.reduce((t, [w, c]) => t + (a.has(w) ? 2 * c : b.has(w) ? c : 0) / Math.sqrt(1 + df(w)), 0)]).filter((y) => y[1] > 0).sort((y, z) => z[1] - y[1] || weigh(z[0]).raw - weigh(y[0]).raw).map((y) => y[0]); if (!hit.length) return null;
+    let ws = want.map((w) => [w, 1]); if (!brain && !want.some(df)) { const n = await loadNet().catch(() => null); if (n) want.forEach((w) => near(n, m[1] || m[2] || m[3]).forEach(([v, c]) => ws.push([v, c]))); }
+    const sim = await alike((m[1] || m[2] || m[3]).replace(/^(a|an|the|my)\s+/, "")).catch(() => null), ok = sim ? [...sim.values()].sort((y, z) => z - y)[9] : 0;
+    const hit = body.map(([x, a, b]) => [x, (sim && sim.get(x.name) >= Math.max(.34, ok) ? sim.get(x.name) : 0) + (sim ? .6 : 1) * ws.reduce((t, [w, c]) => t + (a.has(w) ? 2 * c : b.has(w) ? c : 0) / Math.sqrt(1 + df(w)), 0)]).filter((y) => y[1] > 0).sort((y, z) => z[1] - y[1] || weigh(z[0]).raw - weigh(y[0]).raw).map((y) => y[0]); if (!hit.length) return null;
     const items = hit.slice(0, 5); items.forEach((x) => seen.add(x.name)); shelf = { items, rest: hit.slice(5), b: null, kind: null };
     return { text: `${items.length === 1 ? "This one fits" : "These fit"} that best:\n${items.map((x, i) => `${i + 1}. **${x.name}:** ${short(x)}`).join("\n")}\nSay a number to hear more, or ask me which one is best.`, more: items.length > 1 ? ["Which one is best?", "Show more ideas"] : ["Tell me about number 1"] };
   }
@@ -531,7 +563,7 @@
     const w = subject(q), g = /^\W*(?:what(?:'?s| is| are)|define|explain|what does)\b(?! (?:the|my)\b)/.test(low) && TERMS.find((x) => x[0].test(w) && w.match(x[0])[0].length >= w.length * .8);
     if (!forced && g && !/fear|greed|realized|average|funding|support|btc|bitcoin|volume|halv|etf|nasdaq/.test(w)) return { text: g[1], more: [QUESTION.simple] };
     let t = forced || CANON.get(low.trim()), rank = null;
-    if (!t) { rank = classify(q, await loadNet()); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
+    if (!t) { rank = await understand(q); t = rank[0][0]; if (OTHERCOIN.test(low) && !/\b(btc|bitcoin|nasdaq|vs|than|difference)\b/.test(low) && t !== "define") { t = "other"; rank[0][1] = 1; } }
     if (rank && t === "logbuy" && (!/\b(bought|buys?|buying|purchas\w*|log|logged|record|save|add|mark|put|grabbed|picked up|scooped|copped|threw|dropped|spent|got|track|note|enter|made|btc|bitcoins?|sats?|dca)\b/.test(low) || /\b(list|ideas?|budget|hustles?)\b/.test(low))) { rank.shift(); t = rank[0][0]; rank[0][1] = Math.min(rank[0][1], .39); }
     if (rank && t !== "other" && t !== "define" && rank[0][1] < .6 && !/\b(btc|bitcoin|my|signal|buy|sell|market|price|plan|cycle|it)\b/.test(low) && (FACT.test(q) || (await ideaFor(q).catch(() => null)))) { const g = await general(q); if (g.src || /^\*\*/.test(g.text)) return g; }
     if (t === "define") { const d = term(q); if (d && d.strong) return { text: d.text, more: [QUESTION.signal] }; return general(q, d && d.text); }
@@ -569,7 +601,7 @@
     };
   }
 
-  async function send(q, o = {}) {
+  async function send(q, o = {}) { loadBrain();
     q = q.trim(); if (!q || busy) return; busy = true;
     if (!msgs.length) log.textContent = ""; log.querySelectorAll(".cbChips").forEach((e) => e.remove());
     const mine = bubble("user", q); down(); let a;
@@ -579,11 +611,11 @@
     msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text, src: a.src }]; store(sessionStorage, LS, msgs); remember(); busy = false;
     if (speak || o.aloud) say(a.text);
   }
-  $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); };
+  $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); loadBrain(); };
   $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
   $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
   $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = shelf = picked = null; seen = new Set(); remember(); store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
   $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
   $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
-  window.__ask = { classify: async (q) => classify(q, await loadNet()), answer };
+  window.__ask = { loadBrain, understand, alike, classify: async (q) => classify(q, await loadNet()), answer };
 })();
