@@ -12,7 +12,7 @@
  "lastSignal": "scale",
  "trendUp": false,
  "levels": {
-  "47000": true,
+  "47000": false,
   "50000": false,
   "55000": false,
   "72000": false,
@@ -122,8 +122,8 @@
    }
   ]
  },
- "lastRun": "2026-12-20T13:27:26.009Z",
- "lastPrice": 47232.97,
+ "lastRun": "2026-12-20T18:31:27.486Z",
+ "lastPrice": 46717.48,
  "lastWeekReported": "2026-12-14",
  "nearSent": {
   "47000": true,
