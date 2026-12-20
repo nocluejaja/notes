@@ -23,7 +23,7 @@
 #cb button:focus-visible,#cbOpen:focus-visible,#cb textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}`;
   const HTML = `<button id="cbOpen" type="button">💬 Ask</button>
 <dialog id="cb" aria-labelledby="cbTitle">
-  <div class="cbTop"><b id="cbTitle">Ask your tracker</b><button id="cbVoice" type="button" aria-label="Read answers out loud" aria-pressed="false">🔈</button><button id="cbNew" type="button">Clear</button><button id="cbX" type="button" aria-label="Close chat">✕</button></div>
+  <div class="cbTop"><b id="cbTitle">Ask your tracker</b><button id="cbBig" type="button" aria-label="Big AI" aria-pressed="false">🧠</button><button id="cbVoice" type="button" aria-label="Read answers out loud" aria-pressed="false">🔈</button><button id="cbNew" type="button">Clear</button><button id="cbX" type="button" aria-label="Close chat">✕</button></div>
   <div id="cbLog" role="log" aria-live="polite"></div>
   <form id="cbForm"><button id="cbMic" type="button" aria-label="Ask by voice" hidden>🎤</button><textarea id="cbIn" rows="1" maxlength="400" aria-label="Your question" placeholder="Ask a question"></textarea><button type="submit">Send</button></form>
   <p class="cbFoot" id="cbFoot"></p>
@@ -579,6 +579,55 @@
     return { text: SAY[t](s, q), more: t === "hello" ? ASK.slice(0, 3) : t === "help" ? [QUESTION.simple, QUESTION.feedback, QUESTION.idea] : moreFor(t) };
   }
 
+  // ---------- The big AI (off until he turns it on): a 1 GB language model on this phone's graphics chip ----------
+  // It only writes answers to everyday questions. Bitcoin, buys and plan answers stay on the page's own numbers.
+  // If the page dies twice while it is loading or writing, it turns itself off.
+  const BIG = "LiquidAI/LFM3-1.7B-GGUF", BIGK = LS + ":big"; let big = store(localStorage, BIGK) || {}, bigLLM = null, bigWait = null, bigReady = false, bigNote = "";
+  const bigSave = () => store(localStorage, BIGK, big);
+  if (big.busy) { big.strikes = (big.strikes || 0) + 1; big.busy = 0; if (big.strikes >= 2) { big.on = false; bigNote = "I turned the big AI off because the page closed while it was running. Tap 🧠 to try again."; } bigSave(); }
+  const bigButton = () => $("cbBig").setAttribute("aria-pressed", !!big.on);
+  const engine = () => import("./data/big/index.js?v=1").then((m) => (bigLLM = bigLLM || new m.WebGLLM({ contextLength: 2048, promptCacheBytes: 32 * 2 ** 20, promptCacheDiskBytes: 0 })));
+  function bigLoad() {
+    if (!big.on) return Promise.resolve(null);
+    return (bigWait = bigWait || (async () => {
+      const { WebGLLM } = await import("./data/big/index.js?v=1"); if (!WebGLLM.isSupported()) throw Object.assign(new Error("unsupported"), { code: "webgl2-unavailable" });
+      const l = await engine(); let started = false;
+      await l.loadModel(BIG, { contextLength: 2048, onProgress: (p) => { if (p.phase === "load" && !started) { started = true; big.busy = 1; bigSave(); } if ($("cb").open && !busy) foot(p.phase === "download" ? `Downloading the big AI: ${Math.min(100, Math.round((p.progress / 0.9) * 100))}% (one time, about 1 GB)` : "Starting the big AI…"); } });
+      big.busy = 0; big.strikes = 0; bigSave(); bigReady = true; if ($("cb").open && !busy) foot("Big AI is on."); return l;
+    })().catch((e) => {
+      console.error(e); big.busy = 0; bigWait = null; bigReady = false;
+      if (/webgl2-unavailable|unsupported|model-not-supported/.test(e.code + " " + e.message)) { big.on = false; bigButton(); foot("This phone's browser can't run the big AI, so I turned it off."); }
+      else if (/storage-full/.test(e.code)) { big.on = false; bigButton(); foot("Not enough free space for the big AI (about 1 GB), so I turned it off."); }
+      else foot("The big AI didn't load this time. The regular Ask still works."); bigSave(); return null;
+    }));
+  }
+  function bigDrop() { bigReady = false; bigWait = null; if (bigLLM) bigLLM.unloadModel().catch(() => {}); if (big.busy) { big.busy = 0; bigSave(); } }
+  $("cbBig").onclick = async () => {
+    if (busy) return;
+    if (!big.on) {
+      if (!confirm("Turn on the big AI?\n\nIt downloads about 1 GB one time, so use Wi-Fi. It runs on this phone and your questions stay here.\n\nIt's smarter for everyday questions but can still be wrong. It could close the page on some phones. If that happens twice, it turns itself off.")) return;
+      big = { on: true }; bigSave(); bigButton(); foot("Getting the big AI ready…"); bigLoad(); return;
+    }
+    big.on = false; bigSave(); bigButton(); const del = confirm("Big AI is off. Also delete its 1 GB download from this phone?"); bigDrop();
+    if (del) await engine().then((l) => l.models.delete(BIG)).catch(() => {}); foot(del ? "Big AI is off and deleted." : "Big AI is off. Tap 🧠 to turn it back on.");
+  };
+  const MONEYQ = /\b(btc|bitcoin|crypto|coins?|sats?|price|signal|buy|buys|bought|buying|sell|selling|sold|hold|holding|dca|plan|invest\w*|stocks?|market|etf|halving|fear|greed|portfolio|lost|losing|loss|losses|average|wallet|exchange)\b/i;
+  const wantsBig = (q, a) => big.on && bigReady && !MONEYQ.test(q) && !a.more.some((m) => Array.isArray(m)) && !/988|Save this buy|How much did you spend|^Saved:|Removed it|didn't save/.test(a.text) &&
+    (/^I'm not sure what you meant|^I don't have a good answer/.test(a.text) || !!a.src || /My take on| out of 10:/.test(a.text) || /^\W*(write|draft|explain|describe|tell me (why|how)|how (do|can|should|would|could) i|why|what should|help me|give me (tips|advice|a plan)|is it (smart|better)|which (is|one|would)|compare|should i|what do you think|can you)\b/i.test(q));
+  const BIGSYS = "You are Ask, a friendly helper in Jay's phone app. He's working toward $5,000 a month from side hustles. Answer in 2 to 5 short, plain sentences. When he asks what you think, give your opinion and one reason. If notes are given, use them and don't contradict them. Never make up prices, costs or facts you aren't sure of. Never give advice about buying, selling or holding bitcoin, crypto or stocks. Don't use placeholders like [Your Name].";
+  const ADVICE = /\b(buy|buying|sell|selling|hold|holding|cut (your )?loss(es)?|stay out|all in|load up|dump|invest|investing)\b[^.!?]*\b(btc|bitcoin|crypto|coins?|stocks?|market|shares)\b|\b(btc|bitcoin|crypto|stocks?)\b[^.!?]*\b(buy|sell|hold|invest)|\b(pause|stop|keep|start) (buying|selling)|\bstay out\b|\bcut (your )?loss|\b(buy|sell) (it|everything|now|more|the dip)\b|\btake profits?\b/i;
+  async function bigReply(q, a, el) {
+    const notes = a.src || /My take on| out of 10:/.test(a.text) ? a.text.replace(/\*\*/g, "").slice(0, 1200) : "";
+    const hist = msgs.slice(-4).map((m) => ({ role: m.who === "user" ? "user" : "assistant", content: m.text.replace(/\*\*/g, "").slice(0, 600) }));
+    let out = ""; big.busy = 1; bigSave();
+    try {
+      const st = await bigLLM.chat.completions.create({ model: BIG, stream: true, reasoning_effort: "none", max_tokens: 260, temperature: 0.4, messages: [{ role: "system", content: BIGSYS }, ...hist, { role: "user", content: (notes ? "Notes: " + notes + "\n\n" : "") + q }] });
+      for await (const c of st) { out += (c.choices[0] && c.choices[0].delta && c.choices[0].delta.content) || ""; el.textContent = ""; fill(el, out.replace(/<think>[\s\S]*?(<\/think>|$)/g, "") || "…"); down(); }
+    } finally { big.busy = 0; big.strikes = 0; bigSave(); }
+    out = out.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+    return !out || ADVICE.test(out) || /\[[A-Z][^\]]{2,30}\]/.test(out) ? null : out;
+  }
+
   // ---------- Voice ----------
   const canSpeak = "speechSynthesis" in window, Rec = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
   function say(text) {
@@ -606,16 +655,17 @@
     if (!msgs.length) log.textContent = ""; log.querySelectorAll(".cbChips").forEach((e) => e.remove());
     const mine = bubble("user", q); down(); let a;
     try { a = await answer(q, o.run); } catch (e) { console.error(e); a = { text: "I couldn't load. Check your connection, then try again.", more: [q] }; }
+    if (wantsBig(q, a)) { const el = bubble("ai", "…"); down(); const t = await bigReply(q, a, el).catch((e) => { console.error(e); return null; }); el.remove(); if (t) a = { text: t, src: a.src, more: a.more }; }
     bubble("ai", a.text, a.src); chips(a.more.filter((x) => x !== q)); down();
     if (mine.getBoundingClientRect().top < log.getBoundingClientRect().top) log.scrollTop += mine.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; // long answer: start at its top
     msgs = [...msgs.slice(-40), { who: "user", text: q }, { who: "ai", text: a.text, src: a.src }]; store(sessionStorage, LS, msgs); remember(); busy = false;
     if (speak || o.aloud) say(a.text);
   }
-  $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); foot(); draw(); loadNet().catch(() => {}); loadBrain(); };
-  $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
+  $("cbOpen").onclick = () => { $("cb").showModal(); voiceButton(); bigButton(); foot(bigNote); bigNote = ""; draw(); bigLoad(); loadNet().catch(() => {}); loadBrain(); };
+  $("cbX").onclick = () => $("cb").close(); $("cb").onclose = () => { bigDrop(); if (rec) rec.abort(); if (canSpeak && !speak) speechSynthesis.cancel(); };
   $("cb").onclick = (e) => { if (e.target === $("cb")) $("cb").close(); };
   $("cbNew").onclick = () => { if (busy) return; msgs = []; last = pending = reading = shelf = picked = null; seen = new Set(); remember(); store(sessionStorage, LS, msgs); if (canSpeak) speechSynthesis.cancel(); draw(); };
   $("cbForm").onsubmit = (e) => { e.preventDefault(); const q = $("cbIn").value; if (!q.trim() || busy) return; $("cbIn").value = ""; send(q); };
   $("cbIn").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("cbForm").requestSubmit(); } };
-  window.__ask = { loadBrain, understand, alike, classify: async (q) => classify(q, await loadNet()), answer };
+  window.__ask = { wantsBig, ADVICE, big: () => big, loadBrain, understand, alike, classify: async (q) => classify(q, await loadNet()), answer };
 })();
