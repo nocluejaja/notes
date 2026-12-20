@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BTC TRACKER</title>
+<title>Development</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BTC TRACKER">
+<meta name="apple-mobile-web-app-title" content="Development">
 <meta name="theme-color" content="#0f1115">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.json">
 <style>:root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8eaed; --muted:#8b93a1; --btc:#f7931a; }
 * { box-sizing: border-box; }
@@ -119,7 +119,8 @@ input,textarea{font-size:16px!important}
 .pushbox p { margin: 4px 0 8px; } .pushbox textarea { font-size: 12px !important; font-family: ui-monospace, monospace; }
 
 #tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: rgba(15,17,21,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); z-index: 10; }
-#tabbar button { flex: 1; white-space: nowrap; padding-left: 4px !important; padding-right: 4px !important; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 15px; font-weight: 600; min-height: 44px; }
+#tabbar button { flex: 1; white-space: nowrap; padding-left: 4px !important; padding-right: 4px !important; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13.5px; font-weight: 600; min-height: 44px; }
+#tabHomes .acard header span { white-space: nowrap; }
 #tabbar button.on { background: var(--btc); color: #111; border-color: var(--btc); }
 body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 .atitle { font-size: 28px; margin: 4px 0 2px; color: var(--btc); }
@@ -443,7 +444,33 @@ body.night-on{background:#14110d}
   </section>
   <p class="muted small">Earnings vary a lot by location and effort; figures come from 2026 industry guides and platform data, not guarantees. Check local licenses, taxes and insurance before you start. I'm not a financial advisor.</p>
 </div>
-<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="plan">🎯 Plan</button><button data-tab="night">🌙 Night</button></nav>
+<div id="tabHomes" hidden>
+  <h1 class="atitle">Apartments</h1>
+  <p class="note">High-rises near 5625 Schumacher Ln for about $1,000–1,500 a month, ranked by how high up you can live, price, distance and reviews. Prices checked Dec 20, 2026. They change daily, so confirm before you tour.</p>
+  <article class="acard"><header><b>1. The Bristol</b><span class="muted small">27 floors · 0.8 mi</span></header>
+    <p class="muted small">3350 McCue Rd, Houston</p><p><b>Price:</b> 1-bed listed at $1,188; 2-beds $1,975+</p><p><b>Good:</b> Quiet tower with only 4 condos per floor, concierge and valet, big views. Walk to the Galleria.</p><p><b>Watch out:</b> Condos, so each unit is rented by its owner. Few are open at once, and what's included (parking, water) changes by unit. Built 1983.</p>
+    <p class="small"><a href="https://www.apartments.com/3350-mccue-rd-houston-tx-unit-53/09sj5v3" target="_blank" rel="noopener">See the $1,188 listing</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJZ8HM33DBQIYR-7JcWq1najI" target="_blank" rel="noopener">Google reviews &amp; map</a></p></article>
+  <article class="acard"><header><b>2. 3525 Sage Condominiums</b><span class="muted small">17 floors · 0.7 mi</span></header>
+    <p class="muted small">3525 Sage Rd, Houston</p><p><b>Price:</b> 1-beds about $1,500 (one on the 17th floor)</p><p><b>Good:</b> Closest high-rise to you. 24-hour concierge, pool, gym. Residents and visitors keep praising the staff.</p><p><b>Watch out:</b> Condos rented by owners, many with no pets allowed. Older building (1985), and $1,500 is base rent, so the total runs over.</p>
+    <p class="small"><a href="https://homes.houstonproperties.com/tx/houston/condo/3525-sage-condominiums/3525-sage-road-1705-houston-77056-12422595" target="_blank" rel="noopener">See a 17th-floor listing</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJdzcRu3DBQIYRPf0H1Jzl6wM" target="_blank" rel="noopener">Google reviews &amp; map</a></p></article>
+  <article class="acard"><header><b>3. SkyHouse River Oaks</b><span class="muted small">25 floors · 1.9 mi</span></header>
+    <p class="muted small">2031 Westcreek Ln, Houston</p><p><b>Price:</b> Studios from about $1,325, 1-beds from about $1,425</p><p><b>Good:</b> Real high-rise apartments: two rooftop pools, valet, concierge, pets OK, floor-to-ceiling windows. A studio is your best shot at a high floor in budget.</p><p><b>Watch out:</b> Reviews are mixed: complaints about elevator outages and the front desk, and it skews to a younger, party crowd. Higher floors cost more.</p>
+    <p class="small"><a href="https://www.apartments.com/skyhouse-river-oaks-houston-tx/h5n2sm3" target="_blank" rel="noopener">See units by floor</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJhYQ3bhXBQIYR-Of_R9S1E2Y" target="_blank" rel="noopener">Google reviews &amp; map</a></p></article>
+  <article class="acard"><header><b>4. Aston Post Oak</b><span class="muted small">25+ floors · 2.1 mi</span></header>
+    <p class="muted small">1111 Post Oak Blvd, Houston</p><p><b>Price:</b> 1-beds about $1,474–1,612; up to 6 weeks free</p><p><b>Good:</b> High-rise on Post Oak, walkable, gated garage. Long-time residents like the maintenance team.</p><p><b>Watch out:</b> Top of your budget. Some reviews say service slipped under new management, and one reports a break-in.</p>
+    <p class="small"><a href="https://www.apartments.com/aston-post-oak-houston-tx/z71ep1x/" target="_blank" rel="noopener">See prices</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJj5txPkfBQIYRMANV9L7J94w" target="_blank" rel="noopener">Google reviews &amp; map</a></p></article>
+  <article class="acard"><header><b>5. Alexan 5151 (backup, not a high-rise)</b><span class="muted small">mid-rise · 0.9 mi</span></header>
+    <p class="muted small">5151 Hidalgo St, Houston</p><p><b>Price:</b> Studios about $1,164–1,264, 1-beds about $1,468; often weeks free</p><p><b>Good:</b> Newer (2017), very walkable, pets OK, good reviews for staff and maintenance. Cheapest way to live this close.</p><p><b>Watch out:</b> Not high up. Some reviews mention water shut-offs and long fire-alarm tests.</p>
+    <p class="small"><a href="https://apartments.com/alexan-5151-houston-tx/cqycjmd" target="_blank" rel="noopener">See prices</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJJ8I6yW_BQIYR3CSX6ocY2nQ" target="_blank" rel="noopener">Google reviews &amp; map</a></p></article>
+  <section class="ladder"><b>Keeping the total under $1,500</b><ol>
+    <li>Most prices above are base rent. Add electricity, internet, renter's insurance and fees like parking, trash or valet. My rough guess is $150–250 a month for a 1-bed in Houston.</li>
+    <li>So aim for base rent around $1,250–1,350, or a studio.</li>
+    <li>Ask for the "total monthly price" in writing and which floors are open at that price. Higher floors usually cost more.</li>
+    <li>Move-in specials (weeks free) lower the average. Ask how they're applied.</li>
+  </ol></section>
+  <p class="muted small">Reviews come from Google and apartment sites. I didn't find Reddit threads about these specific buildings, so none of this comes from Reddit.</p>
+</div>
+<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="plan">🎯 Plan</button><button data-tab="night">🌙 Night</button><button data-tab="homes">🏢 Homes</button></nav>
 
 <script>
 (function(){
@@ -2317,14 +2344,14 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
 
   // Tabs
   function show(tab) {
-    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night"; const tp = $a("tabPlan"); if (tp) tp.hidden = tab !== "plan";
+    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night"; const tp = $a("tabPlan"); if (tp) tp.hidden = tab !== "plan"; const th = $a("tabHomes"); if (th) th.hidden = tab !== "homes";
     document.body.classList.toggle("night-on", tab === "night"); if (tab === "night" && window.__renderNight) window.__renderNight();
     document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
     try { localStorage.setItem("btc-tracker:tab", tab); } catch (e) {}
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
-  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : location.hash === "#plan" ? "plan" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
+  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : location.hash === "#plan" ? "plan" : location.hash === "#homes" ? "homes" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
   $a("aRefresh").onclick = refresh;
   render(); show(start);
   pull().then(({ added }) => { if (added) { toast = `${added} new idea${added > 1 ? "s" : ""} loaded.`; render(); } });

@@ -3,9 +3,9 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (event) => {
   let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { title: "BTC TRACKER", body: event.data ? event.data.text() : "" }; }
-  event.waitUntil(self.registration.showNotification(d.title || "BTC TRACKER", {
-    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || undefined, data: { url: d.url || "./" }
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { title: "Development", body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(d.title || "Development", {
+    body: d.body || "", icon: "icon-192.png?v=2", badge: "icon-192.png?v=2", tag: d.tag || undefined, data: { url: d.url || "./" }
   }));
 });
 self.addEventListener("notificationclick", (event) => {
