@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>model test</title><pre id=o style="white-space:pre-wrap;font:14px sans-serif">start
+</pre><script type=module>
+const o = document.getElementById("o"), P = new URLSearchParams(location.search), model = P.get("m") || "unsloth/Qwen3.5-0.8B-GGUF", put = (t) => o.append(t + "\n");
+const FACTS = `Price: $45,071. Top: $126,200, 439 days ago. Down 64%. Signal: EARLY, small buys only (3 of 6 buy conditions met; cheap against history but still falling). Fear & Greed: 12, extreme fear. 365-day average: $72,705. Last 30 days: -28%. Past cycles fell another 15-30% from this zone. User: no buys logged, goal $5K a month.`;
+const SYS = `You are Ask, the helper inside Jay's Bitcoin tracker app. Answer in 2 to 5 short, plain sentences. Be friendly and direct. Give a real opinion with a reason when asked. Use the facts below when the question is about Bitcoin or his money, and never make up a number. Never tell him to buy or sell; say it is his call.\nFacts: ${FACTS}`;
+const Q = [
+ ["what is a hash rate", "Hash rate is the total computing power used to mine and secure a proof-of-work network such as Bitcoin. It is measured in hashes per second."],
+ ["should i quit my job to do pressure washing full time", "Pressure washing: start with about $500-1,000. Risk: damage to siding, slow winters. Customers often repeat yearly."],
+ ["im scared i lost too much what do i do", ""], ["why would anyone pay for a pet portrait", ""], ["is it smarter to sell honey or do lawn mowing", "Honey: $400-1,500 to start, hives can die over winter. Lawn mowing: $755-1,360 to start, weekly repeat customers."],
+ ["how do i get my first customer for car detailing", ""], ["write me a short text to send neighbors about my lawn service", ""], ["explain bitcoin like im 10", ""], ["whats 3 things i could sell at a flea market", ""], ["is btc gonna go to 100k", ""]];
+const t0 = performance.now(), sec = () => ((performance.now() - t0) / 1000).toFixed(0) + "s";
+try {
+  const { Wllama } = await import("https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js");
+  const w = new Wllama({ default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm" });
+  const [repo, file] = model.includes("|") ? model.split("|") : [model, "Qwen3.5-0.8B-Q4_0.gguf"];
+  await w.loadModelFromHF({ repo, file }, { n_ctx: 2048, n_gpu_layers: 0, progressCallback: ({ loaded, total }) => (document.title = Math.round(loaded / total * 100) + "%") });
+  put("loaded " + sec());
+  const from = +(P.get("s") || 0);
+  for (const [q, notes] of Q.slice(from, from + +(P.get("n") || 10))) {
+    const r = await w.createChatCompletion({ max_tokens: 170, temperature: .4, top_p: .9, top_k: 40, chat_template_kwargs: { enable_thinking: false }, messages: [{ role: "system", content: SYS }, { role: "user", content: (notes ? "Notes: " + notes + "\n\n" : "") + q }] });
+    put("\nQ: " + q + "\nA: " + r.choices[0].message.content + "\n[" + sec() + "]");
+  }
+  put("\nALL DONE");
+} catch (e) { put("FAILED " + sec() + " " + (e.code || "") + " " + e.message); }
+</script>
