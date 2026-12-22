@@ -338,6 +338,11 @@ body.night-on{background:#14110d}
     <input id="bPrice" type="number" step="any" placeholder="BTC price" aria-label="BTC price">
     <button type="submit">Add buy</button>
   </form>
+  <details id="bPasteBox"><summary class="small">Paste several buys at once</summary>
+    <p class="muted small">One buy per line: date, $ spent, BTC price. Example: 2026-12-17, 499.96, 45345.34. Saved on this device only.</p>
+    <textarea id="bPaste" rows="6" style="width:100%"></textarea>
+    <button id="bPasteGo" type="button">Add these buys</button> <span id="bPasteMsg" class="muted small"></span>
+  </details>
   <div id="buyList" class="small"></div></section>
 
   <h2>Trend</h2>
@@ -1211,6 +1216,25 @@ $("buyForm").addEventListener("submit", async (e) => {
   buys.sort((a, b) => a.date.localeCompare(b.date));
   await chrome.storage.local.set({ buys });
   $("bUsd").value = ""; $("bPrice").value = "";
+  const pr = (await chrome.storage.local.get("price")).price;
+  renderBuys(pr); renderPlan(pr);
+});
+
+$("bPasteGo").addEventListener("click", async () => {
+  const { buys = [] } = await chrome.storage.local.get("buys");
+  let added = 0, skipped = 0;
+  for (const line of $("bPaste").value.split(/\n+/)) {
+    const m = line.trim().match(/^(\d{4}-\d{2}-\d{2})[\s,;]+\$?([\d,.]+)[\s,;]+\$?([\d,.]+)/);
+    if (!m) { if (line.trim()) skipped++; continue; }
+    const date = m[1], usd = parseFloat(m[2].replace(/,/g, "")), price = parseFloat(m[3].replace(/,/g, ""));
+    if (!(usd > 0) || !(price > 0)) { skipped++; continue; }
+    if (buys.some((x) => x.date === date && Math.abs(x.usd - usd) < 0.005 && Math.abs(x.price - price) < 0.005)) { skipped++; continue; }
+    buys.push({ date, usd, price }); added++;
+  }
+  buys.sort((a, b) => a.date.localeCompare(b.date));
+  await chrome.storage.local.set({ buys });
+  $("bPasteMsg").textContent = `Added ${added}` + (skipped ? `, skipped ${skipped}` : "") + ".";
+  if (added) $("bPaste").value = "";
   const pr = (await chrome.storage.local.get("price")).price;
   renderBuys(pr); renderPlan(pr);
 });
