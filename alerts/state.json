@@ -118,18 +118,41 @@
     },
     "ma365Then": 73077.42723287674,
     "note": "",
+    "graded": true,
+    "actual": 45348.89,
+    "hit": true,
+    "rHit": null,
+    "dirOk": true,
+    "moved": -0.008537390697317071,
+    "why": "Stayed inside the expected ±12.4% range (moved -0.9%). Largest one-day move: -3.0% on 12/21/2026. Trend score 0 → 0; value score 93 → 93."
+   },
+   {
+    "madeAt": 1797958393999,
+    "dueAt": 1798563193999,
+    "start": 45348.89,
+    "low": 40335.52803097637,
+    "high": 50985.3700849722,
+    "weekVol": 0.11715303052672311,
+    "k": 1,
+    "direction": "down",
+    "scoresThen": {
+     "value": 93,
+     "trend": 0
+    },
+    "ma365Then": 72269.88802739728,
+    "note": "",
     "graded": false
    }
   ]
  },
- "lastRun": "2026-12-22T09:00:37.535Z",
- "lastPrice": 45501.28,
+ "lastRun": "2026-12-22T16:53:13.160Z",
+ "lastPrice": 45348.89,
  "lastWeekReported": "2026-12-14",
  "nearSent": {
   "47000": true,
   "50000": true
  },
- "etfSeen": "2026-12-21",
- "fundNeg": true,
+ "etfSeen": "2026-12-22",
+ "fundNeg": false,
  "buyDaySent": "Mon Dec 21 2026"
 }
