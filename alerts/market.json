@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-23",
- "ma200w": 68650.65965,
+ "ma200w": 68650.58102142856,
  "fng": {
   "value": 10,
   "label": "Extreme Fear",
@@ -97,6 +97,88 @@
   "last": 0.0000863922641193,
   "avg1d": 0.00008368973738786666,
   "avg7d": 0.00004465638896411428
+ },
+ "basis": {
+  "src": "Deribit",
+  "name": "BTC-26FEB27",
+  "days": 65,
+  "annual": 0.02646130420073885
+ },
+ "options": {
+  "src": "Deribit",
+  "days": 37,
+  "putIv": 69.40214800889562,
+  "callIv": 59.134251312820645,
+  "skew": 10.267896696074978,
+  "callWall": {
+   "strike": 60000,
+   "btc": 6869
+  },
+  "putWall": {
+   "strike": 40000,
+   "btc": 7995
+  },
+  "gammaUsdM": 92
+ },
+ "yen": {
+  "src": "Yahoo",
+  "usdjpy": 161.76800537109375,
+  "wk": -0.0001544807043414309
+ },
+ "leverage": {
+  "src": "OKX",
+  "usdB": 2.2549229896805,
+  "wk": -0.02540680466918721
+ },
+ "signs": {
+  "pos": 1,
+  "neg": 2,
+  "neu": 4,
+  "label": "Mixed",
+  "items": [
+   {
+    "id": "etf",
+    "name": "ETF money",
+    "s": -1,
+    "txt": "flowing out"
+   },
+   {
+    "id": "tech",
+    "name": "Nasdaq week",
+    "s": 1,
+    "txt": "rising"
+   },
+   {
+    "id": "funding",
+    "name": "Funding",
+    "s": 0,
+    "txt": "balanced"
+   },
+   {
+    "id": "basis",
+    "name": "Futures curve",
+    "s": 0,
+    "txt": "weak contango"
+   },
+   {
+    "id": "skew",
+    "name": "Options skew",
+    "s": -1,
+    "txt": "paying up for crash protection"
+   },
+   {
+    "id": "yen",
+    "name": "Yen carry",
+    "s": 0,
+    "txt": "calm"
+   },
+   {
+    "id": "leverage",
+    "name": "Leverage",
+    "s": 0,
+    "txt": "steady"
+   }
+  ]
  },
  "buyDay": {
   "weekday": "Monday",
