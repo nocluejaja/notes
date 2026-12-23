@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
-import { weekly, etfFlows, techLink, funding } from "./drivers.mjs";
+import { weekly, etfFlows, techLink, funding, basis, options, yen, leverage, tally } from "./drivers.mjs";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 for (const f of ["lib/cycles.js", "lib/forecast.js"]) vm.runInThisContext(fs.readFileSync(path.join(here, f), "utf8"));
@@ -113,7 +113,9 @@ if (newLow && !first) await push(`New cycle low: ${money(price)}`, `Lowest since
 
 // Extra drivers
 const wk = weekly(all);
-const [etf, tech, fund] = await Promise.all([etfFlows(), techLink(all), funding()]);
+const [etf, tech, fund, bas, opt, jpy, lev] = await Promise.all([etfFlows(), techLink(all), funding(), basis(), options(), yen(), leverage(all)]);
+const signs = tally({ etf, tech, funding: fund, basis: bas, options: opt, yen: jpy, leverage: lev });
+console.log("signs", JSON.stringify({ bas, opt, jpy, lev, signs }));
 const ord = (n) => n + (["th", "st", "nd", "rd"][((n % 100) - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
 
 // 3a) Sunday weekly close summary
@@ -206,7 +208,7 @@ s.journal = j;
 s.lastRun = now.toISOString(); s.lastPrice = price;
 
 // Shared market data for the dashboard (read from raw.githubusercontent.com)
-const market = { updated: today, ma200w, fng, weekly: wk, etf, tech, funding: fund, buyDay: CONFIG.buyDay, orderLevels: CONFIG.orderLevels, events: (CONFIG.events || []).filter((e) => Date.parse(e.date) > Date.now() - 86400e3).slice(0, 6) };
+const market = { updated: today, ma200w, fng, weekly: wk, etf, tech, funding: fund, basis: bas, options: opt, yen: jpy, leverage: lev, signs, buyDay: CONFIG.buyDay, orderLevels: CONFIG.orderLevels, events: (CONFIG.events || []).filter((e) => Date.parse(e.date) > Date.now() - 86400e3).slice(0, 6) };
 const prevMarket = fs.existsSync(MARKET) ? fs.readFileSync(MARKET, "utf8") : "";
 const mJson = JSON.stringify(market, null, 1);
 const strip = (x) => x.replace(/"updated": "[^"]*",?/, "");

@@ -87,6 +87,9 @@ button.ghost { background: transparent; color: var(--btc); border: 1px solid var
 .drivers > div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .drivers b { display: block; font-size: 15px; } .drivers small { color: var(--muted); font-size: 10.5px; display: block; margin-top: 2px; }
 .drivers .wide { grid-column: 1 / -1; }
+.signs { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; }
+.signs li { display: flex; gap: 8px; padding: 3px 0; } .signs i { font-style: normal; font-weight: 700; width: 14px; flex: none; }
+.signs span { margin-left: auto; color: var(--muted); text-align: right; font-size: 11.5px; }
 .wkbars { display: flex; gap: 3px; align-items: flex-end; height: 28px; margin-top: 4px; }
 .wkbars i { flex: 1; border-radius: 2px; min-height: 3px; }
 .pos { color: #22c55e; } .neg { color: #ef4444; }
@@ -1095,6 +1098,15 @@ function renderDrivers(m, price) {
     const lean = f.avg1d < 0 ? "Betting on a drop" : f.avg1d > 0.0003 ? "Heavily betting up" : "Mildly betting up";
     out.push(`<div class="wide"><b class="${f.avg1d < 0 ? "pos" : ""}">${lean}</b><small>Futures funding ${(f.avg1d * 100).toFixed(4)}% per 8h (7-day avg ${(f.avg7d * 100).toFixed(4)}%, ${f.src}). Negative = most traders short; that crowding often came near bottoms. Heavily positive = crowded longs, risk of a flush.</small></div>`);
   } else out.push(`<div class="wide"><b>—</b><small>Leverage data unavailable right now.</small></div>`);
+  const b = m.basis, o = m.options, y = m.yen, l = m.leverage, g = m.signs;
+  if (b) out.push(`<div><b class="${b.annual < 0 ? "neg" : ""}">${b.annual < 0 ? "Backwardation" : "Contango"} ${sgn(b.annual)}/yr</b><small>Futures price vs today's price, ${b.days} days out (${b.src}). Futures a bit above = normal. Below = stress or forced selling. Above ~15% = overheated.</small></div>`);
+  if (o) out.push(`<div><b class="${o.skew > 6 ? "neg" : o.skew < 0 ? "pos" : ""}">Skew ${o.skew >= 0 ? "+" : "−"}${Math.abs(o.skew).toFixed(1)}</b><small>Crash insurance (${o.putIv.toFixed(0)}%) vs upside bets (${o.callIv.toFixed(0)}%), ${o.days}-day options. Plus = traders fear a drop. Minus = they're chasing upside.</small></div>`);
+  if (y) out.push(`<div><b class="${y.wk < -0.02 ? "neg" : ""}">Yen: ${y.wk < -0.02 ? "unwind risk" : "calm"}</b><small>$1 = ¥${y.usdjpy.toFixed(1)}, ${sgn(y.wk)} this week. Traders borrow cheap yen to buy riskier things. If this drops 2%+ in a week, they may have to sell, BTC included.</small></div>`);
+  if (l) out.push(`<div><b class="${l.wk > 0.15 ? "neg" : ""}">Leverage ${sgn(l.wk, 0)}</b><small>Open futures bets this week, in BTC (${l.src}). A fast build-up is how a "Minsky moment" starts: too much borrowing, then a sudden crash. A big drop = already flushed.</small></div>`);
+  if (o && o.callWall && o.putWall) out.push(`<div class="wide"><b>Gamma zones: ${fmt(o.putWall.strike)} and ${fmt(o.callWall.strike)}</b><small>The most crowded option strikes below and above the price, next 35 days (${o.putWall.btc.toLocaleString()} and ${o.callWall.btc.toLocaleString()} BTC). Moves can speed up or stall near these. A fast break above can become a "gamma squeeze". Not counted as positive or negative.</small></div>`);
+  if (g) out.unshift(`<div class="wide"><b class="${g.label === "Leaning positive" ? "pos" : g.label === "Leaning negative" ? "neg" : ""}">${g.label}: ${g.pos} positive · ${g.neu} neutral · ${g.neg} negative</b>
+    <ul class="signs">${g.items.map((x) => `<li><i style="color:${x.s > 0 ? "#22c55e" : x.s < 0 ? "#ef4444" : "var(--muted)"}">${x.s > 0 ? "+" : x.s < 0 ? "−" : "·"}</i>${x.name}<span>${x.txt}</span></li>`).join("")}</ul>
+    <small>What's pushing on BTC right now. Simple rules of thumb, not backtested, and these can flip in a day. It doesn't change the main signal at the top.</small></div>`);
   $("drivers").innerHTML = out.join("");
 }
 
@@ -2421,5 +2433,5 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
   pull().then(({ added }) => { if (added) { toast = `${added} new idea${added > 1 ? "s" : ""} loaded.`; render(); } });
 })();
 </script>
-<script src="chat.js?v=11"></script>
+<script src="chat.js?v=12"></script>
 </body></html>
