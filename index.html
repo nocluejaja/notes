@@ -121,8 +121,13 @@ input,textarea{font-size:16px!important}
 .pushbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 12px 0; }
 .pushbox p { margin: 4px 0 8px; } .pushbox textarea { font-size: 12px !important; font-family: ui-monospace, monospace; }
 
-#tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: rgba(15,17,21,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); z-index: 10; }
-#tabbar button { flex: 1; white-space: nowrap; padding-left: 4px !important; padding-right: 4px !important; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13.5px; font-weight: 600; min-height: 44px; }
+#tabbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; padding: 8px 6px max(8px, env(safe-area-inset-bottom)); background: rgba(15,17,21,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); z-index: 10; }
+#tabbar button { flex: 1; white-space: nowrap; padding-left: 2px !important; padding-right: 2px !important; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 600; min-height: 44px; }
+#tabInsta .igo { display:block; text-align:center; background:var(--btc); color:#111; font-weight:700; font-size:16px; padding:14px; border-radius:12px; margin:10px 0; text-decoration:none; }
+#tabInsta .igo.alt { background:var(--card); color:var(--text); border:1px solid var(--line); }
+#tabInsta .irow { display:flex; gap:10px; } #tabInsta .irow .igo { flex:1; margin:0; }
+#tabInsta ol { padding-left:20px; } #tabInsta li { margin:12px 0; font-size:15px; line-height:1.45; }
+#tabInsta button.ghost { font-size:14px; padding:11px 14px; }
 #tabHomes .hgroup { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 4px; }
 #tabHomes .acard header span { white-space: nowrap; }
 #tabbar button.on { background: var(--btc); color: #111; border-color: var(--btc); }
@@ -518,7 +523,22 @@ body.night-on{background:#14110d}
   </ol></section>
   <p class="muted small">Links open the apartment on each building's own website (unit page where the site has one, otherwise the exact floor plan). Condos rented by owners link to their listing. Prices checked Dec 21 on the official sites; they change daily.</p>
 </div>
-<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="plan">🎯 Plan</button><button data-tab="night">🌙 Night</button><button data-tab="homes">🏢 Homes</button></nav>
+<div id="tabInsta" hidden>
+  <h1 class="atitle">Instagram, no Reels</h1>
+  <p class="note">Friends' posts, stories and DMs, without the Reels feed. It opens in Safari because Instagram won't load inside other apps.</p>
+  <a class="igo" data-safari href="https://www.instagram.com/">Open Instagram</a>
+  <div class="irow"><a class="igo alt" data-safari href="https://www.instagram.com/direct/inbox/">💬 DMs</a><a class="igo alt" data-safari href="https://www.instagram.com/explore/">🔍 Search</a></div>
+  <section class="ladder"><b>Set up once</b><ol>
+    <li>Get the free <a href="https://apps.apple.com/us/app/userscripts/id1463298887" target="_blank" rel="noopener">Userscripts app</a> and open it once.</li>
+    <li>In iPhone Settings, find Safari's Extensions. Turn on Userscripts and allow it on instagram.com and nocluejaja.github.io.</li>
+    <li><a class="igo" data-safari href="https://nocluejaja.github.io/notes/no-reels.user.js">Install No Reels</a>A page of code opens. Tap the button beside Safari's address bar, choose Userscripts, then tap install.</li>
+    <li>Delete the Instagram app so links stop opening it. Your account stays, but unposted drafts are erased, so save those first.</li>
+    <li>Tap Open Instagram above and log in. A small = button on the right means it's working.</li>
+  </ol></section>
+  <p><button class="ghost" id="igCopy">Copy install link</button></p>
+  <p class="muted small">If a button doesn't open Safari, copy the link and paste it there. Reels someone sends you still play, one at a time. Tap = on Instagram to change what's hidden. Instagram updates can break this.</p>
+</div>
+<nav id="tabbar"><button data-tab="btc">₿ BTC</button><button data-tab="assets">🧰 Assets</button><button data-tab="plan">🎯 Plan</button><button data-tab="night">🌙 Night</button><button data-tab="homes">🏢 Homes</button><button data-tab="insta">📵 Insta</button></nav>
 
 <script>
 (function(){
@@ -2418,16 +2438,23 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
     }));
   }
 
+  // Insta tab: from the Home Screen app, open real Safari (add-ons don't run in the in-app browser)
+  if (navigator.standalone) document.querySelectorAll("#tabInsta [data-safari]").forEach((l) => (l.href = "x-safari-" + l.href));
+  $a("igCopy").onclick = async () => {
+    const u = "https://nocluejaja.github.io/notes/no-reels.user.js", b = $a("igCopy");
+    try { await navigator.clipboard.writeText(u); b.textContent = "Copied. Paste it in Safari"; } catch (e) { prompt("Copy this link:", u); }
+  };
+
   // Tabs
   function show(tab) {
-    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night"; const tp = $a("tabPlan"); if (tp) tp.hidden = tab !== "plan"; const th = $a("tabHomes"); if (th) th.hidden = tab !== "homes";
+    $a("tabBtc").hidden = tab !== "btc"; $a("tabAssets").hidden = tab !== "assets"; const tn = $a("tabNight"); if (tn) tn.hidden = tab !== "night"; const tp = $a("tabPlan"); if (tp) tp.hidden = tab !== "plan"; const th = $a("tabHomes"); if (th) th.hidden = tab !== "homes"; const ti = $a("tabInsta"); if (ti) ti.hidden = tab !== "insta";
     document.body.classList.toggle("night-on", tab === "night"); if (tab === "night" && window.__renderNight) window.__renderNight();
     document.querySelectorAll("#tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
     try { localStorage.setItem("btc-tracker:tab", tab); } catch (e) {}
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => show(b.dataset.tab)));
-  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : location.hash === "#plan" ? "plan" : location.hash === "#homes" ? "homes" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
+  let start = "btc"; try { start = location.hash === "#assets" ? "assets" : location.hash === "#night" ? "night" : location.hash === "#plan" ? "plan" : location.hash === "#homes" ? "homes" : location.hash === "#insta" ? "insta" : localStorage.getItem("btc-tracker:tab") || "btc"; } catch (e) {}
   $a("aRefresh").onclick = refresh;
   render(); show(start);
   pull().then(({ added }) => { if (added) { toast = `${added} new idea${added > 1 ? "s" : ""} loaded.`; render(); } });
