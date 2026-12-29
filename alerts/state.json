@@ -23,7 +23,8 @@
   "2026-12-04T13:30:00ZUS jobs report (Nov)",
   "2026-12-09T19:00:00ZFed rate decision",
   "2026-12-10T13:30:00ZCPI inflation (Nov)",
-  "2026-12-15T13:30:00ZPPI inflation (Nov)"
+  "2026-12-15T13:30:00ZPPI inflation (Nov)",
+  "2026-12-30T19:00:00ZFed minutes (Dec meeting, expected date)"
  ],
  "journal": {
   "k": 1,
@@ -141,15 +142,38 @@
     },
     "ma365Then": 72269.88802739728,
     "note": "",
+    "graded": true,
+    "actual": 47897.36,
+    "hit": true,
+    "rHit": null,
+    "dirOk": false,
+    "moved": 0.056196965350199246,
+    "why": "Stayed inside the expected ±12.4% range (moved 5.6%). Largest one-day move: 4.6% on 12/24/2026. Trend score 0 → 6; value score 93 → 92."
+   },
+   {
+    "madeAt": 1798577378858,
+    "dueAt": 1799182178858,
+    "start": 47897.36,
+    "low": 42276.79795905735,
+    "high": 54265.157384704464,
+    "weekVol": 0.12482196411694477,
+    "k": 1,
+    "direction": "down",
+    "scoresThen": {
+     "value": 92,
+     "trend": 6
+    },
+    "ma365Then": 71521.85589041098,
+    "note": "",
     "graded": false
    }
   ]
  },
- "lastRun": "2026-12-29T12:40:59.150Z",
- "lastPrice": 48300.04,
+ "lastRun": "2026-12-29T20:49:38.310Z",
+ "lastPrice": 47897.36,
  "lastWeekReported": "2026-12-21",
  "nearSent": {
-  "47000": false,
+  "47000": true,
   "50000": true
  },
  "etfSeen": "2026-12-29",
