@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-31",
- "ma200w": 68780.89519999998,
+ "ma200w": 68780.18394285713,
  "fng": {
   "value": 19,
   "label": "Extreme Fear",
@@ -86,49 +86,49 @@
  "tech": {
   "src": "Yahoo",
   "date": "2026-12-31",
-  "ndxDay": -0.0070980444636231654,
-  "ndxWeek": -0.018139119220012767,
-  "ndxMonth": -0.005964943653106625,
-  "btcDay": 0.007804756168438232,
-  "corr30": 0.37669057427976843
+  "ndxDay": -0.01055403603508076,
+  "ndxWeek": -0.02155668014775458,
+  "ndxMonth": -0.00942487920597046,
+  "btcDay": -0.012130766102965373,
+  "corr30": 0.38227479028331735
  },
  "funding": {
   "src": "OKX",
-  "last": 0.0000171945751399,
-  "avg1d": 0.00003322736512343334,
-  "avg7d": 0.000028014603673409522
+  "last": 0.0001,
+  "avg1d": 0.000053520140066633336,
+  "avg7d": 0.00002801460367340953
  },
  "basis": {
   "src": "Deribit",
   "name": "BTC-26FEB27",
-  "days": 57,
-  "annual": 0.044957454478330224
+  "days": 56,
+  "annual": 0.04249392584978418
  },
  "options": {
   "src": "Deribit",
-  "days": 29,
-  "putIv": 61.790805545350025,
-  "callIv": 54.834745195391655,
-  "skew": 6.956060349958371,
+  "days": 28,
+  "putIv": 61.71873028053369,
+  "callIv": 54.12988393324611,
+  "skew": 7.5888463472875785,
   "callWall": {
    "strike": 60000,
-   "btc": 6102
+   "btc": 6404
   },
   "putWall": {
    "strike": 42000,
-   "btc": 6046
+   "btc": 6050
   },
-  "gammaUsdM": 115
+  "gammaUsdM": 123
  },
  "yen": {
   "src": "Yahoo",
-  "usdjpy": 162.7480010986328,
-  "wk": 0.007047921922402223
+  "usdjpy": 162.96299743652344,
+  "wk": 0.008378270767439355
  },
  "leverage": {
   "src": "OKX",
-  "usdB": 2.5110151624604002,
-  "wk": 0.006506215730693654
+  "usdB": 2.3955471171532,
+  "wk": -0.0023433139570809836
  },
  "signs": {
   "pos": 2,
@@ -191,12 +191,6 @@
  ],
  "events": [
   {
-   "date": "2026-12-30T19:00:00Z",
-   "name": "Fed minutes (Dec meeting, expected date)",
-   "kind": "fed",
-   "watch": "fedMinutes"
-  },
-  {
    "date": "2027-01-13T13:30:00Z",
    "name": "CPI inflation (Dec)",
    "kind": "macro"
@@ -219,6 +213,12 @@
   },
   {
    "date": "2027-03-17T18:00:00Z",
+   "name": "Fed rate decision",
+   "kind": "fed",
+   "watch": "fedStatement"
+  },
+  {
+   "date": "2027-04-28T18:00:00Z",
    "name": "Fed rate decision",
    "kind": "fed",
    "watch": "fedStatement"
