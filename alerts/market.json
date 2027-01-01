@@ -1,6 +1,6 @@
 {
  "updated": "2027-01-01",
- "ma200w": 68800.4954142857,
+ "ma200w": 68800.07677142856,
  "fng": {
   "value": 19,
   "label": "Extreme Fear",
@@ -74,13 +74,13 @@
    },
    {
     "date": "2026-12-31",
-    "total": 0
+    "total": -32.4
    }
   ],
-  "sum5": 470,
+  "sum5": 437.6,
   "latest": {
    "date": "2026-12-31",
-   "total": 0
+   "total": -32.4
   }
  },
  "tech": {
@@ -94,31 +94,31 @@
  },
  "funding": {
   "src": "OKX",
-  "last": 0.0000344860279982,
-  "avg1d": 0.00005876147503266667,
-  "avg7d": 0.00003169870001038572
+  "last": 0.000022516875635,
+  "avg1d": 0.000032933766910999995,
+  "avg7d": 0.00003155029060356667
  },
  "basis": {
   "src": "Deribit",
   "name": "BTC-26FEB27",
   "days": 56,
-  "annual": 0.042377096439389805
+  "annual": 0.04470829362120538
  },
  "options": {
   "src": "Deribit",
   "days": 28,
-  "putIv": 58.76029121236509,
-  "callIv": 52.42811858671916,
-  "skew": 6.332172625645931,
+  "putIv": 58.06613992691519,
+  "callIv": 52.86348304603362,
+  "skew": 5.20265688088157,
   "callWall": {
    "strike": 60000,
-   "btc": 6089
+   "btc": 6165
   },
   "putWall": {
    "strike": 42000,
    "btc": 5653
   },
-  "gammaUsdM": 94
+  "gammaUsdM": 98
  },
  "yen": {
   "src": "Yahoo",
@@ -127,13 +127,13 @@
  },
  "leverage": {
   "src": "OKX",
-  "usdB": 2.439261306408,
-  "wk": 0.011291825794928378
+  "usdB": 2.4260971743825004,
+  "wk": -0.00029293510568095815
  },
  "signs": {
   "pos": 2,
-  "neg": 2,
-  "neu": 3,
+  "neg": 1,
+  "neu": 4,
   "label": "Mixed",
   "items": [
    {
@@ -163,8 +163,8 @@
    {
     "id": "skew",
     "name": "Options skew",
-    "s": -1,
-    "txt": "paying up for crash protection"
+    "s": 0,
+    "txt": "mild caution"
    },
    {
     "id": "yen",
